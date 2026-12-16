@@ -14,13 +14,14 @@ import { FuelView } from './components/FuelView';
 import { ForgeView } from './components/ForgeView';
 import { PulseView } from './components/PulseView';
 import { OnboardingWizard } from './components/OnboardingWizard';
-import { LiquidMeshBackdrop, FluidSheet, FerrofluidTestTubeNav } from './components/FerrofluidPrimitives';
+import { ThemeContext, LiquidMeshBackdrop, FluidSheet, FerrofluidTestTubeNav } from './components/FerrofluidPrimitives';
 
 const THEMES = [
-  { id: 'GREEN', name: 'Emerald Glass', desc: 'Deep Obsidian · Emerald & Cyan Glass', accent: '#10b981' },
-  { id: 'PURPLE', name: 'Nebula Glass', desc: 'Velvet Night · Orchid & Indigo Glass', accent: '#e879f9' },
-  { id: 'GLASS', name: 'Titanium Cyan', desc: 'Midnight Slate · Glacial Cyan Glass', accent: '#38bdf8' },
-  { id: 'BEIGE', name: 'Porcelain Frost', desc: 'Daylight Sky · Warm Apricot & Cobalt', accent: '#ea580c' }
+  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Vintage Comic · Doghouse · Woodstock Ink', accent: '#e11d48', badge: 'NEW' },
+  { id: 'PURPLE', name: 'Purple Symbiote', desc: 'Saved v1 · Venom Hive & Orchid Glass', accent: '#e879f9', badge: 'SAVED' },
+  { id: 'GREEN', name: 'Emerald Venom', desc: 'Deep Obsidian · Emerald & Venom Ferrofluid', accent: '#10b981' },
+  { id: 'GLASS', name: 'Titanium Prism', desc: 'Spatial Refraction · Pure Liquid Mercury', accent: '#38bdf8' },
+  { id: 'BEIGE', name: 'Porcelain Editorial', desc: 'Daylight Gallery · Serif & Warm Frost', accent: '#ea580c' }
 ];
 
 const PAGES = ['NUTRITION', 'ACTIVITY', 'TELEMETRY'];
@@ -388,44 +389,59 @@ export default function App() {
   const activeExercises = customRoutines[activeSplit] || ROUTINES[activeSplit] || ROUTINES.CUSTOM;
   const currentThemeObj = THEMES.find((t) => t.id === theme) || THEMES[0];
   const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const isSnoopy = theme === 'SNOOPY';
+  const isSymbiote = theme === 'PURPLE';
 
-  const dockTabs = [
-    { id: 'NUTRITION', label: 'Fuel', icon: Flame },
-    { id: 'ACTIVITY', label: 'Forge', icon: Dumbbell },
-    { id: 'TELEMETRY', label: 'Pulse', icon: Activity }
-  ];
+  const dockTabs = isSnoopy
+    ? [
+        { id: 'NUTRITION', label: 'Supper', icon: Flame },
+        { id: 'ACTIVITY', label: 'Scouts', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Strip', icon: Activity }
+      ]
+    : isSymbiote
+    ? [
+        { id: 'NUTRITION', label: 'Hive', icon: Flame },
+        { id: 'ACTIVITY', label: 'Forge', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Cortex', icon: Activity }
+      ]
+    : [
+        { id: 'NUTRITION', label: 'Fuel', icon: Flame },
+        { id: 'ACTIVITY', label: 'Forge', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Pulse', icon: Activity }
+      ];
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen w-full overflow-x-hidden">
-        <LiquidMeshBackdrop />
+    <ThemeContext.Provider value={theme}>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen w-full overflow-x-hidden">
+          <LiquidMeshBackdrop />
 
-        {/* Clean Spacious iOS-26 Header */}
-        <div className="relative z-10 mx-auto max-w-md px-4 pt-5">
-          <header className="mb-4 flex items-center justify-between">
-            <div>
-              <div className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                {todayLabel}
+          {/* Clean Spacious Theme-Reactive Header */}
+          <div className="relative z-10 mx-auto max-w-md px-4 pt-5">
+            <header className="mb-4 flex items-center justify-between">
+              <div>
+                <div className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
+                  {isSnoopy ? `★ ${todayLabel.toUpperCase()} · SUNDAY EDITION` : todayLabel}
+                </div>
+                <h1 className="text-[28px] font-extrabold tracking-tight leading-tight">
+                  {isSnoopy ? 'PeanutsCalori' : 'GigaCalori'}
+                </h1>
               </div>
-              <h1 className="text-[28px] font-extrabold tracking-tight leading-tight">
-                GigaCalori
-              </h1>
-            </div>
 
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.9 }}
-              onClick={() => {
-                androidBridge.haptic('tick');
-                setShowThemeModal(true);
-              }}
-              aria-label="Switch Theme"
-              className="liquid-glass flex h-10 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
-            >
-              <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
-              <span>{currentThemeObj.name.split(' ')[0]}</span>
-            </motion.button>
-          </header>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.9 }}
+                onClick={() => {
+                  androidBridge.haptic('tick');
+                  setShowThemeModal(true);
+                }}
+                aria-label="Switch Theme"
+                className="liquid-glass flex h-10 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
+              >
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
+                <span>{currentThemeObj.name.split(' ')[0]}</span>
+              </motion.button>
+            </header>
 
           {/* Main View */}
           <AnimatePresence mode="popLayout" custom={direction}>
@@ -523,12 +539,12 @@ export default function App() {
         {/* Ferrofluid Glass Test-Tube Navigation Bar (Drag internal magnet across tube) */}
         <FerrofluidTestTubeNav tabs={dockTabs} activePage={page} onSelect={navigateTo} />
 
-        {/* Glass Theme Switcher Sheet */}
+        {/* Glass / Comic Theme Switcher Sheet */}
         <FluidSheet
           open={showThemeModal}
           onClose={() => setShowThemeModal(false)}
-          title="Liquid Glass"
-          subtitle="Theme"
+          title={isSnoopy ? 'Comic Worlds' : 'Theme Worlds'}
+          subtitle="Morph UI"
         >
           <div className="flex flex-col gap-2">
             {THEMES.map((t) => (
@@ -543,13 +559,29 @@ export default function App() {
                 className="flex items-center justify-between rounded-2xl px-4 py-3 text-left transition-colors"
                 style={{
                   background: theme === t.id ? 'var(--pill-bg)' : 'transparent',
-                  border: `1px solid ${theme === t.id ? t.accent : 'transparent'}`
+                  border: `1.5px solid ${theme === t.id ? t.accent : 'transparent'}`
                 }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="h-5 w-5 rounded-full" style={{ background: t.accent }} />
+                  <span
+                    className="h-5 w-5 rounded-full shrink-0"
+                    style={{
+                      background: t.accent,
+                      border: isSnoopy ? '1.5px solid #18181b' : undefined
+                    }}
+                  />
                   <div>
-                    <div className="text-sm font-semibold">{t.name}</div>
+                    <div className="flex items-center gap-2 text-sm font-semibold">
+                      <span>{t.name}</span>
+                      {t.badge && (
+                        <span
+                          className="rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase"
+                          style={{ background: t.accent, color: '#fff' }}
+                        >
+                          {t.badge}
+                        </span>
+                      )}
+                    </div>
                     <div className="text-[11px]" style={{ color: 'var(--ink-secondary)' }}>{t.desc}</div>
                   </div>
                 </div>
@@ -564,5 +596,6 @@ export default function App() {
         {showOnboarding && <OnboardingWizard onComplete={handleCompleteOnboarding} />}
       </div>
     </MotionConfig>
+    </ThemeContext.Provider>
   );
 }

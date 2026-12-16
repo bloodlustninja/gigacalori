@@ -7,7 +7,8 @@ import {
   FerrofluidButton,
   FerrofluidSlider,
   FerrofluidToggle,
-  FluidSheet
+  FluidSheet,
+  useThemeMode
 } from './FerrofluidPrimitives';
 
 const buildSmoothPath = (pts) => {
@@ -39,6 +40,8 @@ export const PulseView = React.forwardRef(({
   customVariants,
   direction
 }, ref) => {
+  const theme = useThemeMode();
+  const isSnoopy = theme === 'SNOOPY';
   const [sparkRange, setSparkRange] = useState('7D');
   const [hoverIdx, setHoverIdx] = useState(null);
   const [showAllHistory, setShowAllHistory] = useState(false);
@@ -146,7 +149,7 @@ export const PulseView = React.forwardRef(({
         <div className="flex items-center justify-between">
           <div>
             <span className="text-[11px] font-medium" style={{ color: 'var(--ink-secondary)' }}>
-              {activePoint ? activePoint.date : 'Velocity'}
+              {isSnoopy ? `SUNDAY STRIP · ${activePoint ? activePoint.date : 'Velocity'}` : activePoint ? activePoint.date : 'Velocity'}
             </span>
             <h2 className="text-2xl font-extrabold tabular tracking-tight mt-0.5">
               {activePoint ? `${activePoint.kcal.toLocaleString()} kcal` : 'Trend'}
@@ -170,6 +173,19 @@ export const PulseView = React.forwardRef(({
           </div>
         </div>
 
+        {isSnoopy && (
+          <div
+            className="rounded-xl px-3 py-1.5 text-xs font-bold tracking-wide"
+            style={{ background: '#fff9e6', border: '1.5px solid #18181b', color: '#18181b' }}
+          >
+            {goal === 'CUT'
+              ? '“It was a dark and stormy cut...” — Snoopy'
+              : goal === 'BULK'
+              ? '“Good grief! Pass another bowl of kibble!” — Snoopy'
+              : '“Keeping life balanced on top of the doghouse.” — Snoopy'}
+          </div>
+        )}
+
         <svg
           ref={svgRef}
           viewBox={`0 0 ${svgW} ${svgH}`}
@@ -187,15 +203,18 @@ export const PulseView = React.forwardRef(({
               <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.28" />
               <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.0" />
             </linearGradient>
+            <pattern id="peanutsBenday" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.4" fill="#e11d48" fillOpacity="0.32" />
+            </pattern>
           </defs>
 
-          <line x1="0" y1={targetY} x2={svgW} y2={targetY} stroke="var(--ink-tertiary)" strokeWidth="1" strokeDasharray="4 4" />
-          <path d={areaPath} fill="url(#glassCurveArea)" />
+          <line x1="0" y1={targetY} x2={svgW} y2={targetY} stroke={isSnoopy ? '#18181b' : 'var(--ink-tertiary)'} strokeWidth={isSnoopy ? '1.5' : '1'} strokeDasharray="4 4" />
+          <path d={areaPath} fill={isSnoopy ? 'url(#peanutsBenday)' : 'url(#glassCurveArea)'} />
           <motion.path
             d={linePath}
             fill="none"
-            stroke="url(#glassCurveGrad)"
-            strokeWidth="2.8"
+            stroke={isSnoopy ? '#18181b' : 'url(#glassCurveGrad)'}
+            strokeWidth={isSnoopy ? '3.4' : '2.8'}
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
@@ -205,7 +224,14 @@ export const PulseView = React.forwardRef(({
           {activePoint && (
             <>
               <line x1={activePoint.x} y1={0} x2={activePoint.x} y2={svgH} stroke="var(--accent)" strokeWidth="1" opacity="0.45" />
-              <circle cx={activePoint.x} cy={activePoint.y} r="6" fill="var(--ferro-core)" stroke="var(--accent)" strokeWidth="2.5" />
+              <circle
+                cx={activePoint.x}
+                cy={activePoint.y}
+                r="6"
+                fill={isSnoopy ? '#facc15' : 'var(--ferro-core)'}
+                stroke={isSnoopy ? '#18181b' : 'var(--accent)'}
+                strokeWidth="2.5"
+              />
             </>
           )}
         </svg>

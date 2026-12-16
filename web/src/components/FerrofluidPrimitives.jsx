@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useContext, useEffect, useId, useRef, useState } from 'react';
 import {
   motion,
   useSpring,
@@ -9,6 +9,9 @@ import {
   AnimatePresence
 } from 'motion/react';
 import { androidBridge } from '../engine/nutritionEngine';
+
+export const ThemeContext = React.createContext('GREEN');
+export const useThemeMode = () => useContext(ThemeContext);
 
 // Exported below createWebGLQuadProgram so it shares the WebGL shader helpers clean of TDZ.
 
@@ -206,12 +209,15 @@ const createWebGLQuadProgram = (canvas, fragmentSource) => {
  * Moving glossy viscous symbiote lumps, stretched elastic goo bridges, and branching ridge-noise webs
  * crawling behind the translucent Liquid Glass UI!
  */
-const VenomSymbioteCanvas = () => {
+const VenomSymbioteCanvas = ({ mode = 'VENOM' }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+
+    const isMercury = mode === 'MERCURY';
+    const isHive = mode === 'HIVE';
 
     const fsSrc = `
       ${GLSL_NOISE_COMMON}
@@ -222,7 +228,6 @@ const VenomSymbioteCanvas = () => {
       uniform float u_ptrActive;
       uniform vec4 u_nodes[7]; // xy = pos in aspect-space, z = radius/weight, w = wobble phase
 
-      // Stretched elastic symbiote goo bridge between two moving lumps (flares at roots, narrows at waist)
       float elasticBridge(vec2 p, vec2 a, vec2 b, float rRoot, float maxDist) {
         vec2 ba = b - a;
         float dist = length(ba);
@@ -230,7 +235,6 @@ const VenomSymbioteCanvas = () => {
         float stretch = 1.0 - smoothstep(maxDist * 0.35, maxDist, dist);
         vec2 pa = p - a;
         float t = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
-        // Parabolic waist pinch (thick flared ends, slender sticky middle strand)
         float pinch = 1.0 - 0.72 * sin(t * 3.14159265);
         float wNoise = snoise(vec3(p * 3.5, u_time * 0.45 + t * 2.0)) * 0.012;
         float localR = max(0.012, rRoot * pinch * stretch + wNoise);
@@ -243,35 +247,34 @@ const VenomSymbioteCanvas = () => {
         float f = 0.0;
         float aspect = u_res.x / u_res.y;
 
-        // 1. Raised 3D bulbous viscous symbiote lumps crawling along edges & seams
         float lumpProximity = 0.0;
         vec2 warp = vec2(
           snoise(vec3(st * 1.9, u_time * 0.28)),
           snoise(vec3(st * 1.9 + vec2(4.7, -2.3), u_time * 0.28))
-        ) * 0.12;
+        ) * ${isMercury ? '0.07' : '0.12'};
 
         for (int i = 0; i < 7; i++) {
           vec4 nd = u_nodes[i];
           vec2 d = (st + warp * 0.52) - nd.xy;
           float r2 = dot(d, d);
-          float rad = nd.z;
-          // Crisp normalized Gaussian so each lump rises into a distinct 3D glossy liquid bulb!
+          float rad = nd.z * ${isMercury ? '1.15' : '1.0'};
           float q = r2 / max(rad * rad, 0.0001);
           f += 1.25 * exp(2.2 * (1.0 - q));
           lumpProximity += exp(-r2 * 4.2);
 
-          // Sticky cursor-reaching Venom tendril shoots out when user's pointer moves near
-          if (u_ptrActive > 0.01) {
+          if (!${isMercury ? 'true' : 'false'} && u_ptrActive > 0.01) {
             f += elasticBridge(st, nd.xy, u_ptr, 0.052, 0.72) * u_ptrActive;
           }
         }
 
-        // 2. Elastic Venom webbing bridges + sliding beads stretching & snapping between lumps
+        if (${isMercury ? 'true' : 'false'}) {
+          return f;
+        }
+
         for (int i = 0; i < 6; i++) {
           vec4 a = u_nodes[i];
           vec4 b = u_nodes[i + 1];
-          f += elasticBridge(st, a.xy, b.xy, 0.068, 1.15);
-          // Satellite micro-droplet sliding along each living web filament
+          f += elasticBridge(st, a.xy, b.xy, ${isHive ? '0.074' : '0.068'}, ${isHive ? '1.24' : '1.15'});
           float slide = 0.5 + 0.36 * sin(u_time * (0.82 + float(i) * 0.21) + a.w);
           vec2 beadPos = mix(a.xy, b.xy, slide);
           if (distance(a.xy, b.xy) < 1.14) {
@@ -283,7 +286,6 @@ const VenomSymbioteCanvas = () => {
         f += elasticBridge(st, u_nodes[2].xy, u_nodes[5].xy, 0.062, 1.20);
         f += elasticBridge(st, u_nodes[1].xy, u_nodes[6].xy, 0.064, 1.16);
 
-        // 3. Multi-scale branching Venom web veins (primary trunks + finer spider-like symbiote capillaries)
         vec2 webWarp = vec2(
           snoise(vec3(st * 1.45, u_time * 0.22)),
           snoise(vec3(st * 1.45 + vec2(5.1, 1.9), u_time * 0.22))
@@ -292,14 +294,13 @@ const VenomSymbioteCanvas = () => {
         float r2 = 1.0 - abs(snoise(vec3((st - webWarp * 0.65) * 3.9 + vec2(2.4, -3.1), u_time * 0.32)));
         float r3 = 1.0 - abs(snoise(vec3((st + webWarp * 0.85) * 6.6 + vec2(-1.8, 4.2), u_time * 0.38)));
 
-        float veinsA = pow(clamp(r1, 0.0, 1.0), 8.6);
+        float veinsA = pow(clamp(r1, 0.0, 1.0), ${isHive ? '7.8' : '8.6'});
         float veinsB = pow(clamp(r2, 0.0, 1.0), 11.8);
         float veinsC = pow(clamp(r3, 0.0, 1.0), 15.0);
 
-        // Concentrate branching webs around screen edges, near moving lumps, and near active cursor
         float edgeMask = smoothstep(0.14, 0.72, length(st * vec2(0.82 / max(aspect, 0.4), 0.70)));
         float ptrMask = u_ptrActive * exp(-dot(st - u_ptr, st - u_ptr) * 3.2) * 0.85;
-        float webEnv = clamp(edgeMask * 0.88 + lumpProximity * 0.62 + ptrMask, 0.0, 1.38);
+        float webEnv = clamp(edgeMask * 0.88 + lumpProximity * 0.62 + ptrMask, 0.0, ${isHive ? '1.52' : '1.38'});
 
         f += (veinsA * 1.28 + veinsB * 0.98 + veinsC * 0.85) * webEnv;
         return f;
@@ -307,7 +308,7 @@ const VenomSymbioteCanvas = () => {
 
       float symbioteHeight(vec2 st, float f) {
         float dome = sqrt(max(0.0, log(max(f, 1.0)) * 0.36));
-        float fold = snoise(vec3(st * 4.8, u_time * 0.42)) * 0.038;
+        float fold = snoise(vec3(st * 4.8, u_time * 0.42)) * ${isMercury ? '0.014' : '0.038'};
         return dome + fold * smoothstep(1.0, 1.35, f);
       }
 
@@ -332,18 +333,17 @@ const VenomSymbioteCanvas = () => {
         vec3 R = reflect(-V, N);
 
         vec3 env = sampleStudioEnv(R, u_accent);
-        float fresnel = mix(0.28, 1.0, pow(max(1.0 - max(dot(V, N), 0.0), 0.0001), 2.3));
-        vec3 base = vec3(0.008, 0.010, 0.016);
+        float fresnel = mix(${isMercury ? '0.52' : '0.28'}, 1.0, pow(max(1.0 - max(dot(V, N), 0.0), 0.0001), 2.3));
+        vec3 base = ${isMercury ? 'vec3(0.05, 0.08, 0.14)' : 'vec3(0.008, 0.010, 0.016)'};
         vec3 color = mix(base, env, fresnel);
 
-        // Razor wet specular catch + subtle theme-accented symbiote outline sheen so black pops on dark glass!
         vec3 halfV = normalize(normalize(vec3(-0.35, 0.75, 0.65)) + V);
         float glint = pow(max(dot(N, halfV), 0.0001), 54.0);
         float rimGlow = pow(max(1.0 - max(dot(V, N), 0.0), 0.0001), 3.2);
-        color += vec3(0.95, 0.98, 1.0) * (glint * 0.92) + u_accent * (rimGlow * 0.45);
+        color += vec3(0.95, 0.98, 1.0) * (glint * 0.92) + u_accent * (rimGlow * ${isHive ? '0.68' : '0.45'});
 
         color = clamp(color, 0.0, 1.0);
-        float outAlpha = alpha * 0.92;
+        float outAlpha = alpha * ${isMercury ? '0.68' : '0.92'};
         gl_FragColor = vec4(color * outAlpha, outAlpha);
       }
     `;
@@ -443,43 +443,328 @@ const VenomSymbioteCanvas = () => {
       if (rafId) cancelAnimationFrame(rafId);
       cleanup();
     };
-  }, []);
+  }, [mode]);
 
   return <canvas ref={canvasRef} width={430} height={860} className="h-full w-full opacity-95" />;
 };
 
-// Vivid HDR Mesh Backdrop + Moving WebGL Venom Symbiote Webs & Lumps
-export const LiquidMeshBackdrop = () => (
+/**
+ * Peanuts Comic Strip Living Backdrop (for SNOOPY theme):
+ * Drifting Schulz hand-inked puffy clouds, fluttering canary-yellow Woodstocks with dashed flight trails,
+ * comic sky tint, and bottom meadow ink grass tufts!
+ */
+const PeanutsWoodstockFlight = ({ top, delay, duration, flip = false }) => (
+  <motion.div
+    initial={{ x: flip ? '110vw' : '-16vw', y: 0 }}
+    animate={{
+      x: flip ? ['110vw', '45vw', '-18vw'] : ['-16vw', '48vw', '112vw'],
+      y: [0, -14, 8, -10, 0]
+    }}
+    transition={{ duration, delay, repeat: Infinity, ease: 'linear' }}
+    className="pointer-events-none fixed left-0 z-0"
+    style={{ top }}
+  >
+    <svg width="64" height="36" viewBox="0 0 64 36" className={flip ? '-scale-x-100' : ''}>
+      {/* Dashed comic flight trail */}
+      <path d="M 2 22 Q 14 14, 24 22" fill="none" stroke="#18181b" strokeWidth="1.6" strokeDasharray="4 4" strokeLinecap="round" />
+      {/* Woodstock canary body + Schulz spiky crest */}
+      <g transform="translate(26, 6)">
+        <path d="M 10 2 L 13 7 L 17 3 L 16 9 L 21 7 L 18 11 C 23 12, 26 16, 25 21 C 23 25, 16 26, 11 23 C 7 21, 7 15, 10 11 L 7 6 Z" fill="#facc15" stroke="#18181b" strokeWidth="2.1" strokeLinejoin="round" />
+        {/* Beak */}
+        <path d="M 24 15 L 31 13 L 25 18 Z" fill="#facc15" stroke="#18181b" strokeWidth="1.8" strokeLinejoin="round" />
+        {/* Flapping Wing */}
+        <motion.path
+          d="M 12 16 Q 4 8, 2 14 Q 6 19, 13 18"
+          fill="#fde047"
+          stroke="#18181b"
+          strokeWidth="1.8"
+          animate={{ rotate: [-14, 22, -14] }}
+          transition={{ duration: 0.38, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ originX: '12px', originY: '16px' }}
+        />
+        <circle cx="21" cy="14" r="1.4" fill="#18181b" />
+      </g>
+    </svg>
+  </motion.div>
+);
+
+const PeanutsSkyBackdrop = () => (
   <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-    <motion.div
-      animate={{ x: [-20, 30, -10, -20], y: [-15, 25, 0, -15], scale: [1, 1.12, 0.96, 1] }}
-      transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[520px] rounded-full blur-[95px]"
-      style={{ background: 'var(--mesh-a)' }}
+    {/* Sunny Peanuts Sunday Sky wash */}
+    <div
+      className="absolute inset-x-0 top-0 h-[44vh]"
+      style={{
+        background: 'linear-gradient(180deg, rgba(125, 211, 252, 0.38) 0%, rgba(250, 204, 21, 0.10) 68%, transparent 100%)'
+      }}
     />
-    <motion.div
-      animate={{ x: [25, -30, 15, 25], y: [15, -20, 10, 15], scale: [1.05, 0.94, 1.1, 1.05] }}
-      transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-1/3 -right-24 h-[380px] w-[380px] rounded-full blur-[100px]"
-      style={{ background: 'var(--mesh-b)' }}
+
+    {/* Hand-inked drifting Schulz Clouds */}
+    <motion.svg
+      width="168"
+      height="74"
+      viewBox="0 0 168 74"
+      animate={{ x: [-20, 42, -20] }}
+      transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+      className="absolute top-6 -left-6 opacity-90"
+    >
+      <path
+        d="M 24 54 C 12 54, 6 44, 14 35 C 12 22, 26 14, 38 22 C 48 10, 74 10, 84 24 C 98 16, 118 22, 118 36 C 132 36, 138 50, 124 54 Z"
+        fill="#fffdf5"
+        stroke="#18181b"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+    </motion.svg>
+
+    <motion.svg
+      width="148"
+      height="66"
+      viewBox="0 0 148 66"
+      animate={{ x: [24, -36, 24] }}
+      transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+      className="absolute top-24 -right-6 opacity-85"
+    >
+      <path
+        d="M 20 50 C 8 50, 6 38, 16 32 C 18 18, 38 14, 48 24 C 60 12, 86 14, 94 28 C 110 26, 122 40, 110 50 Z"
+        fill="#fffdf5"
+        stroke="#18181b"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+    </motion.svg>
+
+    {/* Fluttering Woodstocks gliding across screen margins & gaps */}
+    <PeanutsWoodstockFlight top="11vh" delay={0} duration={15} />
+    <PeanutsWoodstockFlight top="43vh" delay={4} duration={19} flip />
+    <PeanutsWoodstockFlight top="78vh" delay={2} duration={17} />
+
+    {/* Bottom Meadow Grass & Iconic Charlie Brown Zig-Zag Horizon Accent */}
+    <div
+      className="absolute inset-x-0 bottom-0 h-20"
+      style={{
+        background: 'linear-gradient(180deg, transparent 0%, rgba(163, 230, 53, 0.24) 65%, rgba(101, 163, 13, 0.28) 100%)'
+      }}
     />
-    <motion.div
-      animate={{ x: [-20, 20, -20], y: [20, -15, 20] }}
-      transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute -bottom-24 -left-20 h-[360px] w-[360px] rounded-full blur-[95px]"
-      style={{ background: 'var(--mesh-c)' }}
-    />
-    <div className="absolute inset-0">
-      <VenomSymbioteCanvas />
-    </div>
+    <svg className="absolute inset-x-0 bottom-0 h-8 w-full opacity-45" preserveAspectRatio="none" viewBox="0 0 400 32">
+      <path
+        d="M0,32 L12,18 L20,32 L36,16 L46,32 L74,20 L84,32 L120,14 L132,32 L180,19 L190,32 L245,15 L258,32 L310,18 L322,32 L366,14 L380,32 L400,22"
+        fill="none"
+        stroke="#18181b"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   </div>
 );
+
+// Theme-Reactive Living Backdrop (Each theme fundamentally changes the visual universe!)
+export const LiquidMeshBackdrop = () => {
+  const theme = useThemeMode();
+
+  if (theme === 'SNOOPY') {
+    return <PeanutsSkyBackdrop />;
+  }
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <motion.div
+        animate={{ x: [-20, 30, -10, -20], y: [-15, 25, 0, -15], scale: [1, 1.12, 0.96, 1] }}
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[520px] rounded-full blur-[95px]"
+        style={{ background: 'var(--mesh-a)' }}
+      />
+      <motion.div
+        animate={{ x: [25, -30, 15, 25], y: [15, -20, 10, 15], scale: [1.05, 0.94, 1.1, 1.05] }}
+        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/3 -right-24 h-[380px] w-[380px] rounded-full blur-[100px]"
+        style={{ background: 'var(--mesh-b)' }}
+      />
+      <motion.div
+        animate={{ x: [-20, 20, -20], y: [20, -15, 20] }}
+        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -bottom-24 -left-20 h-[360px] w-[360px] rounded-full blur-[95px]"
+        style={{ background: 'var(--mesh-c)' }}
+      />
+      {theme !== 'BEIGE' && (
+        <div className="absolute inset-0">
+          <VenomSymbioteCanvas
+            mode={theme === 'GLASS' ? 'MERCURY' : theme === 'PURPLE' ? 'HIVE' : 'VENOM'}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+/**
+ * Peanuts Comic Hero Centerpiece (for SNOOPY theme):
+ * Animated Snoopy relaxing/happy-dancing on top of his Iconic Red Doghouse with tiny yellow Woodstock!
+ */
+const SnoopyDoghouseHero = ({ isOver, impulseKey }) => {
+  const [excited, setExcited] = useState(false);
+
+  useEffect(() => {
+    if (impulseKey > 0) {
+      setExcited(true);
+      const timer = setTimeout(() => setExcited(false), 1100);
+      return () => clearTimeout(timer);
+    }
+  }, [impulseKey]);
+
+  return (
+    <motion.div
+      onPointerEnter={() => setExcited(true)}
+      onPointerLeave={() => setExcited(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        androidBridge.haptic('confirm');
+        setExcited((v) => !v);
+      }}
+      whileTap={{ scale: 0.94 }}
+      className="relative h-[142px] w-[144px] shrink-0 cursor-pointer select-none flex items-center justify-center"
+    >
+      {/* Floating Peanuts Comic Speech Bubble with Pointer Wedge */}
+      <AnimatePresence>
+        {(excited || isOver) && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.7 }}
+            animate={{ opacity: 1, y: -4, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.8 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+            className="absolute -top-2 right-1 z-20 rounded-full bg-[#fffdf5] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#18181b]"
+            style={{ border: '2px solid #18181b', boxShadow: '2px 2px 0 #18181b' }}
+          >
+            {isOver ? 'URP!' : 'SUPPER! ♪'}
+            <span
+              className="absolute -bottom-1.5 left-4 h-2.5 w-2.5 rotate-45 bg-[#fffdf5]"
+              style={{ borderRight: '2px solid #18181b', borderBottom: '2px solid #18181b' }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <svg viewBox="0 0 150 144" className="h-full w-full overflow-visible">
+        {/* Hand-inked Iconic Red Peanuts Doghouse */}
+        <g>
+          {/* Wooden Front Wall */}
+          <rect x="28" y="84" width="94" height="50" rx="3" fill="#fde68a" stroke="#18181b" strokeWidth="2.8" />
+          {/* Slats */}
+          <line x1="28" y1="101" x2="122" y2="101" stroke="#18181b" strokeWidth="1.6" strokeOpacity="0.45" />
+          <line x1="28" y1="118" x2="122" y2="118" stroke="#18181b" strokeWidth="1.6" strokeOpacity="0.45" />
+          {/* Dark Arched Doghouse Doorway */}
+          <path d="M 58 134 L 58 106 C 58 95, 92 95, 92 106 L 92 134 Z" fill="#18181b" />
+          {/* Classic Red Slanted Pitched Roof */}
+          <path
+            d="M 16 86 L 75 56 L 134 86 L 126 95 L 75 70 L 24 95 Z"
+            fill="#e11d48"
+            stroke="#18181b"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+        </g>
+
+        {/* Animated Snoopy chilling / dancing atop the red doghouse roof */}
+        <motion.g
+          animate={
+            excited
+              ? { y: [0, -10, -2, -8, 0], rotate: [0, -3, 3, -2, 0] }
+              : { y: [0, -2, 0] }
+          }
+          transition={
+            excited
+              ? { duration: 0.75, repeat: Infinity, ease: 'easeInOut' }
+              : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+          }
+          style={{ originX: '75px', originY: '68px' }}
+        >
+          {/* Snoopy Beagle Body & Upward Hind Foot */}
+          <path
+            d="M 42 74 C 38 66, 46 58, 56 60 L 90 58 C 98 58, 102 65, 96 71 L 46 76 Z"
+            fill="#ffffff"
+            stroke="#18181b"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          {/* Tail wagging */}
+          <motion.path
+            d="M 42 66 Q 32 58, 34 50"
+            fill="none"
+            stroke="#18181b"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            animate={{ rotate: excited ? [-18, 22, -18] : [-5, 10, -5] }}
+            transition={{ duration: excited ? 0.3 : 1.8, repeat: Infinity }}
+            style={{ originX: '42px', originY: '66px' }}
+          />
+          {/* Front Foot / Paw resting on belly */}
+          <ellipse cx="44" cy="57" rx="8" ry="5" transform="rotate(-18 44 57)" fill="#ffffff" stroke="#18181b" strokeWidth="2.5" />
+          {/* Red Dog Collar */}
+          <path d="M 86 58 L 93 70" stroke="#e11d48" strokeWidth="4.2" strokeLinecap="round" />
+
+          {/* Snoopy Head & Classic Large Rounded Beagle Snout */}
+          <g transform="translate(82, 24)">
+            <path
+              d="M 4 28 C -4 26, -6 14, 4 10 C 12 4, 28 2, 36 10 C 44 16, 42 28, 30 30 C 20 32, 12 31, 4 28 Z"
+              fill="#ffffff"
+              stroke="#18181b"
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            {/* Big Shiny Black Nose */}
+            <ellipse cx="38" cy="14" rx="4.6" ry="3.8" fill="#18181b" />
+            <circle cx="37" cy="12.8" r="1.2" fill="#ffffff" />
+            {/* Happy Comic Eye / Smile */}
+            {excited ? (
+              <ellipse cx="22" cy="14" rx="2.1" ry="3.2" fill="#18181b" />
+            ) : (
+              <path d="M 18 15 Q 22 12, 26 15" fill="none" stroke="#18181b" strokeWidth="2.2" strokeLinecap="round" />
+            )}
+            <path d="M 14 23 Q 22 27, 29 23" fill="none" stroke="#18181b" strokeWidth="2.0" strokeLinecap="round" />
+            {/* Signature Floppy Black Beagle Ear reacting with spring physics! */}
+            <motion.path
+              d="M 8 18 C 0 18, -5 30, 0 38 C 4 42, 12 38, 12 28 C 12 22, 11 18, 8 18 Z"
+              fill="#18181b"
+              animate={{ rotate: excited ? [0, 32, -8, 26, 0] : [0, 6, 0] }}
+              transition={{ duration: excited ? 0.55 : 2.8, repeat: Infinity }}
+              style={{ originX: '9px', originY: '19px' }}
+            />
+          </g>
+
+          {/* Tiny Canary-Yellow Woodstock perched cleanly on Snoopy's belly (wrapped outer g preserves translate) */}
+          <g transform="translate(56, 36)">
+            <motion.g
+              animate={excited ? { y: [-1, -7, -1], rotate: [-6, 8, -6] } : { y: [0, -2, 0] }}
+              transition={{ duration: excited ? 0.45 : 2.1, repeat: Infinity }}
+              style={{ originX: '10px', originY: '12px' }}
+            >
+              <path
+                d="M 7 1 L 9 5 L 13 2 L 11 7 L 15 6 L 12 9 C 16 10, 18 14, 16 18 C 14 21, 8 21, 5 18 C 3 15, 4 10, 7 8 L 4 3 Z"
+                fill="#facc15"
+                stroke="#18181b"
+                strokeWidth="2.0"
+                strokeLinejoin="round"
+              />
+              <path d="M 16 12 L 22 10 L 17 15 Z" fill="#facc15" stroke="#18181b" strokeWidth="1.7" />
+              <circle cx="13.5" cy="11.5" r="1.2" fill="#18181b" />
+            </motion.g>
+          </g>
+        </motion.g>
+      </svg>
+    </motion.div>
+  );
+};
+
+export const FerrofluidOrb3D = (props) => {
+  const theme = useThemeMode();
+  return theme === 'SNOOPY' ? <SnoopyDoghouseHero {...props} /> : <FerrofluidOrb3DCanvas {...props} />;
+};
 
 /**
  * WebGL Real Flowy Ferrofluid Droplet Sphere:
  * Continuous organic metaball + simplex noise flow with studio specular normal shading (no sin sawteeth!)
  */
-export const FerrofluidOrb3D = ({ ratio, isOver, impulseKey, dragVelRef }) => {
+const FerrofluidOrb3DCanvas = ({ ratio, isOver, impulseKey, dragVelRef }) => {
   const canvasRef = useRef(null);
   const ptrRef = useRef({ px: 0.0, py: 0.0, pull: 0.0, burst: 0.0 });
 
@@ -696,9 +981,81 @@ export const FerrofluidOrb3D = ({ ratio, isOver, impulseKey, dragVelRef }) => {
 };
 
 /**
+ * Peanuts Charlie Brown Zig-Zag & Red Supper Bowl Progress Meter (for SNOOPY theme)
+ */
+const PeanutsSupperBar = ({ ratio, isOver, impulseKey }) => {
+  const pct = Math.min(100, Math.max(6, Math.round(ratio * 100)));
+  const uid = useId().replace(/:/g, '');
+  const [bump, setBump] = useState(false);
+
+  useEffect(() => {
+    if (impulseKey > 0) {
+      setBump(true);
+      const t = setTimeout(() => setBump(false), 600);
+      return () => clearTimeout(t);
+    }
+  }, [impulseKey]);
+
+  return (
+    <div
+      onClick={() => setBump((b) => !b)}
+      className="relative mt-3 h-7 w-full flex items-center cursor-pointer select-none"
+    >
+      <div
+        className="relative h-4 w-full rounded-full overflow-hidden bg-[#fff9e6]"
+        style={{ border: '2px solid #18181b', boxShadow: '2px 2px 0 #18181b' }}
+      >
+        <motion.div
+          animate={{ width: `${pct}%` }}
+          transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+          className="relative h-full overflow-hidden"
+          style={{
+            background: isOver ? '#dc2626' : '#facc15',
+            borderRight: '2px solid #18181b'
+          }}
+        >
+          {/* Iconic Charlie Brown Black Zig-Zag Chevron */}
+          <svg className="h-full w-full" preserveAspectRatio="none" viewBox="0 0 240 16">
+            <defs>
+              <pattern id={`zigzag-${uid}`} width="24" height="16" patternUnits="userSpaceOnUse">
+                <path
+                  d="M0,12 L6,4 L12,12 L18,4 L24,12"
+                  fill="none"
+                  stroke="#18181b"
+                  strokeWidth="2.8"
+                  strokeLinejoin="miter"
+                />
+              </pattern>
+            </defs>
+            <rect width="240" height="16" fill={`url(#zigzag-${uid})`} />
+          </svg>
+        </motion.div>
+      </div>
+
+      {/* Tiny Red "SUPPER" Bowl riding at the progress edge */}
+      <motion.div
+        animate={{ left: `calc(${Math.min(93, Math.max(4, pct))}% - 12px)`, y: bump ? -5 : 0, rotate: bump ? [-8, 8, 0] : 0 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+        className="pointer-events-none absolute top-1/2 -translate-y-1/2 z-10"
+      >
+        <svg width="26" height="18" viewBox="0 0 26 18">
+          <path d="M 3 5 L 23 5 L 25 15 Q 13 17, 1 15 Z" fill="#e11d48" stroke="#18181b" strokeWidth="2.1" strokeLinejoin="round" />
+          <ellipse cx="13" cy="5" rx="10" ry="2.6" fill="#fef08a" stroke="#18181b" strokeWidth="1.8" />
+        </svg>
+      </motion.div>
+    </div>
+  );
+};
+
+export const FerrofluidCapillaryBar = (props) => {
+  const theme = useThemeMode();
+  return theme === 'SNOOPY' ? <PeanutsSupperBar {...props} /> : <FerrofluidCapillaryBarCanvas {...props} />;
+};
+
+/**
  * Viscous Ferrofluid Capillary Bar (Smooth Organic Surface-Tension Liquid Meniscus)
  */
-export const FerrofluidCapillaryBar = ({ ratio, isOver, impulseKey }) => {
+const FerrofluidCapillaryBarCanvas = ({ ratio, isOver, impulseKey }) => {
   const canvasRef = useRef(null);
   const hoverRef = useRef({ active: false, x: 0.5, burst: 0 });
 
@@ -828,9 +1185,62 @@ export const FerrofluidCapillaryBar = ({ ratio, isOver, impulseKey }) => {
 };
 
 /**
+ * Peanuts Comic Stamp Badge for Macro Cards (Bone / Woodstock Crest / Comic Sun)
+ */
+const PeanutsMacroBadge = ({ color }) => {
+  const [pop, setPop] = useState(false);
+  const isSecondary = color.includes('secondary');
+  const isWarm = color.includes('warm');
+
+  return (
+    <motion.div
+      onPointerEnter={() => setPop(true)}
+      onPointerLeave={() => setPop(false)}
+      onClick={() => setPop((v) => !v)}
+      animate={{ rotate: pop ? 14 : -4, scale: pop ? 1.18 : 1 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+      className="flex h-7 w-7 items-center justify-center rounded-full cursor-pointer"
+      style={{
+        background: isWarm ? '#fde047' : isSecondary ? '#bae6fd' : '#fecdd3',
+        border: '2px solid #18181b',
+        boxShadow: '2px 2px 0 #18181b'
+      }}
+    >
+      {isSecondary ? (
+        <svg width="16" height="16" viewBox="0 0 20 20">
+          <path d="M 3 12 L 8 6 L 12 12 L 17 6" fill="none" stroke="#18181b" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : isWarm ? (
+        <svg width="16" height="16" viewBox="0 0 20 20">
+          <circle cx="10" cy="10" r="3.2" fill="#18181b" />
+          <circle cx="6" cy="6.5" r="1.6" fill="#18181b" />
+          <circle cx="10" cy="5" r="1.6" fill="#18181b" />
+          <circle cx="14" cy="6.5" r="1.6" fill="#18181b" />
+        </svg>
+      ) : (
+        <svg width="16" height="16" viewBox="0 0 24 24">
+          <path
+            d="M 6 9 C 4 9, 4 12, 6 12 C 4 12, 4 15, 6 15 L 8 14 L 16 14 L 18 15 C 20 15, 20 12, 18 12 C 20 12, 20 9, 18 9 L 16 10 L 8 10 Z"
+            fill="#fffdf5"
+            stroke="#18181b"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </motion.div>
+  );
+};
+
+export const MicroFerroBead = (props) => {
+  const theme = useThemeMode();
+  return theme === 'SNOOPY' ? <PeanutsMacroBadge {...props} /> : <MicroFerroBeadGoo {...props} />;
+};
+
+/**
  * Gooey SVG Metaball Micro-Droplet Indicator for Macro Cards
  */
-export const MicroFerroBead = ({ pct, color }) => {
+const MicroFerroBeadGoo = ({ pct, color }) => {
   const [pulled, setPulled] = useState(false);
   const uid = useId().replace(/:/g, '');
   const scale = 0.88 + Math.min(1, pct / 100) * 0.22;
@@ -891,12 +1301,113 @@ export const MicroFerroBead = ({ pct, color }) => {
 };
 
 /**
+ * Peanuts Vintage Comic-Strip Bottom Pill Nav (for SNOOPY theme):
+ * Draggable 1:1 Doghouse-Roof Rider sliding smoothly across Supper / Scouts / Strip!
+ */
+const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
+  const barRef = useRef(null);
+  const activeIdx = Math.max(0, tabs.findIndex((t) => t.id === activePage));
+  const thumbX = useSpring((activeIdx / Math.max(tabs.length, 1)) * 100, {
+    stiffness: 420,
+    damping: 28
+  });
+
+  useEffect(() => {
+    thumbX.set((activeIdx / Math.max(tabs.length, 1)) * 100);
+  }, [activeIdx, tabs.length, thumbX]);
+
+  const handlePointer = (clientX, commit = false) => {
+    const el = barRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const rel = Math.max(0.02, Math.min(0.98, (clientX - rect.left) / Math.max(rect.width, 1)));
+    const idx = Math.min(tabs.length - 1, Math.max(0, Math.floor(rel * tabs.length)));
+    if (commit) {
+      thumbX.set((idx / tabs.length) * 100);
+      androidBridge.haptic('confirm');
+    } else {
+      const clampedLeft = Math.max(0, Math.min((tabs.length - 1) / tabs.length, rel - 0.5 / tabs.length));
+      thumbX.set(clampedLeft * 100);
+    }
+    const targetTab = tabs[idx];
+    if (targetTab && targetTab.id !== activePage) {
+      androidBridge.haptic('tick');
+      onSelect(targetTab.id);
+    }
+  };
+
+  return (
+    <nav className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none">
+      <div
+        ref={barRef}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          handlePointer(e.clientX, false);
+        }}
+        onPointerMove={(e) => {
+          if (e.buttons > 0) handlePointer(e.clientX, false);
+        }}
+        onPointerUp={(e) => handlePointer(e.clientX, true)}
+        className="relative h-[58px] w-full rounded-full bg-[#fffdf5] p-1.5 cursor-grab active:cursor-grabbing touch-none"
+        style={{
+          border: '2.5px solid #18181b',
+          boxShadow: '0 6px 0 #18181b'
+        }}
+      >
+        {/* Sliding Canary-Yellow Comic Pill + Mini Snoopy Ear Crest */}
+        <motion.div
+          style={{
+            left: useTransform(thumbX, (v) => `calc(${v}% + 6px)`),
+            width: `calc(${100 / tabs.length}% - 8px)`
+          }}
+          className="pointer-events-none absolute top-1.5 bottom-1.5 rounded-full bg-[#facc15]"
+        >
+          <div className="h-full w-full rounded-full" style={{ border: '2px solid #18181b', boxShadow: '2px 2px 0 #18181b' }} />
+          {/* Crisp Inked Miniature Red Doghouse Crest (replaces fuzzy emoji) */}
+          <div
+            className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-5 w-7 items-center justify-center rounded-full bg-[#e11d48]"
+            style={{ border: '2px solid #18181b', boxShadow: '1px 1px 0 #18181b' }}
+          >
+            <svg width="14" height="12" viewBox="0 0 16 12">
+              <path d="M 1 8 L 8 2 L 15 8" fill="none" stroke="#fffdf5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="8" cy="8.5" r="2" fill="#facc15" />
+            </svg>
+          </div>
+        </motion.div>
+
+        <div className="pointer-events-none relative z-10 grid h-full grid-cols-3">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activePage === tab.id;
+            return (
+              <div
+                key={tab.id}
+                className="flex items-center justify-center gap-1.5 text-sm font-bold tracking-wide"
+                style={{ color: active ? '#18181b' : '#52525b' }}
+              >
+                <Icon className="h-3.5 w-3.5" style={{ color: active ? '#e11d48' : undefined }} />
+                <span>{tab.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export const FerrofluidTestTubeNav = (props) => {
+  const theme = useThemeMode();
+  return theme === 'SNOOPY' ? <PeanutsComicStripNav {...props} /> : <FerrofluidTestTubeNavCanvas {...props} />;
+};
+
+/**
  * Figma iOS 26 Floating Glassmorphic Bar + Compact (~25-30%) WebGL Flowy Ferrofluid:
  * - Unmistakable luminous frosted glassmorphic capsule floating at the bottom
  * - Invisible magnet inside slides across Fuel / Forge / Pulse on tap or drag
  * - ~25-30% compact glossy liquid ferrofluid mass hugs and flows viscously on the OUTSIDE of the glass bar
  */
-export const FerrofluidTestTubeNav = ({ tabs, activePage, onSelect }) => {
+const FerrofluidTestTubeNavCanvas = ({ tabs, activePage, onSelect }) => {
   const tubeRef = useRef(null);
   const canvasRef = useRef(null);
   const activeIdx = Math.max(0, tabs.findIndex((t) => t.id === activePage));
@@ -1244,11 +1755,37 @@ export const FerrofluidTestTubeNav = ({ tabs, activePage, onSelect }) => {
   );
 };
 
+export const FerrofluidButton = (props) => {
+  const theme = useThemeMode();
+  if (theme === 'SNOOPY') {
+    const { children, onClick, type = 'button', className = '', ariaLabel } = props;
+    return (
+      <motion.button
+        type={type}
+        aria-label={ariaLabel}
+        whileTap={{ y: 2, boxShadow: '1px 1px 0 #18181b' }}
+        onClick={(e) => {
+          androidBridge.haptic('confirm');
+          onClick?.(e);
+        }}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-full bg-[#e11d48] px-4 py-2 text-xs font-bold tracking-wide text-white cursor-pointer select-none ${className}`}
+        style={{
+          border: '2px solid #18181b',
+          boxShadow: '3px 3px 0 #18181b'
+        }}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+  return <FerrofluidButtonMagnet {...props} />;
+};
+
 /**
  * GSAP-Vault Ferrofluid Magnet Button:
  * Glossy dark metallic body that pulls toward cursor AND forms subtle Rosensweig perimeter peaks on hover
  */
-export const FerrofluidButton = ({
+const FerrofluidButtonMagnet = ({
   children,
   onClick,
   type = 'button',
@@ -1421,6 +1958,9 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
     }
   };
 
+  const theme = useThemeMode();
+  const isSnoopy = theme === 'SNOOPY';
+
   return (
     <div className="flex flex-col gap-2 select-none">
       {label && (
@@ -1446,12 +1986,22 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
         onPointerCancel={() => setDragging(false)}
         className="relative h-6 w-full flex items-center cursor-pointer touch-none"
       >
-        <div className="h-2 w-full rounded-full overflow-hidden" style={{ background: 'var(--pill-bg)' }}>
+        <div
+          className="h-2.5 w-full rounded-full overflow-hidden"
+          style={{
+            background: 'var(--pill-bg)',
+            border: isSnoopy ? '1.5px solid #18181b' : undefined
+          }}
+        >
           <motion.div
             animate={{ width: `${pct}%` }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
             className="h-full rounded-full"
-            style={{ background: 'linear-gradient(90deg, var(--accent), var(--secondary))' }}
+            style={{
+              background: isSnoopy
+                ? '#facc15'
+                : 'linear-gradient(90deg, var(--accent), var(--secondary))'
+            }}
           />
         </div>
 
@@ -1462,12 +2012,20 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
           }}
           transition={{ type: 'spring', stiffness: 450, damping: 24 }}
           className="pointer-events-none absolute h-[22px] w-[22px] rounded-full flex items-center justify-center"
-          style={{
-            background: 'radial-gradient(circle at 32% 28%, var(--ferro-rim), var(--ferro-core) 70%)',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.4)'
-          }}
+          style={
+            isSnoopy
+              ? {
+                  background: '#e11d48',
+                  border: '2px solid #18181b',
+                  boxShadow: '2px 2px 0 #18181b'
+                }
+              : {
+                  background: 'radial-gradient(circle at 32% 28%, var(--ferro-rim), var(--ferro-core) 70%)',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.4)'
+                }
+          }
         >
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: isSnoopy ? '#fffdf5' : 'var(--accent)' }} />
         </motion.div>
       </div>
     </div>
@@ -1475,15 +2033,19 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
 };
 
 /**
- * Crisp Liquid Glass Segmented Toggle
+ * Crisp Liquid Glass Segmented Toggle (adapts into Peanuts Yellow Stamp in SNOOPY mode)
  */
 export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-toggle' }) => {
+  const theme = useThemeMode();
+  const isSnoopy = theme === 'SNOOPY';
+
   return (
     <div
       className="relative grid rounded-full p-1"
       style={{
         gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
-        background: 'var(--pill-bg)'
+        background: 'var(--pill-bg)',
+        border: isSnoopy ? '2px solid #18181b' : undefined
       }}
     >
       {options.map((opt) => {
@@ -1497,17 +2059,27 @@ export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-t
               onChange(opt.value);
             }}
             className="relative py-1.5 text-xs font-semibold tracking-tight"
-            style={{ color: active ? '#f8fafc' : 'var(--ink-secondary)' }}
+            style={{
+              color: active ? (isSnoopy ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)'
+            }}
           >
             {active && (
               <motion.div
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 420, damping: 30 }}
                 className="absolute inset-0 rounded-full"
-                style={{
-                  background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.28)'
-                }}
+                style={
+                  isSnoopy
+                    ? {
+                        background: '#facc15',
+                        border: '2px solid #18181b',
+                        boxShadow: '1.5px 1.5px 0 #18181b'
+                      }
+                    : {
+                        background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.28)'
+                      }
+                }
               />
             )}
             <span className="relative z-10">{opt.label}</span>

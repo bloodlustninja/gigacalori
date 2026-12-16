@@ -23,7 +23,8 @@ import {
   AnimatedNumber,
   DraggableGlassModule,
   FerrofluidButton,
-  FluidSheet
+  FluidSheet,
+  useThemeMode
 } from './FerrofluidPrimitives';
 
 export const ForgeView = React.forwardRef(({
@@ -66,6 +67,9 @@ export const ForgeView = React.forwardRef(({
   const [actName, setActName] = useState('');
   const [actKcal, setActKcal] = useState('');
 
+  const theme = useThemeMode();
+  const isSnoopy = theme === 'SNOOPY';
+  const isHive = theme === 'PURPLE';
   const activeSplit = weeklySplits[selectedDayIdx] || 'PUSH';
   const exercises = customRoutines[activeSplit] || ROUTINES[activeSplit] || ROUTINES.CUSTOM;
   const completedCount = exercises.filter((ex) => checkedExercises[ex.id]).length;
@@ -118,7 +122,7 @@ export const ForgeView = React.forwardRef(({
         <div className="flex items-center justify-between">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
-              {DAY_LABELS[selectedDayIdx]} · {progressPct}% Complete
+              {isSnoopy ? `BEAGLE SCOUTS · ${DAY_LABELS[selectedDayIdx]} · ${progressPct}%` : `${DAY_LABELS[selectedDayIdx]} · ${progressPct}% Complete`}
             </span>
             <h2 className="text-2xl font-extrabold tracking-tight mt-0.5">{activeSplit}</h2>
           </div>
@@ -156,7 +160,7 @@ export const ForgeView = React.forwardRef(({
               style={{ background: 'var(--pill-bg)', color: 'var(--warm)' }}
             >
               <Flame className="h-3.5 w-3.5" />
-              Focus
+              {isSnoopy ? 'Camp' : 'Focus'}
             </button>
           </div>
         </div>
@@ -176,16 +180,24 @@ export const ForgeView = React.forwardRef(({
                   else onSelectDay(idx);
                 }}
                 className="relative flex flex-col items-center rounded-xl py-2 px-0.5 text-center transition-colors"
-                style={{ color: isSelected ? '#f8fafc' : 'var(--ink-secondary)' }}
+                style={{ color: isSelected ? (isSnoopy ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)' }}
               >
                 {isSelected && (
                   <motion.div
                     layoutId="forge-day-liquid"
                     transition={{ type: 'spring', stiffness: 420, damping: 30 }}
                     className="absolute inset-0 rounded-xl"
-                    style={{
-                      background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)'
-                    }}
+                    style={
+                      isSnoopy
+                        ? {
+                            background: '#facc15',
+                            border: '2px solid #18181b',
+                            boxShadow: '1.5px 1.5px 0 #18181b'
+                          }
+                        : {
+                            background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)'
+                          }
+                    }
                   />
                 )}
                 <span className="relative z-10 text-[9px] font-semibold opacity-75">{day}</span>
@@ -205,7 +217,7 @@ export const ForgeView = React.forwardRef(({
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
           <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
-            Protocol ({completedCount}/{exercises.length})
+            {isSnoopy ? `Scout Merit Drills (${completedCount}/${exercises.length})` : isHive ? `Hive Drills (${completedCount}/${exercises.length})` : `Protocol (${completedCount}/${exercises.length})`}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -266,9 +278,9 @@ export const ForgeView = React.forwardRef(({
                   >
                     <svg viewBox="0 0 36 36" className="h-full w-full overflow-visible">
                       <motion.path
-                        fill={checked ? 'var(--ferro-core)' : 'var(--pill-bg)'}
-                        stroke={checked ? 'var(--accent)' : 'rgba(255,255,255,0.16)'}
-                        strokeWidth="1.2"
+                        fill={checked ? (isSnoopy ? '#facc15' : 'var(--ferro-core)') : 'var(--pill-bg)'}
+                        stroke={isSnoopy ? '#18181b' : checked ? 'var(--accent)' : 'var(--ink-tertiary)'}
+                        strokeWidth={isSnoopy ? '2.2' : '1.2'}
                         initial={false}
                         d="M18,5 C25,5 31,11 31,18 C31,25 25,31 18,31 C11,31 5,25 5,18 C5,11 11,5 18,5 Z"
                         animate={{
@@ -279,7 +291,7 @@ export const ForgeView = React.forwardRef(({
                         transition={{ type: 'spring', stiffness: 420, damping: 20 }}
                       />
                     </svg>
-                    {checked && <Check className="absolute h-3.5 w-3.5 stroke-[3]" style={{ color: 'var(--accent)' }} />}
+                    {checked && <Check className="absolute h-3.5 w-3.5 stroke-[3]" style={{ color: isSnoopy ? '#18181b' : 'var(--accent)' }} />}
                   </motion.button>
 
                   <div className="min-w-0 flex-1">

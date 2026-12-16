@@ -13,7 +13,8 @@ import {
   MicroFerroBead,
   FerrofluidButton,
   DraggableGlassModule,
-  AnimatedNumber
+  AnimatedNumber,
+  useThemeMode
 } from './FerrofluidPrimitives';
 import { previewFoodInput, androidBridge } from '../engine/nutritionEngine';
 
@@ -118,6 +119,7 @@ export const FuelView = React.forwardRef(({
   customVariants,
   direction
 }, ref) => {
+  const theme = useThemeMode();
   const [input, setInput] = useState('');
   const [multiplier, setMultiplier] = useState(1);
   const [burnInput, setBurnInput] = useState('');
@@ -469,7 +471,7 @@ export const FuelView = React.forwardRef(({
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
           <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
-            Today&apos;s Log ({intakeUnits.length})
+            {theme === 'SNOOPY' ? `Supper Log (${intakeUnits.length})` : theme === 'PURPLE' ? `Hive Intake (${intakeUnits.length})` : `Today's Log (${intakeUnits.length})`}
           </span>
           <span className="text-[11px]" style={{ color: 'var(--ink-tertiary)' }}>
             Swipe left to remove

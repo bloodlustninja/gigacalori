@@ -51,22 +51,22 @@
   }
 
   [data-theme="GLASS"] {
-    /* GLASS -> TITANIUM CYAN */
+    /* GLASS -> TITANIUM PRISM (Spatial Chromatic Dispersion) */
     --bg: #050811;
     --mesh-a: rgba(56, 189, 248, 0.42);
     --mesh-b: rgba(14, 165, 233, 0.28);
     --mesh-c: rgba(20, 184, 166, 0.26);
-    --glass-bg: rgba(255, 255, 255, 0.068);
-    --glass-bg-elevated: rgba(14, 22, 36, 0.74);
-    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.44) 0%, rgba(56,189,248,0.10) 45%, rgba(255,255,255,0.22) 100%);
+    --glass-bg: rgba(255, 255, 255, 0.088);
+    --glass-bg-elevated: rgba(14, 22, 36, 0.72);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.68) 0%, rgba(56,189,248,0.28) 38%, rgba(244,114,182,0.22) 68%, rgba(255,255,255,0.45) 100%);
     --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.68);
     --ink: #f1f5f9;
-    --ink-secondary: rgba(241, 245, 249, 0.64);
-    --ink-tertiary: rgba(241, 245, 249, 0.40);
-    --pill-bg: rgba(255, 255, 255, 0.09);
+    --ink-secondary: rgba(241, 245, 249, 0.68);
+    --ink-tertiary: rgba(241, 245, 249, 0.44);
+    --pill-bg: rgba(255, 255, 255, 0.11);
     --ferro-core: #04070e;
-    --ferro-mid: #1a293d;
-    --ferro-rim: #7dd3fc;
+    --ferro-mid: #334155;
+    --ferro-rim: #bae6fd;
     --accent: #38bdf8;
     --secondary: #2dd4bf;
     --warm: #fbbf24;
@@ -74,26 +74,53 @@
   }
 
   [data-theme="BEIGE"] {
-    /* BEIGE -> PORCELAIN DAYLIGHT (Rich Saturated Sky/Apricot Underlay so Light Glass Refracts!) */
-    --bg: #dce3ee;
-    --mesh-a: rgba(255, 138, 101, 0.50);
-    --mesh-b: rgba(96, 165, 250, 0.48);
-    --mesh-c: rgba(167, 139, 250, 0.36);
-    --glass-bg: rgba(255, 255, 255, 0.56);
-    --glass-bg-elevated: rgba(255, 255, 255, 0.84);
-    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.8) 100%);
-    --glass-shadow: 0 20px 42px -14px rgba(15, 23, 42, 0.14);
-    --ink: #0f172a;
-    --ink-secondary: rgba(15, 23, 42, 0.62);
-    --ink-tertiary: rgba(15, 23, 42, 0.42);
-    --pill-bg: rgba(15, 23, 42, 0.06);
-    --ferro-core: #0b0f19;
-    --ferro-mid: #283548;
-    --ferro-rim: #94a3b8;
+    /* BEIGE -> EDITORIAL PORCELAIN DAYLIGHT */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --bg: #e8e2d8;
+    --mesh-a: rgba(255, 138, 101, 0.44);
+    --mesh-b: rgba(96, 165, 250, 0.40);
+    --mesh-c: rgba(245, 158, 11, 0.28);
+    --glass-bg: rgba(255, 252, 247, 0.64);
+    --glass-bg-elevated: rgba(255, 252, 247, 0.88);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(234,88,12,0.18) 50%, rgba(255,255,255,0.85) 100%);
+    --glass-shadow: 0 20px 42px -14px rgba(28, 25, 23, 0.14);
+    --ink: #1c1917;
+    --ink-secondary: rgba(28, 25, 23, 0.66);
+    --ink-tertiary: rgba(28, 25, 23, 0.44);
+    --pill-bg: rgba(28, 25, 23, 0.065);
+    --ferro-core: #1c1917;
+    --ferro-mid: #44403c;
+    --ferro-rim: #a8a29e;
     --accent: #ea580c;
     --secondary: #2563eb;
     --warm: #d97706;
     --alert: #e11d48;
+  }
+
+  [data-theme="SNOOPY"] {
+    /* SNOOPY -> PEANUTS VINTAGE SUNDAY COMIC STRIP WORLD */
+    --font-sans: 'Patrick Hand', 'Comic Neue', system-ui, sans-serif;
+    --font-display: 'Bangers', 'Patrick Hand', cursive, sans-serif;
+    --font-mono: 'Patrick Hand', 'JetBrains Mono', monospace;
+    --bg: #fbf4de;
+    --mesh-a: rgba(250, 204, 21, 0.36);
+    --mesh-b: rgba(56, 189, 248, 0.30);
+    --mesh-c: rgba(225, 29, 72, 0.16);
+    --glass-bg: #fffdf5;
+    --glass-bg-elevated: #fff9e6;
+    --glass-rim: linear-gradient(135deg, #18181b 0%, #18181b 100%);
+    --glass-shadow: 4px 4px 0px #18181b;
+    --ink: #18181b;
+    --ink-secondary: #3f3f46;
+    --ink-tertiary: #71717a;
+    --pill-bg: #f4ebd0;
+    --ferro-core: #18181b;
+    --ferro-mid: #3f3f46;
+    --ferro-rim: #facc15;
+    --accent: #e11d48;
+    --secondary: #0284c7;
+    --warm: #eab308;
+    --alert: #dc2626;
   }
 
   * {
@@ -163,6 +190,36 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+[data-theme="BEIGE"] h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* SNOOPY / PEANUTS COMIC STRIP PANEL ENGINE */
+[data-theme="SNOOPY"] body {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.055) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+[data-theme="SNOOPY"] h1 {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+[data-theme="SNOOPY"] .liquid-glass,
+[data-theme="SNOOPY"] .liquid-glass-elevated {
+  background: var(--glass-bg);
+  border: 2.5px solid #18181b;
+  box-shadow: 4px 4px 0px #18181b;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-theme="SNOOPY"] .liquid-glass::before,
+[data-theme="SNOOPY"] .liquid-glass-elevated::before {
+  display: none;
 }
 
 .no-scrollbar::-webkit-scrollbar {
