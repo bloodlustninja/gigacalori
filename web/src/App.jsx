@@ -51,7 +51,7 @@ const loadJson = (key, fallback) => {
 };
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('cyber_theme') || 'GREEN');
+  const [theme, setTheme] = useState(() => localStorage.getItem('cyber_theme') || 'SNOOPY');
   const [page, setPage] = useState(() => localStorage.getItem('cyber_current_page') || 'NUTRITION');
   const prevPageIdxRef = useRef(PAGES.indexOf(page));
   const [direction, setDirection] = useState(1);
@@ -133,6 +133,11 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('cyber_theme', theme);
     androidBridge.saveTheme(theme);
+    const tcMap = { SNOOPY: '#f4eedc', PURPLE: '#090612', GREEN: '#070910', GLASS: '#050811', BEIGE: '#e8e2d8' };
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', tcMap[theme] || '#f4eedc');
+    const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (appleStatus) appleStatus.setAttribute('content', theme === 'SNOOPY' || theme === 'BEIGE' ? 'default' : 'black-translucent');
   }, [theme]);
 
   useEffect(() => {

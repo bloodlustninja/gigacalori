@@ -1268,7 +1268,10 @@ const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
   };
 
   return (
-    <nav className="fixed bottom-4 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none">
+    <nav
+      className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
+      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+    >
       <div
         ref={barRef}
         onPointerDown={(e) => {
@@ -1579,7 +1582,10 @@ const FerrofluidTestTubeNavCanvas = ({ tabs, activePage, onSelect }) => {
   };
 
   return (
-    <nav className="fixed bottom-8 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none">
+    <nav
+      className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
+      style={{ bottom: 'calc(1.75rem + env(safe-area-inset-bottom, 0px))' }}
+    >
       {/* Subtle ambient backlight under the floating glassmorphic pill so glass edges visibly refract */}
       <div
         className="pointer-events-none absolute -inset-x-3 -inset-y-2 rounded-full blur-xl opacity-45"
