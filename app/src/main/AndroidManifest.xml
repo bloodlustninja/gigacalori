@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.gigacalori">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Isolated Standalone Quick Log Overlay Activity -->
+        <activity
+            android:name=".QuickLogActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.gigacalori.TranslucentDialog"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+
+        <!-- Protocol Buffer Share Sheet Receiver Activity -->
+        <activity
+            android:name=".protocol.ProtocolShareReceiverActivity"
+            android:exported="true"
+            android:theme="@style/Theme.gigacalori.TranslucentDialog"
+            android:hardwareAccelerated="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:windowSoftInputMode="stateVisible|adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2x1 Quick Add Widget -->
+        <receiver
+            android:name=".widget.QuickAddWidgetProvider"
+            android:exported="true"
+            android:label="Quick Food Log Widget (2x1)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_add_info" />
+        </receiver>
+
+        <!-- 2x2 Metabolic HUD Widget -->
+        <receiver
+            android:name=".widget.MetabolicHudWidgetProvider"
+            android:exported="true"
+            android:label="Metabolic HUD Matrix Widget (2x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_metabolic_hud_info" />
+        </receiver>
+
+        <!-- Nothing OS Glassmorphic Telemetry HUD Widget (2x2) -->
+        <receiver
+            android:name=".widget.GlassmorphicHudWidgetProvider"
+            android:exported="true"
+            android:label="Nothing Glassmorphic HUD (2x2)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_glassmorphic_hud_info" />
+        </receiver>
+
+    </application>
+
+</manifest>

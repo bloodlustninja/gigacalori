@@ -1,0 +1,500 @@
+import React, { useMemo, useRef, useState } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useTransform,
+  animate
+} from 'motion/react';
+import { Mic, Plus, Sparkles, Trash2, Flame, Loader2, ArrowUpRight } from 'lucide-react';
+import {
+  FerrofluidOrb3D,
+  FerrofluidCapillaryBar,
+  MicroFerroBead,
+  FerrofluidButton,
+  DraggableGlassModule,
+  AnimatedNumber
+} from './FerrofluidPrimitives';
+import { previewFoodInput, androidBridge } from '../engine/nutritionEngine';
+
+// Swipeable Liquid Glass Meal Row
+const LiquidMealRow = React.forwardRef(({ item, onDelete }, ref) => {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-140, 0], [-3, 0]);
+  const deleteOpacity = useTransform(x, [-110, -25, 0], [1, 0.35, 0]);
+
+  return (
+    <motion.div
+      ref={ref}
+      layout
+      initial={{ opacity: 0, y: 12, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, x: -160, scale: 0.94, transition: { duration: 0.2 } }}
+      transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+      className="relative overflow-hidden rounded-[22px]"
+    >
+      <motion.div
+        style={{ opacity: deleteOpacity, background: 'var(--alert)', color: '#fff' }}
+        className="absolute inset-0 flex items-center justify-end pr-5 rounded-[22px] text-xs font-semibold gap-1.5"
+      >
+        <Trash2 className="h-4 w-4" />
+        Drop
+      </motion.div>
+
+      <motion.div
+        drag="x"
+        dragConstraints={{ left: -130, right: 0 }}
+        dragElastic={0.22}
+        dragMomentum={false}
+        style={{ x, rotate, touchAction: 'pan-y' }}
+        onDragEnd={(_, info) => {
+          if (info.offset.x < -75 || info.velocity.x < -420) {
+            androidBridge.haptic('tick');
+            onDelete(item.id);
+          } else {
+            animate(x, 0, { type: 'spring', duration: 0.4, bounce: 0.2, velocity: info.velocity.x });
+          }
+        }}
+        className="liquid-glass relative z-10 flex items-center justify-between gap-3 rounded-[22px] px-4 py-2.5 cursor-grab active:cursor-grabbing"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <span className="truncate text-sm font-semibold tracking-tight">{item.name}</span>
+            {item.source && (
+              <span
+                className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-mono-tech font-semibold"
+                style={{ background: 'var(--pill-bg)', color: 'var(--accent)' }}
+              >
+                {item.source}
+              </span>
+            )}
+          </div>
+          <div className="mt-1 flex items-center gap-2.5 text-[11px] font-mono-tech" style={{ color: 'var(--ink-secondary)' }}>
+            <span>{Math.round(item.p || 0)}P</span>
+            <span>·</span>
+            <span>{Math.round(item.c || 0)}C</span>
+            <span>·</span>
+            <span>{Math.round(item.f || 0)}F</span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="text-right font-mono-tech">
+            <AnimatedNumber value={item.kcal} className="text-base font-bold" />
+            <div className="text-[10px] font-medium" style={{ color: 'var(--ink-tertiary)' }}>kcal</div>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              androidBridge.haptic('tick');
+              onDelete(item.id);
+            }}
+            aria-label={`Remove ${item.name}`}
+            className="flex h-8 w-8 items-center justify-center rounded-full transition-opacity opacity-60 hover:opacity-100"
+            style={{ background: 'var(--pill-bg)' }}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+});
+
+export const FuelView = React.forwardRef(({
+  consumed,
+  burned,
+  target,
+  goal,
+  intakeUnits,
+  foodFreq,
+  isOnlineFetching,
+  isListening,
+  onLogFood,
+  onDeleteUnit,
+  onVoiceLog,
+  onQuickBurn,
+  customVariants,
+  direction
+}, ref) => {
+  const [input, setInput] = useState('');
+  const [multiplier, setMultiplier] = useState(1);
+  const [burnInput, setBurnInput] = useState('');
+  const [showBurnBar, setShowBurnBar] = useState(false);
+  const [impulseKey, setImpulseKey] = useState(0);
+  const heroDragVelRef = useRef(0);
+
+  const preview = useMemo(() => previewFoodInput(input), [input]);
+
+  const macros = useMemo(() => {
+    return intakeUnits.reduce(
+      (acc, u) => ({
+        p: acc.p + (Number(u.p) || 0),
+        c: acc.c + (Number(u.c) || 0),
+        f: acc.f + (Number(u.f) || 0)
+      }),
+      { p: 0, c: 0, f: 0 }
+    );
+  }, [intakeUnits]);
+
+  const macroGoals = useMemo(() => {
+    const pRatio = goal === 'CUT' ? 0.34 : goal === 'BULK' ? 0.28 : 0.3;
+    const fRatio = 0.25;
+    const cRatio = 1 - pRatio - fRatio;
+    return {
+      p: Math.round((target * pRatio) / 4),
+      c: Math.round((target * cRatio) / 4),
+      f: Math.round((target * fRatio) / 9)
+    };
+  }, [target, goal]);
+
+  const frequentFoods = useMemo(() => {
+    const entries = Object.entries(foodFreq || {})
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([name]) => name);
+    if (entries.length > 0) return entries;
+    return ['2 BOILED EGGS', '100G PANEER', '1 WHEY SCOOP', '1 BANANA', '200G CHICKEN'];
+  }, [foodFreq]);
+
+  const net = Math.max(0, consumed - burned);
+  const ratio = target > 0 ? net / target : 0;
+  const isOver = net > target;
+  const remaining = target - net;
+
+  const submitFood = async (rawText) => {
+    if (!rawText.trim()) return;
+    setImpulseKey((k) => k + 1);
+    await onLogFood(rawText.trim(), multiplier);
+    setMultiplier(1);
+  };
+
+  const handleSubmit = async (e) => {
+    e?.preventDefault();
+    if (!input.trim()) return;
+    const text = input.trim();
+    setInput('');
+    await submitFood(text);
+  };
+
+  const handleBurnSubmit = (e) => {
+    e.preventDefault();
+    const val = parseInt(burnInput, 10);
+    if (val > 0) {
+      setImpulseKey((k) => k + 1);
+      onQuickBurn(val, 'CARDIO / BURN');
+      setBurnInput('');
+      setShowBurnBar(false);
+    }
+  };
+
+  const macroCards = [
+    { label: 'Protein', grams: Math.round(macros.p), goal: macroGoals.p, color: 'var(--accent)' },
+    { label: 'Carbs', grams: Math.round(macros.c), goal: macroGoals.c, color: 'var(--secondary)' },
+    { label: 'Fats', grams: Math.round(macros.f), goal: macroGoals.f, color: 'var(--warm)' }
+  ];
+
+  return (
+    <motion.div
+      ref={ref}
+      custom={direction}
+      variants={customVariants}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col gap-2.5 pb-36"
+    >
+      {/* 1. Draggable Liquid Glass Hero Stage + 3D Ferrofluid Orb */}
+      <DraggableGlassModule dragVelRef={heroDragVelRef} className="p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: isOver ? 'var(--alert)' : 'var(--accent)' }} />
+              {goal} · {Math.round(ratio * 100)}%
+            </div>
+
+            <div className="mt-1.5 flex items-baseline gap-1.5">
+              <AnimatedNumber
+                value={Math.abs(remaining)}
+                className="text-[46px] sm:text-[52px] font-extrabold leading-none tracking-[-0.03em]"
+              />
+              <span className="text-sm font-semibold" style={{ color: isOver ? 'var(--alert)' : 'var(--accent)' }}>
+                {isOver ? 'over' : 'kcal'}
+              </span>
+            </div>
+
+            <div className="mt-2.5 flex items-center gap-3 text-xs font-mono-tech" style={{ color: 'var(--ink-secondary)' }}>
+              <span><strong style={{ color: 'var(--ink)' }}>{consumed}</strong> in</span>
+              <span>·</span>
+              <span style={{ color: 'var(--warm)' }}>-{burned} burn</span>
+              <span>·</span>
+              <span>{target} cap</span>
+            </div>
+          </div>
+
+          <FerrofluidOrb3D
+            ratio={ratio}
+            isOver={isOver}
+            impulseKey={impulseKey}
+            dragVelRef={heroDragVelRef}
+          />
+        </div>
+
+        {/* Ferrofluid Glass Capillary Energy Tube */}
+        <FerrofluidCapillaryBar ratio={ratio} isOver={isOver} impulseKey={impulseKey} />
+      </DraggableGlassModule>
+
+      {/* 2. Clean 3-Column Liquid Glass Macro Bento with Micro Ferrofluid Beads */}
+      <div className="grid grid-cols-3 gap-2.5">
+        {macroCards.map((m) => {
+          const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
+          return (
+            <motion.div
+              key={m.label}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="liquid-glass rounded-[22px] p-3.5 flex flex-col justify-between gap-2.5"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>{m.label}</span>
+                <MicroFerroBead pct={pct} color={m.color} />
+              </div>
+
+              <div className="text-2xl font-bold tracking-tight tabular leading-none">
+                <AnimatedNumber value={m.grams} suffix="g" />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <div className="h-1 w-full overflow-hidden rounded-full" style={{ background: 'var(--pill-bg)' }}>
+                  <motion.div
+                    animate={{ width: `${pct}%` }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 22 }}
+                    className="h-full rounded-full"
+                    style={{ background: m.color }}
+                  />
+                </div>
+                <div className="flex justify-between text-[10px] font-mono-tech" style={{ color: 'var(--ink-tertiary)' }}>
+                  <span>{pct}%</span>
+                  <span>/{m.goal}g</span>
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* 3. Surgical Liquid Glass Command Bar */}
+      <section className="liquid-glass rounded-[24px] p-3.5 flex flex-col gap-2.5">
+        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="200g chicken + 150g rice..."
+              className="w-full rounded-full px-4 py-2.5 text-sm font-medium outline-none"
+              style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
+            />
+            {isOnlineFetching && (
+              <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin" style={{ color: 'var(--secondary)' }} />
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              androidBridge.haptic('tick');
+              onVoiceLog();
+            }}
+            aria-label="Voice Log"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            style={{
+              background: isListening ? 'var(--alert)' : 'var(--pill-bg)',
+              color: isListening ? '#fff' : 'var(--ink)'
+            }}
+          >
+            <Mic className="h-4 w-4" />
+          </button>
+
+          <FerrofluidButton type="submit">
+            <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
+            Log
+          </FerrofluidButton>
+        </form>
+
+        <AnimatePresence>
+          {preview && (preview.matched > 0 || preview.suggestions.length > 0) && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden flex flex-col gap-2"
+            >
+              {preview.matched > 0 && (
+                <div
+                  className="flex items-center justify-between rounded-2xl px-3 py-1.5 text-xs font-mono-tech"
+                  style={{ background: 'var(--pill-bg)', color: 'var(--accent)' }}
+                >
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Sparkles className="h-3 w-3" />
+                    {multiplier}× Estimate
+                  </span>
+                  <span className="font-bold">
+                    {Math.round(preview.kcal * multiplier)} kcal · {Math.round(preview.p * multiplier)}P
+                  </span>
+                </div>
+              )}
+
+              {preview.suggestions.length > 0 && (
+                <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+                  {preview.suggestions.map((sug) => (
+                    <button
+                      key={sug}
+                      type="button"
+                      onClick={() => {
+                        androidBridge.haptic('tick');
+                        setInput(sug);
+                      }}
+                      className="shrink-0 rounded-full px-3 py-1 text-[11px] font-medium"
+                      style={{ background: 'var(--pill-bg)', color: 'var(--secondary)' }}
+                    >
+                      {sug}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Multiplier & Quick-Add Row */}
+        <div className="mask-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pr-5">
+          <div className="flex items-center gap-0.5 rounded-full p-0.5 shrink-0" style={{ background: 'var(--pill-bg)' }}>
+            {[0.5, 1, 1.5, 2].map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => {
+                  androidBridge.haptic('tick');
+                  setMultiplier(m);
+                }}
+                className="rounded-full px-2 py-0.5 text-[10px] font-mono-tech font-bold"
+                style={{
+                  background: multiplier === m ? 'var(--ferro-core)' : 'transparent',
+                  color: multiplier === m ? '#f8fafc' : 'var(--ink-secondary)'
+                }}
+              >
+                {m}×
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              androidBridge.haptic('tick');
+              setShowBurnBar((v) => !v);
+            }}
+            className="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+            style={{ background: 'var(--pill-bg)', color: 'var(--warm)' }}
+          >
+            <Flame className="h-3 w-3" />
+            Burn
+          </button>
+
+          {frequentFoods.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => submitFood(item)}
+              className="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
+              style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
+            >
+              <ArrowUpRight className="h-3 w-3 opacity-55" />
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <AnimatePresence>
+          {showBurnBar && (
+            <motion.form
+              onSubmit={handleBurnSubmit}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden flex items-center gap-2 pt-1"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setImpulseKey((k) => k + 1);
+                  onQuickBurn(150, 'WALK / LIGHT BURN');
+                  setShowBurnBar(false);
+                }}
+                className="rounded-full px-3 py-1.5 text-xs font-mono-tech font-semibold"
+                style={{ background: 'var(--pill-bg)' }}
+              >
+                +150
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setImpulseKey((k) => k + 1);
+                  onQuickBurn(300, 'TRAINING SESSION');
+                  setShowBurnBar(false);
+                }}
+                className="rounded-full px-3 py-1.5 text-xs font-mono-tech font-semibold"
+                style={{ background: 'var(--pill-bg)' }}
+              >
+                +300
+              </button>
+              <input
+                type="number"
+                value={burnInput}
+                onChange={(e) => setBurnInput(e.target.value)}
+                placeholder="Custom kcal"
+                className="flex-1 rounded-full px-3 py-1.5 text-xs outline-none"
+                style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
+              />
+              <FerrofluidButton type="submit" className="!py-1.5 !px-3.5">Add</FerrofluidButton>
+            </motion.form>
+          )}
+        </AnimatePresence>
+      </section>
+
+      {/* 4. Intake Feed */}
+      <section className="flex flex-col gap-2">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
+            Today&apos;s Log ({intakeUnits.length})
+          </span>
+          <span className="text-[11px]" style={{ color: 'var(--ink-tertiary)' }}>
+            Swipe left to remove
+          </span>
+        </div>
+
+        <AnimatePresence mode="popLayout">
+          {intakeUnits.length === 0 ? (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="liquid-glass rounded-[22px] p-6 text-center text-xs font-medium"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              No entries yet today. Log a meal or tap a quick pill above.
+            </motion.div>
+          ) : (
+            intakeUnits.map((item) => (
+              <LiquidMealRow key={item.id} item={item} onDelete={onDeleteUnit} />
+            ))
+          )}
+        </AnimatePresence>
+      </section>
+    </motion.div>
+  );
+});

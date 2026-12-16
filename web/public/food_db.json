@@ -1,0 +1,4754 @@
+{
+  "MILKY BAR": {
+    "kcal": 490,
+    "p": 9,
+    "c": 61,
+    "f": 24,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "MILKYBAR": {
+    "kcal": 490,
+    "p": 9,
+    "c": 61,
+    "f": 24,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "KIT KAT": {
+    "kcal": 520,
+    "p": 7,
+    "c": 67.5,
+    "f": 26,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "KITKAT": {
+    "kcal": 520,
+    "p": 7,
+    "c": 67.5,
+    "f": 26,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "SNICKERS": {
+    "kcal": 488,
+    "p": 9.5,
+    "c": 61,
+    "f": 24,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 44
+  },
+  "DAIRY MILK": {
+    "kcal": 530,
+    "p": 8,
+    "c": 58,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 24
+  },
+  "5 STAR": {
+    "kcal": 470,
+    "p": 4.5,
+    "c": 70,
+    "f": 19,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "PERK": {
+    "kcal": 490,
+    "p": 5.5,
+    "c": 68,
+    "f": 22,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 14
+  },
+  "MUNCH": {
+    "kcal": 480,
+    "p": 6.5,
+    "c": 65,
+    "f": 21,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 18
+  },
+  "REESES PEANUT BUTTER CUP": {
+    "kcal": 525,
+    "p": 11.2,
+    "c": 60,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "REESES": {
+    "kcal": 525,
+    "p": 11.2,
+    "c": 60,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "PEANUT BUTTER CUP": {
+    "kcal": 525,
+    "p": 11.2,
+    "c": 60,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "CHOCOLATE": {
+    "kcal": 520,
+    "p": 8,
+    "c": 60,
+    "f": 28,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "PROTEIN OATS": {
+    "kcal": 440,
+    "p": 44,
+    "c": 52,
+    "f": 7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "HIGH PROTEIN OATS": {
+    "kcal": 440,
+    "p": 44,
+    "c": 52,
+    "f": 7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "OATS": {
+    "kcal": 380,
+    "p": 13.5,
+    "c": 67,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 80,
+    "unit": "G"
+  },
+  "OATMEAL": {
+    "kcal": 380,
+    "p": 17,
+    "c": 66,
+    "f": 7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "MUESLI": {
+    "kcal": 420,
+    "p": 14,
+    "c": 72,
+    "f": 8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "PROTEIN SHAKE": {
+    "kcal": 180,
+    "p": 30,
+    "c": 6,
+    "f": 3,
+    "std": 1,
+    "unit": "PC",
+    "pieceGrams": 1
+  },
+  "WHEY PROTEIN": {
+    "kcal": 400,
+    "p": 80,
+    "c": 6.5,
+    "f": 5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "WHEY": {
+    "kcal": 400,
+    "p": 80,
+    "c": 6.5,
+    "f": 5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "ISOLATE": {
+    "kcal": 383,
+    "p": 90,
+    "c": 3,
+    "f": 1.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "PROTEIN BAR": {
+    "kcal": 366,
+    "p": 33.3,
+    "c": 36.6,
+    "f": 10,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 60
+  },
+  "CHICKEN BREAST": {
+    "kcal": 165,
+    "p": 31,
+    "c": 0,
+    "f": 3.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "CHICKEN TIKKA": {
+    "kcal": 165,
+    "p": 24,
+    "c": 3,
+    "f": 6.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "SOYA CHUNKS": {
+    "kcal": 345,
+    "p": 52,
+    "c": 33,
+    "f": 0.5,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "EGG WHITES": {
+    "kcal": 52,
+    "p": 11,
+    "c": 0.7,
+    "f": 0.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 33
+  },
+  "EGG": {
+    "kcal": 155,
+    "p": 12.6,
+    "c": 1.1,
+    "f": 10.6,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "ANDA": {
+    "kcal": 155,
+    "p": 12.6,
+    "c": 1.1,
+    "f": 10.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "CHICKEN ROLL": {
+    "kcal": 233,
+    "p": 16,
+    "c": 25.3,
+    "f": 8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "PANEER ROLL": {
+    "kcal": 226,
+    "p": 10,
+    "c": 26.6,
+    "f": 9.3,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "EGG ROLL": {
+    "kcal": 210,
+    "p": 9.5,
+    "c": 22,
+    "f": 9.2,
+    "std": 100,
+    "pieceGrams": 190,
+    "unit": "G"
+  },
+  "FRANKIE": {
+    "kcal": 220,
+    "p": 12,
+    "c": 25,
+    "f": 7.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "ROLL": {
+    "kcal": 220,
+    "p": 12,
+    "c": 25,
+    "f": 7.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "WRAP": {
+    "kcal": 220,
+    "p": 12,
+    "c": 25,
+    "f": 7.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "STEAM MOMOS": {
+    "kcal": 175,
+    "p": 6,
+    "c": 32.5,
+    "f": 2.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "MOMOS": {
+    "kcal": 165,
+    "p": 7.5,
+    "c": 22,
+    "f": 5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ROTI": {
+    "kcal": 297,
+    "p": 9.8,
+    "c": 61,
+    "f": 1.8,
+    "std": 100,
+    "pieceGrams": 35,
+    "unit": "G"
+  },
+  "CHAPATI": {
+    "kcal": 297,
+    "p": 9.8,
+    "c": 61,
+    "f": 1.8,
+    "std": 100,
+    "pieceGrams": 35,
+    "unit": "G"
+  },
+  "RICE": {
+    "kcal": 130,
+    "p": 2.7,
+    "c": 28,
+    "f": 0.4,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "PANEER": {
+    "kcal": 265,
+    "p": 18,
+    "c": 3,
+    "f": 20,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "MILK": {
+    "kcal": 60,
+    "p": 3.25,
+    "c": 5,
+    "f": 3,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "CAMP BURGER": {
+    "kcal": 235,
+    "p": 15,
+    "c": 17.2,
+    "f": 11.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "PUNE CAMP BURGER": {
+    "kcal": 235,
+    "p": 15,
+    "c": 17.2,
+    "f": 11.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "KING BURGER": {
+    "kcal": 235,
+    "p": 15,
+    "c": 17.2,
+    "f": 11.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "SHREWSBURY BISCUITS": {
+    "kcal": 540,
+    "p": 5.5,
+    "c": 62,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "KAYANI SHREWSBURY": {
+    "kcal": 540,
+    "p": 5.5,
+    "c": 62,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "MAWA CAKE": {
+    "kcal": 410,
+    "p": 7,
+    "c": 53,
+    "f": 19,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 60
+  },
+  "KAYANI MAWA CAKE": {
+    "kcal": 410,
+    "p": 7,
+    "c": 53,
+    "f": 19,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 60
+  },
+  "GOODLUCK KEEMA PAV": {
+    "kcal": 210,
+    "p": 14.5,
+    "c": 12,
+    "f": 12,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "KEEMA PAV": {
+    "kcal": 230,
+    "p": 13.5,
+    "c": 21,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "BUN MASKA": {
+    "kcal": 330,
+    "p": 7.5,
+    "c": 45,
+    "f": 13.5,
+    "std": 100,
+    "pieceGrams": 95,
+    "unit": "G"
+  },
+  "GOODLUCK BUN MASKA": {
+    "kcal": 345,
+    "p": 6.5,
+    "c": 44,
+    "f": 16.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 110
+  },
+  "GOODLUCK CHEESE OMELETTE": {
+    "kcal": 228,
+    "p": 13.8,
+    "c": 2.2,
+    "f": 18.4,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 160
+  },
+  "MARZORIN CHICKEN SANDWICH": {
+    "kcal": 225,
+    "p": 13.2,
+    "c": 22.8,
+    "f": 8.9,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "MARZORIN CHEESE MACARONI": {
+    "kcal": 186,
+    "p": 6.5,
+    "c": 21.8,
+    "f": 8.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 220
+  },
+  "IMPERIAL CREAM ROLL": {
+    "kcal": 440,
+    "p": 5,
+    "c": 56,
+    "f": 22,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "CREAM ROLL": {
+    "kcal": 440,
+    "p": 5,
+    "c": 56,
+    "f": 22,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "MUTTON PUFF": {
+    "kcal": 309,
+    "p": 12.7,
+    "c": 25.4,
+    "f": 17.7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 110
+  },
+  "VEG PUFF": {
+    "kcal": 280,
+    "p": 5.5,
+    "c": 32,
+    "f": 15,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "CHICKEN PATTIES": {
+    "kcal": 316,
+    "p": 12.4,
+    "c": 26.6,
+    "f": 18.3,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 90
+  },
+  "SALLI BOTI": {
+    "kcal": 193,
+    "p": 11.3,
+    "c": 14,
+    "f": 10,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 300
+  },
+  "DORABJEE SALLI BOTI": {
+    "kcal": 193,
+    "p": 11.3,
+    "c": 14,
+    "f": 10,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 300
+  },
+  "MISAL PAV": {
+    "kcal": 175,
+    "p": 6.5,
+    "c": 22,
+    "f": 6.8,
+    "std": 100,
+    "pieceGrams": 260,
+    "unit": "G"
+  },
+  "KATAKIRR MISAL": {
+    "kcal": 175,
+    "p": 6.2,
+    "c": 19.5,
+    "f": 8.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 300
+  },
+  "BEDEKAR MISAL": {
+    "kcal": 171,
+    "p": 5,
+    "c": 22.1,
+    "f": 7.1,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 280
+  },
+  "BARBEQUE MISAL": {
+    "kcal": 175,
+    "p": 6.2,
+    "c": 18.1,
+    "f": 8.7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "THORATS MISAL": {
+    "kcal": 175,
+    "p": 6.2,
+    "c": 18.1,
+    "f": 8.7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "VADA PAV": {
+    "kcal": 245,
+    "p": 5.2,
+    "c": 34,
+    "f": 9.8,
+    "std": 100,
+    "pieceGrams": 120,
+    "unit": "G"
+  },
+  "GARDEN VADA PAV": {
+    "kcal": 223,
+    "p": 4.5,
+    "c": 32.3,
+    "f": 8.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 130
+  },
+  "JOSHI VADA PAV": {
+    "kcal": 223,
+    "p": 4.5,
+    "c": 32.3,
+    "f": 8.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 130
+  },
+  "GAJANAN VADA PAV": {
+    "kcal": 218,
+    "p": 4.4,
+    "c": 31.1,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 135
+  },
+  "POHE": {
+    "kcal": 165,
+    "p": 3.2,
+    "c": 28,
+    "f": 4.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "PUNERI POHE": {
+    "kcal": 165,
+    "p": 3.2,
+    "c": 28,
+    "f": 4.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "JOSHI ANWADEY POHE": {
+    "kcal": 165,
+    "p": 3.2,
+    "c": 28,
+    "f": 4.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "DADPE POHE": {
+    "kcal": 165,
+    "p": 3,
+    "c": 25,
+    "f": 5.8,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "MATKI BHEL": {
+    "kcal": 186,
+    "p": 5.6,
+    "c": 29.3,
+    "f": 5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "KALYAN BHEL": {
+    "kcal": 285,
+    "p": 6,
+    "c": 48,
+    "f": 8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "SABUDANA VADA": {
+    "kcal": 285,
+    "p": 3.8,
+    "c": 38,
+    "f": 13,
+    "std": 100,
+    "pieceGrams": 70,
+    "unit": "G"
+  },
+  "SABUDANA KHICHDI": {
+    "kcal": 215,
+    "p": 3.2,
+    "c": 34,
+    "f": 7.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KOTHIMBIR VADI": {
+    "kcal": 210,
+    "p": 6.2,
+    "c": 22,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 80,
+    "unit": "G"
+  },
+  "THALIPEETH": {
+    "kcal": 225,
+    "p": 6.5,
+    "c": 35,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 90,
+    "unit": "G"
+  },
+  "PITHLA BHAKRI": {
+    "kcal": 170,
+    "p": 6.8,
+    "c": 24,
+    "f": 5.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "ZUNKA BHAKRI": {
+    "kcal": 170,
+    "p": 6.8,
+    "c": 26,
+    "f": 4.2,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "VAISHALI DOSA": {
+    "kcal": 215,
+    "p": 4.8,
+    "c": 29,
+    "f": 9,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "MYSORE DOSA": {
+    "kcal": 215,
+    "p": 4.8,
+    "c": 29,
+    "f": 9,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "CHEESE MYSORE DOSA": {
+    "kcal": 219,
+    "p": 5.9,
+    "c": 25.7,
+    "f": 10.4,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 210
+  },
+  "VAISHALI CUTLET": {
+    "kcal": 193,
+    "p": 4,
+    "c": 26.2,
+    "f": 8.1,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 160
+  },
+  "SPONGE DOSA": {
+    "kcal": 188,
+    "p": 4.1,
+    "c": 28.8,
+    "f": 6.1,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "MEDU VADA": {
+    "kcal": 255,
+    "p": 7.2,
+    "c": 26,
+    "f": 13.5,
+    "std": 100,
+    "pieceGrams": 55,
+    "unit": "G"
+  },
+  "COLD COFFEE": {
+    "kcal": 85,
+    "p": 2.6,
+    "c": 12,
+    "f": 2.8,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "DURGA COLD COFFEE": {
+    "kcal": 128,
+    "p": 2.6,
+    "c": 19.2,
+    "f": 4.8,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 250
+  },
+  "CHOCOLATE COLD COFFEE": {
+    "kcal": 140,
+    "p": 2.4,
+    "c": 21.6,
+    "f": 5,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 250
+  },
+  "PAV BHAJI": {
+    "kcal": 175,
+    "p": 4.2,
+    "c": 22,
+    "f": 7.8,
+    "std": 100,
+    "pieceGrams": 280,
+    "unit": "G"
+  },
+  "CHEESE PAV BHAJI": {
+    "kcal": 194,
+    "p": 4.5,
+    "c": 21.2,
+    "f": 10,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "SUPREME PAV BHAJI": {
+    "kcal": 194,
+    "p": 4.5,
+    "c": 21.2,
+    "f": 10,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "CHOCOLATE CHEESE TOAST": {
+    "kcal": 281,
+    "p": 6.2,
+    "c": 36.2,
+    "f": 12.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 160
+  },
+  "CHEESE CHILLI TOAST": {
+    "kcal": 257,
+    "p": 8.5,
+    "c": 27.1,
+    "f": 12.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "CHICKEN THALI": {
+    "kcal": 160,
+    "p": 10.5,
+    "c": 15,
+    "f": 6.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 550
+  },
+  "MUTTON THALI": {
+    "kcal": 180,
+    "p": 11.5,
+    "c": 12,
+    "f": 9.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 550
+  },
+  "MARATHA KHANAVAL THALI": {
+    "kcal": 160,
+    "p": 10.5,
+    "c": 15,
+    "f": 6.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 550
+  },
+  "JAGDAMBA MUTTON THALI": {
+    "kcal": 161,
+    "p": 10.5,
+    "c": 14.2,
+    "f": 7.1,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 650
+  },
+  "PUNERI BIRYANI": {
+    "kcal": 168,
+    "p": 9.2,
+    "c": 21,
+    "f": 5.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 350
+  },
+  "SP BIRYANI": {
+    "kcal": 168,
+    "p": 9.2,
+    "c": 21,
+    "f": 5.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 350
+  },
+  "BLUE NILE BIRYANI": {
+    "kcal": 172,
+    "p": 9.5,
+    "c": 19,
+    "f": 6.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 400
+  },
+  "CHICKEN SUKKA": {
+    "kcal": 190,
+    "p": 17.2,
+    "c": 4,
+    "f": 12,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 200
+  },
+  "KALA RASSA MUTTON": {
+    "kcal": 190,
+    "p": 17.2,
+    "c": 2.7,
+    "f": 12.7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 220
+  },
+  "TAMBDA RASSA": {
+    "kcal": 73,
+    "p": 2.3,
+    "c": 2.6,
+    "f": 6,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "PANDHRA RASSA": {
+    "kcal": 85,
+    "p": 2.5,
+    "c": 2.8,
+    "f": 7.2,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "SOLKADI": {
+    "kcal": 45,
+    "p": 0.8,
+    "c": 4.2,
+    "f": 2.8,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "CHELO KABAB": {
+    "kcal": 189,
+    "p": 11.8,
+    "c": 16.3,
+    "f": 8.4,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 380
+  },
+  "SURMAI FRY": {
+    "kcal": 186,
+    "p": 21.3,
+    "c": 4,
+    "f": 9.3,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "BOMBIL FRY": {
+    "kcal": 171,
+    "p": 15.7,
+    "c": 8.5,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "KOMBDI VADE": {
+    "kcal": 174,
+    "p": 10.2,
+    "c": 15.4,
+    "f": 8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 350
+  },
+  "UNLIMITED VEG THALI": {
+    "kcal": 135,
+    "p": 3.7,
+    "c": 19.2,
+    "f": 4.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 700
+  },
+  "MASTANI": {
+    "kcal": 185,
+    "p": 3.5,
+    "c": 25,
+    "f": 8,
+    "std": 100,
+    "pieceGrams": 280,
+    "unit": "G"
+  },
+  "SUJATA MASTANI": {
+    "kcal": 190,
+    "p": 3.8,
+    "c": 28.5,
+    "f": 6.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 280
+  },
+  "MANGO MASTANI": {
+    "kcal": 185,
+    "p": 3.5,
+    "c": 25,
+    "f": 8,
+    "std": 100,
+    "pieceGrams": 280,
+    "unit": "G"
+  },
+  "BAKARWADI": {
+    "kcal": 465,
+    "p": 8,
+    "c": 56,
+    "f": 23,
+    "std": 100,
+    "pieceGrams": 45,
+    "unit": "G"
+  },
+  "CHITALE BAKARWADI": {
+    "kcal": 465,
+    "p": 8,
+    "c": 56,
+    "f": 23,
+    "std": 100,
+    "pieceGrams": 45,
+    "unit": "G"
+  },
+  "POONA CHIVDA": {
+    "kcal": 530,
+    "p": 9,
+    "c": 58,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "LAXMI NARAYAN CHIVDA": {
+    "kcal": 530,
+    "p": 9,
+    "c": 58,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "SHRIKHAND": {
+    "kcal": 255,
+    "p": 6.5,
+    "c": 34,
+    "f": 10.2,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "BASUNDI": {
+    "kcal": 213,
+    "p": 5.5,
+    "c": 25.3,
+    "f": 10,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "AMBA BARFI": {
+    "kcal": 416,
+    "p": 7.3,
+    "c": 60,
+    "f": 16.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "UKADICHE MODAK": {
+    "kcal": 215,
+    "p": 3.2,
+    "c": 39,
+    "f": 5.2,
+    "std": 100,
+    "pieceGrams": 55,
+    "unit": "G"
+  },
+  "MODAK": {
+    "kcal": 235,
+    "p": 3.5,
+    "c": 42,
+    "f": 6.2,
+    "std": 100,
+    "pieceGrams": 55,
+    "unit": "G"
+  },
+  "PURAN POLI": {
+    "kcal": 295,
+    "p": 6.2,
+    "c": 52,
+    "f": 6.8,
+    "std": 100,
+    "pieceGrams": 95,
+    "unit": "G"
+  },
+  "KAJU KATLI": {
+    "kcal": 475,
+    "p": 11,
+    "c": 57.5,
+    "f": 23,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "GULAB JAMUN": {
+    "kcal": 325,
+    "p": 4.5,
+    "c": 48,
+    "f": 13,
+    "std": 100,
+    "pieceGrams": 45,
+    "unit": "G"
+  },
+  "JALEBI": {
+    "kcal": 365,
+    "p": 2.5,
+    "c": 62,
+    "f": 12,
+    "std": 100,
+    "pieceGrams": 40,
+    "unit": "G"
+  },
+  "CHIKKI": {
+    "kcal": 525,
+    "p": 15.5,
+    "c": 55,
+    "f": 28.7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "SHENGDANA CHIKKI": {
+    "kcal": 525,
+    "p": 15.5,
+    "c": 55,
+    "f": 28.7,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "KHARVAS": {
+    "kcal": 175,
+    "p": 9.7,
+    "c": 17.5,
+    "f": 7.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 80
+  },
+  "PIYUSH": {
+    "kcal": 145,
+    "p": 3.2,
+    "c": 21,
+    "f": 5.2,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "ANAND VADA PAV": {
+    "kcal": 223,
+    "p": 4.5,
+    "c": 32.3,
+    "f": 8.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 130
+  },
+  "AHER VADA PAV": {
+    "kcal": 223,
+    "p": 4.5,
+    "c": 32.3,
+    "f": 8.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 130
+  },
+  "LITTLE ITALY PIZZA": {
+    "kcal": 240,
+    "p": 9.5,
+    "c": 28,
+    "f": 9.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 200
+  },
+  "AAGRI CHICKEN": {
+    "kcal": 180,
+    "p": 16.5,
+    "c": 3.5,
+    "f": 11.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "AAGRI MUTTON": {
+    "kcal": 210,
+    "p": 17,
+    "c": 3,
+    "f": 14.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "VARHADI CHICKEN": {
+    "kcal": 185,
+    "p": 16.8,
+    "c": 4,
+    "f": 11.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "BHARLI VANGI": {
+    "kcal": 145,
+    "p": 4.2,
+    "c": 11,
+    "f": 9.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "BAJRI BHAKRI": {
+    "kcal": 280,
+    "p": 8.5,
+    "c": 55,
+    "f": 3.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "JOWAR BHAKRI": {
+    "kcal": 230,
+    "p": 6.8,
+    "c": 47,
+    "f": 1.5,
+    "std": 100,
+    "pieceGrams": 65,
+    "unit": "G"
+  },
+  "TANDLACI BHAKRI": {
+    "kcal": 260,
+    "p": 6,
+    "c": 57,
+    "f": 1.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "RAGDA PATTIES": {
+    "kcal": 180,
+    "p": 5.2,
+    "c": 28,
+    "f": 5.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 200
+  },
+  "SEV PURI": {
+    "kcal": 230,
+    "p": 4.8,
+    "c": 28,
+    "f": 11,
+    "std": 100,
+    "pieceGrams": 140,
+    "unit": "G"
+  },
+  "DAHI PURI": {
+    "kcal": 190,
+    "p": 4.2,
+    "c": 27,
+    "f": 7.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "PANI PURI": {
+    "kcal": 160,
+    "p": 3.5,
+    "c": 26,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "SPDP": {
+    "kcal": 220,
+    "p": 5,
+    "c": 27,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "SUKANTA SPDP": {
+    "kcal": 210,
+    "p": 4.6,
+    "c": 29,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "CHOLE BHATURE": {
+    "kcal": 255,
+    "p": 6.8,
+    "c": 32,
+    "f": 11,
+    "std": 100,
+    "pieceGrams": 320,
+    "unit": "G"
+  },
+  "CHICKEN SHAWARMA": {
+    "kcal": 215,
+    "p": 14.5,
+    "c": 19,
+    "f": 9,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "MUTTON SHAWARMA": {
+    "kcal": 240,
+    "p": 16.2,
+    "c": 17,
+    "f": 12.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "OPEN SHAWARMA": {
+    "kcal": 210,
+    "p": 18,
+    "c": 12,
+    "f": 10.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 220
+  },
+  "TERTIULIA PASTA": {
+    "kcal": 160,
+    "p": 6.2,
+    "c": 21,
+    "f": 6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 300
+  },
+  "GERMAN BAKERY APPLE PIE": {
+    "kcal": 310,
+    "p": 3.2,
+    "c": 45,
+    "f": 13.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "GERMAN BAKERY CHEESECAKE": {
+    "kcal": 340,
+    "p": 5.8,
+    "c": 32,
+    "f": 21,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "PABLO CHEESECAKE": {
+    "kcal": 320,
+    "p": 5.5,
+    "c": 30,
+    "f": 20,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "BAKESHOUSE CROISSANT": {
+    "kcal": 410,
+    "p": 8.2,
+    "c": 45,
+    "f": 22,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 70
+  },
+  "CAFE GOODLUCK TEA": {
+    "kcal": 65,
+    "p": 1.8,
+    "c": 9.2,
+    "f": 2.4,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "IRANI CHAI": {
+    "kcal": 70,
+    "p": 2.2,
+    "c": 9.5,
+    "f": 2.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "AMRUTTULYA CHAI": {
+    "kcal": 70,
+    "p": 1.9,
+    "c": 10.5,
+    "f": 2.3,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 100
+  },
+  "PUNERI AMRUTTULYA": {
+    "kcal": 70,
+    "p": 1.9,
+    "c": 10.5,
+    "f": 2.3,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 100
+  },
+  "YEVLE CHAI": {
+    "kcal": 70,
+    "p": 1.9,
+    "c": 10.5,
+    "f": 2.3,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 100
+  },
+  "SAIBA CHICKEN THALI": {
+    "kcal": 165,
+    "p": 11.2,
+    "c": 14.5,
+    "f": 6.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 550
+  },
+  "MILKAT CHICKEN": {
+    "kcal": 190,
+    "p": 17.5,
+    "c": 4.2,
+    "f": 11.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 220
+  },
+  "SURMAI RAVA FRY": {
+    "kcal": 210,
+    "p": 20.5,
+    "c": 8,
+    "f": 11,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "PRAWNS RAVAFRY": {
+    "kcal": 220,
+    "p": 18,
+    "c": 12,
+    "f": 11.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "PRAWNS KOLIWADA": {
+    "kcal": 240,
+    "p": 19.5,
+    "c": 14,
+    "f": 12.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "CRAB MASALA": {
+    "kcal": 140,
+    "p": 15,
+    "c": 5.2,
+    "f": 6.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "CRAB SUKKA": {
+    "kcal": 160,
+    "p": 16.5,
+    "c": 4.8,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 200
+  },
+  "KOLHAPURI MUTTON": {
+    "kcal": 210,
+    "p": 17.5,
+    "c": 3.5,
+    "f": 14.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "KOLHAPURI CHICKEN": {
+    "kcal": 185,
+    "p": 16.8,
+    "c": 4,
+    "f": 11.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "SAOJI CHICKEN": {
+    "kcal": 190,
+    "p": 17,
+    "c": 3.8,
+    "f": 12,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "AMTI": {
+    "kcal": 105,
+    "p": 5,
+    "c": 13.5,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KATACHI AMTI": {
+    "kcal": 70,
+    "p": 2.8,
+    "c": 10.8,
+    "f": 1.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "VARAN BHAT": {
+    "kcal": 115,
+    "p": 4,
+    "c": 20,
+    "f": 2,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "MASALE BHAT": {
+    "kcal": 165,
+    "p": 3.5,
+    "c": 26,
+    "f": 5.2,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "METKUT BHAT": {
+    "kcal": 145,
+    "p": 4.2,
+    "c": 26,
+    "f": 2.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "KOSHIMBIR": {
+    "kcal": 60,
+    "p": 2.1,
+    "c": 5.5,
+    "f": 3.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "KHAMANG KAKDI": {
+    "kcal": 65,
+    "p": 2.2,
+    "c": 5.8,
+    "f": 3.6,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "ALU VADI": {
+    "kcal": 230,
+    "p": 6.5,
+    "c": 28,
+    "f": 10.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "PATRA": {
+    "kcal": 210,
+    "p": 5.8,
+    "c": 23,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 80,
+    "unit": "G"
+  },
+  "KANDA BHAJI": {
+    "kcal": 275,
+    "p": 5.2,
+    "c": 29,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "BATATA BHAJI": {
+    "kcal": 135,
+    "p": 2.2,
+    "c": 18.5,
+    "f": 5.8,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "MIRCHI BHAJI": {
+    "kcal": 240,
+    "p": 4.2,
+    "c": 28,
+    "f": 12.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "MOONG BHAJI": {
+    "kcal": 270,
+    "p": 9.5,
+    "c": 26,
+    "f": 14,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "BHAJANI THALIPEETH": {
+    "kcal": 260,
+    "p": 7.2,
+    "c": 34,
+    "f": 11,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "UPVAS KACHORI": {
+    "kcal": 280,
+    "p": 3.2,
+    "c": 38,
+    "f": 13,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 80
+  },
+  "SABUDANA THALIPEETH": {
+    "kcal": 240,
+    "p": 3,
+    "c": 36,
+    "f": 9.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "BHAGAR": {
+    "kcal": 130,
+    "p": 2.8,
+    "c": 26,
+    "f": 1.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "VARAI KHICHDI": {
+    "kcal": 130,
+    "p": 2.8,
+    "c": 26,
+    "f": 1.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "SHENGDANA CHUTNEY": {
+    "kcal": 520,
+    "p": 18,
+    "c": 22,
+    "f": 40,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 15
+  },
+  "SOLAPURI CHENNA CHUTNEY": {
+    "kcal": 480,
+    "p": 16.5,
+    "c": 25,
+    "f": 36,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 15
+  },
+  "KARANJI": {
+    "kcal": 420,
+    "p": 5.2,
+    "c": 56,
+    "f": 19,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "ANARSE": {
+    "kcal": 450,
+    "p": 4.8,
+    "c": 64,
+    "f": 19.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "CHAKLI": {
+    "kcal": 500,
+    "p": 8.2,
+    "c": 58,
+    "f": 26,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "PUNERI CHAKLI": {
+    "kcal": 500,
+    "p": 8.2,
+    "c": 58,
+    "f": 26,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 20
+  },
+  "SHANKARPALYA": {
+    "kcal": 480,
+    "p": 6.5,
+    "c": 62,
+    "f": 22.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 10
+  },
+  "NAMKEEN SHANKARPALI": {
+    "kcal": 460,
+    "p": 7.2,
+    "c": 58,
+    "f": 22,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 10
+  },
+  "CHIROOTE": {
+    "kcal": 460,
+    "p": 5,
+    "c": 60,
+    "f": 22,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "BESAN LADDOO": {
+    "kcal": 500,
+    "p": 9.5,
+    "c": 58,
+    "f": 25,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "RAVA LADDOO": {
+    "kcal": 440,
+    "p": 6.2,
+    "c": 64,
+    "f": 18,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "MOTICHUR LADDOO": {
+    "kcal": 420,
+    "p": 5.5,
+    "c": 62,
+    "f": 17.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "DINGAR LADDOO": {
+    "kcal": 520,
+    "p": 8,
+    "c": 52,
+    "f": 30,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "METHI LADDOO": {
+    "kcal": 490,
+    "p": 8.5,
+    "c": 54,
+    "f": 26,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "TILGUL LADDOO": {
+    "kcal": 480,
+    "p": 10.2,
+    "c": 52,
+    "f": 25,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "PURAN MODAK": {
+    "kcal": 280,
+    "p": 6,
+    "c": 50,
+    "f": 6.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 50
+  },
+  "FRIED MODAK": {
+    "kcal": 380,
+    "p": 5.2,
+    "c": 52,
+    "f": 16.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 45
+  },
+  "MAWA MODAK": {
+    "kcal": 410,
+    "p": 7.5,
+    "c": 51,
+    "f": 19.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "MALAI PEDHA": {
+    "kcal": 390,
+    "p": 7.2,
+    "c": 52,
+    "f": 17,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "DHARWAD PEDHA": {
+    "kcal": 420,
+    "p": 7,
+    "c": 54,
+    "f": 19.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "SATARA KANDHI PEDHA": {
+    "kcal": 400,
+    "p": 7.1,
+    "c": 53,
+    "f": 18,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "KANDHI PEDHA": {
+    "kcal": 400,
+    "p": 7.1,
+    "c": 53,
+    "f": 18,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "VAISHALI CHEESE SP MASALA DOSA": {
+    "kcal": 225,
+    "p": 5.8,
+    "c": 26,
+    "f": 10.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 220
+  },
+  "WADESHWAR RAVA DOSA": {
+    "kcal": 210,
+    "p": 4.5,
+    "c": 29,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 170
+  },
+  "WADESHWAR ONION UTTAPAM": {
+    "kcal": 190,
+    "p": 4.2,
+    "c": 28,
+    "f": 6.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "ROOPALI IDLI SAMBAR": {
+    "kcal": 130,
+    "p": 4,
+    "c": 22,
+    "f": 2.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 200
+  },
+  "ROOPALI MASALA DOSA": {
+    "kcal": 200,
+    "p": 4.5,
+    "c": 28.5,
+    "f": 7.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "SUBHADRA PHOOLEY SHAK": {
+    "kcal": 120,
+    "p": 3.5,
+    "c": 15,
+    "f": 5.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "AMRUTANAND BHEL": {
+    "kcal": 240,
+    "p": 5.5,
+    "c": 38,
+    "f": 7.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "TULSIBAUG KACHORI": {
+    "kcal": 280,
+    "p": 5.2,
+    "c": 36,
+    "f": 13,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 90
+  },
+  "TULSIBAUG SAMOSA": {
+    "kcal": 270,
+    "p": 4.8,
+    "c": 32,
+    "f": 13.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 80
+  },
+  "SWASTAGEET FRANKIE": {
+    "kcal": 220,
+    "p": 12,
+    "c": 25,
+    "f": 7.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "FC ROAD MOMOS": {
+    "kcal": 175,
+    "p": 6,
+    "c": 32.5,
+    "f": 2.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "CAMP SANDWICH": {
+    "kcal": 220,
+    "p": 8.5,
+    "c": 28,
+    "f": 8.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "CAMP CHEESE TOAST": {
+    "kcal": 250,
+    "p": 9.2,
+    "c": 28,
+    "f": 11.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 140
+  },
+  "SUPREME PAV BHAJI CHEESE": {
+    "kcal": 194,
+    "p": 4.5,
+    "c": 21.2,
+    "f": 10,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 320
+  },
+  "CREME LUXURY COLD COFFEE": {
+    "kcal": 135,
+    "p": 2.5,
+    "c": 20,
+    "f": 5.2,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 250
+  },
+  "MUKESH CHAT SEV PURI": {
+    "kcal": 220,
+    "p": 4.8,
+    "c": 32,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "APTE ROAD DOSA": {
+    "kcal": 210,
+    "p": 4.5,
+    "c": 29,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "PIMPRI DAHI VADA": {
+    "kcal": 160,
+    "p": 5.2,
+    "c": 21,
+    "f": 6.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "PCMC CHICKEN HANDI": {
+    "kcal": 185,
+    "p": 16.8,
+    "c": 4,
+    "f": 11.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "PCMC MUTTON HANDI": {
+    "kcal": 210,
+    "p": 17,
+    "c": 3,
+    "f": 14.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 250
+  },
+  "SANGAMNER MAVAPEDA": {
+    "kcal": 390,
+    "p": 7.2,
+    "c": 52,
+    "f": 17,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "KOLHAPURI MISAL": {
+    "kcal": 190,
+    "p": 6.8,
+    "c": 20.5,
+    "f": 9.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 300
+  },
+  "NASHIK MISAL": {
+    "kcal": 180,
+    "p": 6.5,
+    "c": 20,
+    "f": 8.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 300
+  },
+  "PUNERI PITLA": {
+    "kcal": 150,
+    "p": 6.2,
+    "c": 18,
+    "f": 5.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "SHENGA CHUTNEY BHAKRI": {
+    "kcal": 230,
+    "p": 7.8,
+    "c": 32,
+    "f": 8.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "BEER": {
+    "kcal": 43,
+    "p": 0.5,
+    "c": 3.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 330
+  },
+  "KINGFISHER": {
+    "kcal": 43,
+    "p": 0.5,
+    "c": 3.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 330
+  },
+  "BIRA": {
+    "kcal": 45,
+    "p": 0.6,
+    "c": 3.8,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 330
+  },
+  "BIRA 91": {
+    "kcal": 45,
+    "p": 0.6,
+    "c": 3.8,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 330
+  },
+  "CRAFT BEER": {
+    "kcal": 50,
+    "p": 0.8,
+    "c": 4.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 500
+  },
+  "PUNE CRAFT BEER": {
+    "kcal": 50,
+    "p": 0.8,
+    "c": 4.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 500
+  },
+  "DOOLALLY": {
+    "kcal": 50,
+    "p": 0.8,
+    "c": 4.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 500
+  },
+  "EFFINGUT": {
+    "kcal": 50,
+    "p": 0.8,
+    "c": 4.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 500
+  },
+  "OLD MONK": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0.1,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "RUM": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0.1,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "WHISKY": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0.1,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "BLENDERS PRIDE": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0.1,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "ROYAL CHALLENGE": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0.1,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "SULA WINE": {
+    "kcal": 85,
+    "p": 0.1,
+    "c": 2.6,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "RED WINE": {
+    "kcal": 85,
+    "p": 0.1,
+    "c": 2.6,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "WHITE WINE": {
+    "kcal": 80,
+    "p": 0.1,
+    "c": 1.8,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 150
+  },
+  "VODKA": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "GIN": {
+    "kcal": 220,
+    "p": 0,
+    "c": 0,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 60
+  },
+  "TODDY": {
+    "kcal": 40,
+    "p": 0.2,
+    "c": 4.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "TAADI": {
+    "kcal": 40,
+    "p": 0.2,
+    "c": 4.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "GANNACHA RAS": {
+    "kcal": 70,
+    "p": 0.2,
+    "c": 18,
+    "f": 0.1,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 250
+  },
+  "SUGARCANE JUICE": {
+    "kcal": 68,
+    "p": 0.2,
+    "c": 17,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "NEERA": {
+    "kcal": 50,
+    "p": 0.3,
+    "c": 12,
+    "f": 0.1,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "KOKUM SARBAT": {
+    "kcal": 45,
+    "p": 0.1,
+    "c": 11.5,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "KACCHI KAIRI SARBAT": {
+    "kcal": 55,
+    "p": 0.2,
+    "c": 14,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "MASALA MILK": {
+    "kcal": 120,
+    "p": 4.2,
+    "c": 14.5,
+    "f": 5.5,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "KOJAGIRI MILK": {
+    "kcal": 120,
+    "p": 4.2,
+    "c": 14.5,
+    "f": 5.5,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "BADAM MILK": {
+    "kcal": 110,
+    "p": 3.8,
+    "c": 13.5,
+    "f": 4.8,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "THANDAI": {
+    "kcal": 130,
+    "p": 4.5,
+    "c": 16,
+    "f": 5.8,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "JALJEERA": {
+    "kcal": 25,
+    "p": 0.3,
+    "c": 5.8,
+    "f": 0.1,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "NIMBU PANI": {
+    "kcal": 28,
+    "p": 0.1,
+    "c": 7,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "LIME SODA": {
+    "kcal": 35,
+    "p": 0.1,
+    "c": 9,
+    "f": 0,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 250
+  },
+  "LASSI": {
+    "kcal": 95,
+    "p": 2.8,
+    "c": 14,
+    "f": 3,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "PUNERI LASSI": {
+    "kcal": 110,
+    "p": 3.5,
+    "c": 16,
+    "f": 3.5,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 250
+  },
+  "BUTTERMILK": {
+    "kcal": 22,
+    "p": 1.2,
+    "c": 2,
+    "f": 1,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "TAAS": {
+    "kcal": 30,
+    "p": 1.8,
+    "c": 2.8,
+    "f": 1.2,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "MATTHA": {
+    "kcal": 35,
+    "p": 1.9,
+    "c": 3.2,
+    "f": 1.4,
+    "std": 100,
+    "unit": "ML",
+    "pieceGrams": 200
+  },
+  "AMRAKHAND": {
+    "kcal": 265,
+    "p": 6.2,
+    "c": 36,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "RABDI": {
+    "kcal": 260,
+    "p": 8,
+    "c": 32,
+    "f": 11.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "GAJAR HALWA": {
+    "kcal": 235,
+    "p": 3.5,
+    "c": 32,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 120,
+    "unit": "G"
+  },
+  "DUDHI HALWA": {
+    "kcal": 180,
+    "p": 3.8,
+    "c": 28,
+    "f": 6.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "MOONG DAL HALWA": {
+    "kcal": 380,
+    "p": 8.5,
+    "c": 48,
+    "f": 17.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 120
+  },
+  "RASMALAI": {
+    "kcal": 220,
+    "p": 7.2,
+    "c": 26,
+    "f": 9.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 100
+  },
+  "RASGULLA": {
+    "kcal": 185,
+    "p": 4,
+    "c": 38,
+    "f": 1.5,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "KALAKAND": {
+    "kcal": 350,
+    "p": 11.2,
+    "c": 42,
+    "f": 15.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 40
+  },
+  "SOAN PAPDI": {
+    "kcal": 480,
+    "p": 5.8,
+    "c": 62,
+    "f": 23.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "MYSORE PAK": {
+    "kcal": 520,
+    "p": 4.5,
+    "c": 56,
+    "f": 31,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "SHEER KHURMA": {
+    "kcal": 180,
+    "p": 4.8,
+    "c": 26,
+    "f": 6.8,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 180
+  },
+  "PHIRNI": {
+    "kcal": 160,
+    "p": 4.2,
+    "c": 24,
+    "f": 5.2,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 150
+  },
+  "COCONUT LADDOO": {
+    "kcal": 450,
+    "p": 5.2,
+    "c": 54,
+    "f": 23.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "NARYAL LADDU": {
+    "kcal": 450,
+    "p": 5.2,
+    "c": 54,
+    "f": 23.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 35
+  },
+  "ANJEER BARFI": {
+    "kcal": 380,
+    "p": 6.5,
+    "c": 58,
+    "f": 14,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 30
+  },
+  "KAJU ROLL": {
+    "kcal": 460,
+    "p": 10.5,
+    "c": 56,
+    "f": 21.5,
+    "std": 100,
+    "unit": "G",
+    "pieceGrams": 25
+  },
+  "BREAD": {
+    "kcal": 265,
+    "p": 9,
+    "c": 49,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "BREAD SLICE": {
+    "kcal": 265,
+    "p": 9,
+    "c": 49,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "WHITE BREAD": {
+    "kcal": 266,
+    "p": 8.9,
+    "c": 49.4,
+    "f": 3.3,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "BROWN BREAD": {
+    "kcal": 250,
+    "p": 9.5,
+    "c": 45,
+    "f": 3,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "MULTIGRAIN BREAD": {
+    "kcal": 260,
+    "p": 10.5,
+    "c": 43,
+    "f": 4.2,
+    "std": 100,
+    "pieceGrams": 32,
+    "unit": "G"
+  },
+  "TOAST": {
+    "kcal": 280,
+    "p": 9,
+    "c": 52,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "BANANA": {
+    "kcal": 89,
+    "p": 1.1,
+    "c": 22.8,
+    "f": 0.3,
+    "std": 100,
+    "pieceGrams": 118,
+    "unit": "G"
+  },
+  "PEANUT BUTTER": {
+    "kcal": 588,
+    "p": 25,
+    "c": 20,
+    "f": 50,
+    "std": 100,
+    "pieceGrams": 16,
+    "unit": "G"
+  },
+  "AVOCADO": {
+    "kcal": 160,
+    "p": 2,
+    "c": 8.5,
+    "f": 14.7,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "BLACK COFFEE": {
+    "kcal": 2,
+    "p": 0.1,
+    "c": 0,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "COFFEE": {
+    "kcal": 2,
+    "p": 0.1,
+    "c": 0,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "DIET COKE": {
+    "kcal": 0,
+    "p": 0,
+    "c": 0,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 330,
+    "unit": "G"
+  },
+  "COKE ZERO": {
+    "kcal": 0,
+    "p": 0,
+    "c": 0,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 330,
+    "unit": "G"
+  },
+  "PIZZA": {
+    "kcal": 266,
+    "p": 11,
+    "c": 33,
+    "f": 10,
+    "std": 100,
+    "pieceGrams": 105,
+    "unit": "G"
+  },
+  "BURGER": {
+    "kcal": 295,
+    "p": 17,
+    "c": 24,
+    "f": 14,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "DARK CHOCOLATE": {
+    "kcal": 546,
+    "p": 5,
+    "c": 60,
+    "f": 31,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "BOILED EGG": {
+    "kcal": 155,
+    "p": 12.6,
+    "c": 1.1,
+    "f": 10.6,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "ALMONDS": {
+    "kcal": 579,
+    "p": 21.2,
+    "c": 21.6,
+    "f": 49.9,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "DAL": {
+    "kcal": 105,
+    "p": 5.4,
+    "c": 14,
+    "f": 3,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "DAL TADKA": {
+    "kcal": 120,
+    "p": 5.5,
+    "c": 14.5,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "DAL MAKHANI": {
+    "kcal": 155,
+    "p": 5.8,
+    "c": 14,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "RAJMA": {
+    "kcal": 130,
+    "p": 6.5,
+    "c": 18,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "CHOLE": {
+    "kcal": 145,
+    "p": 6.2,
+    "c": 19,
+    "f": 4.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "CHICKEN BIRYANI": {
+    "kcal": 175,
+    "p": 9.5,
+    "c": 20,
+    "f": 6.2,
+    "std": 100,
+    "pieceGrams": 280,
+    "unit": "G"
+  },
+  "BIRYANI": {
+    "kcal": 165,
+    "p": 6.5,
+    "c": 22,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 280,
+    "unit": "G"
+  },
+  "BUTTER CHICKEN": {
+    "kcal": 215,
+    "p": 13.5,
+    "c": 6.5,
+    "f": 15,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "PANEER BUTTER MASALA": {
+    "kcal": 235,
+    "p": 8.5,
+    "c": 8,
+    "f": 18.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "PALAK PANEER": {
+    "kcal": 170,
+    "p": 8.2,
+    "c": 5.5,
+    "f": 12.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "IDLI": {
+    "kcal": 146,
+    "p": 4.5,
+    "c": 30,
+    "f": 0.6,
+    "std": 100,
+    "pieceGrams": 40,
+    "unit": "G"
+  },
+  "MASALA DOSA": {
+    "kcal": 195,
+    "p": 4,
+    "c": 30,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "DOSA": {
+    "kcal": 168,
+    "p": 4.2,
+    "c": 29,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "SAMOSA": {
+    "kcal": 262,
+    "p": 4.5,
+    "c": 28,
+    "f": 14.5,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "CHAI": {
+    "kcal": 52,
+    "p": 1.6,
+    "c": 7.5,
+    "f": 1.7,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "MASALA CHAI": {
+    "kcal": 52,
+    "p": 1.6,
+    "c": 7.5,
+    "f": 1.7,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "ALOO PARATHA": {
+    "kcal": 255,
+    "p": 5.5,
+    "c": 36,
+    "f": 9.8,
+    "std": 100,
+    "pieceGrams": 110,
+    "unit": "G"
+  },
+  "PARATHA": {
+    "kcal": 290,
+    "p": 6.5,
+    "c": 42,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 80,
+    "unit": "G"
+  },
+  "TANDOORI CHICKEN": {
+    "kcal": 160,
+    "p": 23,
+    "c": 2.5,
+    "f": 6,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "KHICHDI": {
+    "kcal": 125,
+    "p": 4.2,
+    "c": 20,
+    "f": 3,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "UPMA": {
+    "kcal": 135,
+    "p": 3.2,
+    "c": 21,
+    "f": 4.2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "POHA": {
+    "kcal": 145,
+    "p": 2.8,
+    "c": 25,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KANDA POHA": {
+    "kcal": 145,
+    "p": 2.8,
+    "c": 25,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "BAJRA BHAKRI": {
+    "kcal": 245,
+    "p": 7.2,
+    "c": 46,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 65,
+    "unit": "G"
+  },
+  "BHAKRI": {
+    "kcal": 235,
+    "p": 6.8,
+    "c": 46.5,
+    "f": 2,
+    "std": 100,
+    "pieceGrams": 65,
+    "unit": "G"
+  },
+  "PITHLA": {
+    "kcal": 110,
+    "p": 5.2,
+    "c": 12,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "BATATA VADA": {
+    "kcal": 240,
+    "p": 4.2,
+    "c": 28,
+    "f": 12.2,
+    "std": 100,
+    "pieceGrams": 75,
+    "unit": "G"
+  },
+  "SOLKADHI": {
+    "kcal": 58,
+    "p": 0.8,
+    "c": 2.5,
+    "f": 5.2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "MATKI USAL": {
+    "kcal": 125,
+    "p": 7.5,
+    "c": 16,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "GREEK YOGURT": {
+    "kcal": 73,
+    "p": 10,
+    "c": 3.8,
+    "f": 1.9,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALMOND MILK": {
+    "kcal": 15,
+    "p": 0.5,
+    "c": 0.6,
+    "f": 1.2,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "OAT MILK": {
+    "kcal": 45,
+    "p": 1,
+    "c": 7,
+    "f": 1.5,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "SOY MILK": {
+    "kcal": 33,
+    "p": 3.3,
+    "c": 1.8,
+    "f": 1.8,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "HUMMUS": {
+    "kcal": 230,
+    "p": 7.5,
+    "c": 14,
+    "f": 16,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "OLIVE OIL": {
+    "kcal": 884,
+    "p": 0,
+    "c": 0,
+    "f": 100,
+    "std": 100,
+    "pieceGrams": 15,
+    "unit": "G"
+  },
+  "CHEDDAR CHEESE": {
+    "kcal": 403,
+    "p": 25,
+    "c": 1.3,
+    "f": 33,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "COCA COLA": {
+    "kcal": 42,
+    "p": 0,
+    "c": 10.6,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 330,
+    "unit": "G"
+  },
+  "NUTELLA": {
+    "kcal": 539,
+    "p": 6.3,
+    "c": 57.5,
+    "f": 30.9,
+    "std": 100,
+    "pieceGrams": 15,
+    "unit": "G"
+  },
+  "OREO": {
+    "kcal": 480,
+    "p": 4.8,
+    "c": 71,
+    "f": 20,
+    "std": 100,
+    "pieceGrams": 34,
+    "unit": "G"
+  },
+  "MAGGI": {
+    "kcal": 427,
+    "p": 8.5,
+    "c": 63,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 70,
+    "unit": "G"
+  },
+  "MAGGI NOODLES": {
+    "kcal": 427,
+    "p": 8.5,
+    "c": 63,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 70,
+    "unit": "G"
+  },
+  "AMUL BUTTER": {
+    "kcal": 720,
+    "p": 0.5,
+    "c": 0,
+    "f": 80,
+    "std": 100,
+    "pieceGrams": 10,
+    "unit": "G"
+  },
+  "LAYS": {
+    "kcal": 536,
+    "p": 6.5,
+    "c": 52,
+    "f": 34,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "KIND BAR": {
+    "kcal": 495,
+    "p": 15,
+    "c": 40,
+    "f": 32,
+    "std": 100,
+    "pieceGrams": 40,
+    "unit": "G"
+  },
+  "RAW RICE": {
+    "kcal": 360,
+    "p": 7,
+    "c": 79,
+    "f": 0.6,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "VANGA": {
+    "kcal": 135,
+    "p": 2.5,
+    "c": 12,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "VANGYACHA BHARIT": {
+    "kcal": 135,
+    "p": 2.5,
+    "c": 12,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "BAINGAN BHARTA": {
+    "kcal": 135,
+    "p": 2.5,
+    "c": 12,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "MASOOR": {
+    "kcal": 115,
+    "p": 7.5,
+    "c": 16.5,
+    "f": 2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "MASOOR DAL": {
+    "kcal": 115,
+    "p": 7.5,
+    "c": 16.5,
+    "f": 2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "BUTTER ROTI": {
+    "kcal": 340,
+    "p": 9,
+    "c": 55,
+    "f": 9,
+    "std": 100,
+    "pieceGrams": 40,
+    "unit": "G"
+  },
+  "BTR ROTI": {
+    "kcal": 340,
+    "p": 9,
+    "c": 55,
+    "f": 9,
+    "std": 100,
+    "pieceGrams": 40,
+    "unit": "G"
+  },
+  "CHICKEN FRIED RICE": {
+    "kcal": 170,
+    "p": 9.5,
+    "c": 20,
+    "f": 5.8,
+    "std": 100,
+    "pieceGrams": 350,
+    "unit": "G"
+  },
+  "DOUBLE CHICKEN FRIED RICE": {
+    "kcal": 175,
+    "p": 13,
+    "c": 17.5,
+    "f": 6,
+    "std": 100,
+    "pieceGrams": 350,
+    "unit": "G"
+  },
+  "FRIED RICE": {
+    "kcal": 165,
+    "p": 4.5,
+    "c": 24,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 320,
+    "unit": "G"
+  },
+  "CHEESE GARLIC BREAD": {
+    "kcal": 330,
+    "p": 10.5,
+    "c": 34,
+    "f": 16.5,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "CHEESE BURST GARLIC BREAD": {
+    "kcal": 330,
+    "p": 10.5,
+    "c": 34,
+    "f": 16.5,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "BHINDI": {
+    "kcal": 115,
+    "p": 2.2,
+    "c": 9.5,
+    "f": 7.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "BHENDI": {
+    "kcal": 115,
+    "p": 2.2,
+    "c": 9.5,
+    "f": 7.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "BHINDI MASALA": {
+    "kcal": 125,
+    "p": 2.4,
+    "c": 10,
+    "f": 8.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALOO GOBI": {
+    "kcal": 110,
+    "p": 2.5,
+    "c": 13,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALOO GOBHI": {
+    "kcal": 110,
+    "p": 2.5,
+    "c": 13,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALOO MATAR": {
+    "kcal": 120,
+    "p": 3.2,
+    "c": 15,
+    "f": 5.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALOO JEERA": {
+    "kcal": 140,
+    "p": 2.4,
+    "c": 19,
+    "f": 6,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "JEERA ALOO": {
+    "kcal": 140,
+    "p": 2.4,
+    "c": 19,
+    "f": 6,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALOO PALAK": {
+    "kcal": 95,
+    "p": 2.8,
+    "c": 10.5,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALOO METHI": {
+    "kcal": 115,
+    "p": 3,
+    "c": 12.5,
+    "f": 5.8,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "LAUKI": {
+    "kcal": 65,
+    "p": 1.2,
+    "c": 6.5,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "DUDHI": {
+    "kcal": 65,
+    "p": 1.2,
+    "c": 6.5,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "DUDHI BHOPLA": {
+    "kcal": 65,
+    "p": 1.2,
+    "c": 6.5,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "TINDA": {
+    "kcal": 75,
+    "p": 1.5,
+    "c": 7,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "TORAI": {
+    "kcal": 70,
+    "p": 1.4,
+    "c": 6.8,
+    "f": 4.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "DODKA": {
+    "kcal": 75,
+    "p": 1.5,
+    "c": 7.2,
+    "f": 4.4,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "KARELA": {
+    "kcal": 105,
+    "p": 2,
+    "c": 8.5,
+    "f": 7,
+    "std": 100,
+    "pieceGrams": 130,
+    "unit": "G"
+  },
+  "KARLE": {
+    "kcal": 105,
+    "p": 2,
+    "c": 8.5,
+    "f": 7,
+    "std": 100,
+    "pieceGrams": 130,
+    "unit": "G"
+  },
+  "CABBAGE SABZI": {
+    "kcal": 85,
+    "p": 1.8,
+    "c": 8,
+    "f": 5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "KOBI BHAJI": {
+    "kcal": 85,
+    "p": 1.8,
+    "c": 8,
+    "f": 5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "GOBI": {
+    "kcal": 95,
+    "p": 2.4,
+    "c": 9,
+    "f": 5.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "MIX VEG": {
+    "kcal": 115,
+    "p": 2.8,
+    "c": 11,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "MATAR PANEER": {
+    "kcal": 175,
+    "p": 8,
+    "c": 9.5,
+    "f": 11.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "PANEER BHURJI": {
+    "kcal": 225,
+    "p": 13.5,
+    "c": 4.5,
+    "f": 17,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "EGG BHURJI": {
+    "kcal": 185,
+    "p": 12,
+    "c": 3,
+    "f": 13.8,
+    "std": 100,
+    "pieceGrams": 130,
+    "unit": "G"
+  },
+  "ANDA BHURJI": {
+    "kcal": 185,
+    "p": 12,
+    "c": 3,
+    "f": 13.8,
+    "std": 100,
+    "pieceGrams": 130,
+    "unit": "G"
+  },
+  "EGG CURRY": {
+    "kcal": 165,
+    "p": 9.5,
+    "c": 5,
+    "f": 12,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "CHICKEN CURRY": {
+    "kcal": 165,
+    "p": 15,
+    "c": 4.5,
+    "f": 9.5,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "CHICKEN MASALA": {
+    "kcal": 185,
+    "p": 16,
+    "c": 5.5,
+    "f": 11,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "MUTTON CURRY": {
+    "kcal": 215,
+    "p": 15.5,
+    "c": 4,
+    "f": 15,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "FISH CURRY": {
+    "kcal": 145,
+    "p": 13.5,
+    "c": 4,
+    "f": 8.2,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "KADAI PANEER": {
+    "kcal": 195,
+    "p": 8.5,
+    "c": 7.5,
+    "f": 14.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "SHAHI PANEER": {
+    "kcal": 230,
+    "p": 8,
+    "c": 9,
+    "f": 18,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "CHANA MASALA": {
+    "kcal": 145,
+    "p": 6.5,
+    "c": 19.5,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KALA CHANA": {
+    "kcal": 140,
+    "p": 7.8,
+    "c": 20,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "SOYA CHILLI": {
+    "kcal": 165,
+    "p": 14,
+    "c": 14,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "GWALIOR": {
+    "kcal": 90,
+    "p": 2.5,
+    "c": 9,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "GAWAR": {
+    "kcal": 90,
+    "p": 2.5,
+    "c": 9,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "CHAWLI": {
+    "kcal": 120,
+    "p": 6.5,
+    "c": 16,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "METHI BHAJI": {
+    "kcal": 95,
+    "p": 3.5,
+    "c": 7,
+    "f": 5.8,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "PALAK BHAJI": {
+    "kcal": 85,
+    "p": 3,
+    "c": 5.5,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "SHIMLA MIRCH": {
+    "kcal": 95,
+    "p": 2,
+    "c": 9,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "BESAN": {
+    "kcal": 387,
+    "p": 22,
+    "c": 58,
+    "f": 6.7,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "TOOR DAL": {
+    "kcal": 110,
+    "p": 5.8,
+    "c": 15,
+    "f": 2.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "MOONG DAL": {
+    "kcal": 105,
+    "p": 6.2,
+    "c": 14.5,
+    "f": 2.2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "URAD DAL": {
+    "kcal": 125,
+    "p": 6.5,
+    "c": 15.5,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "CHANA DAL": {
+    "kcal": 130,
+    "p": 6.8,
+    "c": 17,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "DAL FRY": {
+    "kcal": 125,
+    "p": 5.5,
+    "c": 14.5,
+    "f": 4.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "VARAN": {
+    "kcal": 95,
+    "p": 5.2,
+    "c": 14,
+    "f": 1.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "SAMBAR": {
+    "kcal": 75,
+    "p": 3.2,
+    "c": 11,
+    "f": 2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "RASAM": {
+    "kcal": 40,
+    "p": 1.2,
+    "c": 6.5,
+    "f": 1,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KADHI": {
+    "kcal": 85,
+    "p": 2.8,
+    "c": 7.5,
+    "f": 4.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KADHI PAKORA": {
+    "kcal": 125,
+    "p": 3.8,
+    "c": 11,
+    "f": 7.2,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "RAITA": {
+    "kcal": 65,
+    "p": 2.8,
+    "c": 5,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 120,
+    "unit": "G"
+  },
+  "PHULKA": {
+    "kcal": 290,
+    "p": 9.5,
+    "c": 60,
+    "f": 1.2,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "NAAN": {
+    "kcal": 310,
+    "p": 9,
+    "c": 54,
+    "f": 6,
+    "std": 100,
+    "pieceGrams": 85,
+    "unit": "G"
+  },
+  "BUTTER NAAN": {
+    "kcal": 345,
+    "p": 8.8,
+    "c": 52,
+    "f": 11,
+    "std": 100,
+    "pieceGrams": 90,
+    "unit": "G"
+  },
+  "GARLIC NAAN": {
+    "kcal": 350,
+    "p": 9,
+    "c": 52,
+    "f": 11.5,
+    "std": 100,
+    "pieceGrams": 90,
+    "unit": "G"
+  },
+  "TANDOORI ROTI": {
+    "kcal": 295,
+    "p": 9.5,
+    "c": 58,
+    "f": 2.5,
+    "std": 100,
+    "pieceGrams": 45,
+    "unit": "G"
+  },
+  "KULCHA": {
+    "kcal": 320,
+    "p": 8.5,
+    "c": 54,
+    "f": 7.5,
+    "std": 100,
+    "pieceGrams": 85,
+    "unit": "G"
+  },
+  "PANEER PARATHA": {
+    "kcal": 275,
+    "p": 9.5,
+    "c": 32,
+    "f": 11.5,
+    "std": 100,
+    "pieceGrams": 120,
+    "unit": "G"
+  },
+  "GOBI PARATHA": {
+    "kcal": 245,
+    "p": 5.8,
+    "c": 34,
+    "f": 9.2,
+    "std": 100,
+    "pieceGrams": 110,
+    "unit": "G"
+  },
+  "POORI": {
+    "kcal": 355,
+    "p": 6.5,
+    "c": 44,
+    "f": 17,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "PURI": {
+    "kcal": 355,
+    "p": 6.5,
+    "c": 44,
+    "f": 17,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "BHATURA": {
+    "kcal": 345,
+    "p": 7,
+    "c": 45,
+    "f": 15,
+    "std": 100,
+    "pieceGrams": 75,
+    "unit": "G"
+  },
+  "THEPLA": {
+    "kcal": 285,
+    "p": 7.2,
+    "c": 42,
+    "f": 9.5,
+    "std": 100,
+    "pieceGrams": 40,
+    "unit": "G"
+  },
+  "JEERA RICE": {
+    "kcal": 155,
+    "p": 3,
+    "c": 28,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "PULAO": {
+    "kcal": 155,
+    "p": 3.5,
+    "c": 26,
+    "f": 4,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "VEG PULAO": {
+    "kcal": 150,
+    "p": 3.5,
+    "c": 25.5,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "CURD RICE": {
+    "kcal": 125,
+    "p": 3.2,
+    "c": 20,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "LEMON RICE": {
+    "kcal": 155,
+    "p": 2.8,
+    "c": 26,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "EGG FRIED RICE": {
+    "kcal": 168,
+    "p": 6.5,
+    "c": 23,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 320,
+    "unit": "G"
+  },
+  "SCHEZWAN FRIED RICE": {
+    "kcal": 178,
+    "p": 4.5,
+    "c": 25,
+    "f": 6.8,
+    "std": 100,
+    "pieceGrams": 320,
+    "unit": "G"
+  },
+  "HAKKA NOODLES": {
+    "kcal": 165,
+    "p": 4.2,
+    "c": 24,
+    "f": 5.8,
+    "std": 100,
+    "pieceGrams": 300,
+    "unit": "G"
+  },
+  "SCHEZWAN NOODLES": {
+    "kcal": 175,
+    "p": 4.2,
+    "c": 25,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 300,
+    "unit": "G"
+  },
+  "PAV": {
+    "kcal": 275,
+    "p": 8,
+    "c": 52,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 35,
+    "unit": "G"
+  },
+  "PANIPURI": {
+    "kcal": 160,
+    "p": 3.5,
+    "c": 26,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "BHEL PURI": {
+    "kcal": 195,
+    "p": 4.2,
+    "c": 30,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "BHEL": {
+    "kcal": 195,
+    "p": 4.2,
+    "c": 30,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "RAGDA PATTICE": {
+    "kcal": 165,
+    "p": 4.5,
+    "c": 22,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "DHOKLA": {
+    "kcal": 160,
+    "p": 5.8,
+    "c": 26,
+    "f": 3.5,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "KHAMAN": {
+    "kcal": 165,
+    "p": 5.8,
+    "c": 26.5,
+    "f": 3.8,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "UTTAPAM": {
+    "kcal": 175,
+    "p": 4.8,
+    "c": 29,
+    "f": 4.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "CHICKEN MOMOS": {
+    "kcal": 180,
+    "p": 10.5,
+    "c": 20,
+    "f": 6.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "MANCHURIAN": {
+    "kcal": 185,
+    "p": 4,
+    "c": 22,
+    "f": 9,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "CHICKEN CHILLI": {
+    "kcal": 195,
+    "p": 16,
+    "c": 10,
+    "f": 10,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "PANEER CHILLI": {
+    "kcal": 225,
+    "p": 10,
+    "c": 12,
+    "f": 15,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "PAKORA": {
+    "kcal": 280,
+    "p": 6,
+    "c": 28,
+    "f": 16,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "BHAJIYA": {
+    "kcal": 280,
+    "p": 6,
+    "c": 28,
+    "f": 16,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "KHEER": {
+    "kcal": 135,
+    "p": 3.5,
+    "c": 20,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "CHAAS": {
+    "kcal": 22,
+    "p": 1.2,
+    "c": 2,
+    "f": 1,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "SWEET LASSI": {
+    "kcal": 105,
+    "p": 2.8,
+    "c": 16.5,
+    "f": 3,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "COCONUT WATER": {
+    "kcal": 19,
+    "p": 0.7,
+    "c": 3.7,
+    "f": 0.2,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "APPLE": {
+    "kcal": 52,
+    "p": 0.3,
+    "c": 14,
+    "f": 0.2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "MANGO": {
+    "kcal": 60,
+    "p": 0.8,
+    "c": 15,
+    "f": 0.4,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "WATERMELON": {
+    "kcal": 30,
+    "p": 0.6,
+    "c": 7.5,
+    "f": 0.2,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "PAPAYA": {
+    "kcal": 43,
+    "p": 0.5,
+    "c": 11,
+    "f": 0.3,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "GUAVA": {
+    "kcal": 68,
+    "p": 2.6,
+    "c": 14,
+    "f": 1,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "POMEGRANATE": {
+    "kcal": 83,
+    "p": 1.7,
+    "c": 19,
+    "f": 1.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "CASHEWS": {
+    "kcal": 553,
+    "p": 18,
+    "c": 30,
+    "f": 44,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "WALNUTS": {
+    "kcal": 654,
+    "p": 15,
+    "c": 14,
+    "f": 65,
+    "std": 100,
+    "pieceGrams": 28,
+    "unit": "G"
+  },
+  "PEANUTS": {
+    "kcal": 567,
+    "p": 25.8,
+    "c": 16,
+    "f": 49,
+    "std": 100,
+    "pieceGrams": 30,
+    "unit": "G"
+  },
+  "DATES": {
+    "kcal": 277,
+    "p": 1.8,
+    "c": 75,
+    "f": 0.2,
+    "std": 100,
+    "pieceGrams": 24,
+    "unit": "G"
+  },
+  "CHICKEN": {
+    "kcal": 175,
+    "p": 27,
+    "c": 0,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "BOILED CHICKEN": {
+    "kcal": 165,
+    "p": 31,
+    "c": 0,
+    "f": 3.6,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "GRILLED CHICKEN": {
+    "kcal": 170,
+    "p": 30,
+    "c": 0.5,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "GARLIC BREAD": {
+    "kcal": 345,
+    "p": 8.5,
+    "c": 42,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 35,
+    "unit": "G"
+  },
+  "PASTA": {
+    "kcal": 155,
+    "p": 5.5,
+    "c": 26,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "WHITE SAUCE PASTA": {
+    "kcal": 195,
+    "p": 6,
+    "c": 22,
+    "f": 9.2,
+    "std": 100,
+    "pieceGrams": 260,
+    "unit": "G"
+  },
+  "RED SAUCE PASTA": {
+    "kcal": 145,
+    "p": 4.8,
+    "c": 24,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 260,
+    "unit": "G"
+  },
+  "SANDWICH": {
+    "kcal": 225,
+    "p": 8.5,
+    "c": 28,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "GRILLED SANDWICH": {
+    "kcal": 245,
+    "p": 9,
+    "c": 28,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "CHICKEN SANDWICH": {
+    "kcal": 235,
+    "p": 15,
+    "c": 24,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 170,
+    "unit": "G"
+  },
+  "OMELETTE": {
+    "kcal": 175,
+    "p": 11.5,
+    "c": 1.5,
+    "f": 13.5,
+    "std": 100,
+    "pieceGrams": 120,
+    "unit": "G"
+  },
+  "HALF FRY": {
+    "kcal": 190,
+    "p": 12,
+    "c": 1,
+    "f": 15,
+    "std": 100,
+    "pieceGrams": 60,
+    "unit": "G"
+  },
+  "GHEE": {
+    "kcal": 900,
+    "p": 0,
+    "c": 0,
+    "f": 100,
+    "std": 100,
+    "pieceGrams": 5,
+    "unit": "G"
+  },
+  "BUTTER": {
+    "kcal": 717,
+    "p": 0.9,
+    "c": 0.1,
+    "f": 81,
+    "std": 100,
+    "pieceGrams": 10,
+    "unit": "G"
+  },
+  "SUGAR": {
+    "kcal": 387,
+    "p": 0,
+    "c": 100,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 5,
+    "unit": "G"
+  },
+  "JAGGERY": {
+    "kcal": 383,
+    "p": 0.4,
+    "c": 98,
+    "f": 0.1,
+    "std": 100,
+    "pieceGrams": 10,
+    "unit": "G"
+  },
+  "GUD": {
+    "kcal": 383,
+    "p": 0.4,
+    "c": 98,
+    "f": 0.1,
+    "std": 100,
+    "pieceGrams": 10,
+    "unit": "G"
+  },
+  "CURD": {
+    "kcal": 62,
+    "p": 3.5,
+    "c": 4.7,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "DAHI": {
+    "kcal": 62,
+    "p": 3.5,
+    "c": 4.7,
+    "f": 3.2,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "SEV PURI DAHI PURI": {
+    "kcal": 220,
+    "p": 5,
+    "c": 27,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "BHADANG": {
+    "kcal": 420,
+    "p": 7.5,
+    "c": 62,
+    "f": 16,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "SABUDANA USAL": {
+    "kcal": 215,
+    "p": 3.2,
+    "c": 34,
+    "f": 7.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "BATATA POHA": {
+    "kcal": 155,
+    "p": 2.8,
+    "c": 26.5,
+    "f": 4.2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "TARRI POHA": {
+    "kcal": 165,
+    "p": 4.2,
+    "c": 24.5,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "PUNERI MISAL": {
+    "kcal": 180,
+    "p": 6.5,
+    "c": 22.5,
+    "f": 7,
+    "std": 100,
+    "pieceGrams": 260,
+    "unit": "G"
+  },
+  "SHREWSBURY BISCUIT": {
+    "kcal": 495,
+    "p": 5.5,
+    "c": 62,
+    "f": 25,
+    "std": 100,
+    "pieceGrams": 35,
+    "unit": "G"
+  },
+  "TALNICHE MODAK": {
+    "kcal": 310,
+    "p": 3.8,
+    "c": 45,
+    "f": 12.5,
+    "std": 100,
+    "pieceGrams": 50,
+    "unit": "G"
+  },
+  "PURANPOLI": {
+    "kcal": 295,
+    "p": 6.2,
+    "c": 52,
+    "f": 6.8,
+    "std": 100,
+    "pieceGrams": 95,
+    "unit": "G"
+  },
+  "ALUCHI BHAJI": {
+    "kcal": 95,
+    "p": 2.8,
+    "c": 11,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "ALUWADI": {
+    "kcal": 210,
+    "p": 5.8,
+    "c": 23,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 80,
+    "unit": "G"
+  },
+  "KOKUM SHARBAT": {
+    "kcal": 55,
+    "p": 0.2,
+    "c": 13.5,
+    "f": 0,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "CHOLE KULCHE": {
+    "kcal": 210,
+    "p": 6.8,
+    "c": 31,
+    "f": 6.5,
+    "std": 100,
+    "pieceGrams": 280,
+    "unit": "G"
+  },
+  "ALOO TIKKI": {
+    "kcal": 225,
+    "p": 3.8,
+    "c": 28,
+    "f": 11,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "ALOO TIKKI CHAAT": {
+    "kcal": 215,
+    "p": 4.2,
+    "c": 27,
+    "f": 10,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "DAHI BHALLA": {
+    "kcal": 155,
+    "p": 4.8,
+    "c": 21,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "DAHI VADA": {
+    "kcal": 155,
+    "p": 4.8,
+    "c": 21,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "RAJ KACHORI": {
+    "kcal": 210,
+    "p": 5,
+    "c": 27,
+    "f": 9.2,
+    "std": 100,
+    "pieceGrams": 240,
+    "unit": "G"
+  },
+  "PAPDI CHAAT": {
+    "kcal": 215,
+    "p": 4.5,
+    "c": 26,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 160,
+    "unit": "G"
+  },
+  "GOLGAPPE": {
+    "kcal": 160,
+    "p": 3.5,
+    "c": 26,
+    "f": 4.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "RAM LADDU": {
+    "kcal": 245,
+    "p": 7.5,
+    "c": 24,
+    "f": 13,
+    "std": 100,
+    "pieceGrams": 130,
+    "unit": "G"
+  },
+  "BEDMI POORI": {
+    "kcal": 315,
+    "p": 7,
+    "c": 40,
+    "f": 14,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KACHORI": {
+    "kcal": 310,
+    "p": 6.2,
+    "c": 36,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "ALOO KACHORI": {
+    "kcal": 310,
+    "p": 6.2,
+    "c": 36,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 100,
+    "unit": "G"
+  },
+  "CHICKEN KATHI ROLL": {
+    "kcal": 215,
+    "p": 13.5,
+    "c": 21,
+    "f": 8.5,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "PANEER KATHI ROLL": {
+    "kcal": 225,
+    "p": 9.5,
+    "c": 22,
+    "f": 11,
+    "std": 100,
+    "pieceGrams": 220,
+    "unit": "G"
+  },
+  "KATHI ROLL": {
+    "kcal": 215,
+    "p": 9,
+    "c": 23,
+    "f": 9.5,
+    "std": 100,
+    "pieceGrams": 210,
+    "unit": "G"
+  },
+  "SHAWARMA": {
+    "kcal": 215,
+    "p": 14.5,
+    "c": 19,
+    "f": 9,
+    "std": 100,
+    "pieceGrams": 200,
+    "unit": "G"
+  },
+  "TANDOORI MOMOS": {
+    "kcal": 215,
+    "p": 8.5,
+    "c": 23,
+    "f": 9.8,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "AFGHANI MOMOS": {
+    "kcal": 245,
+    "p": 8.5,
+    "c": 22,
+    "f": 13.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "SOYA CHAAP": {
+    "kcal": 215,
+    "p": 14,
+    "c": 12,
+    "f": 12.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "MALAI CHAAP": {
+    "kcal": 235,
+    "p": 13,
+    "c": 11,
+    "f": 15.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "TANDOORI CHAAP": {
+    "kcal": 185,
+    "p": 14.5,
+    "c": 10,
+    "f": 9.5,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "CHUR CHUR NAAN": {
+    "kcal": 340,
+    "p": 8.2,
+    "c": 48,
+    "f": 13,
+    "std": 100,
+    "pieceGrams": 150,
+    "unit": "G"
+  },
+  "KULHAD CHAI": {
+    "kcal": 58,
+    "p": 1.8,
+    "c": 8.2,
+    "f": 2,
+    "std": 100,
+    "pieceGrams": 180,
+    "unit": "G"
+  },
+  "KULFI": {
+    "kcal": 210,
+    "p": 4.5,
+    "c": 24,
+    "f": 10.5,
+    "std": 100,
+    "pieceGrams": 80,
+    "unit": "G"
+  },
+  "FALUDA": {
+    "kcal": 165,
+    "p": 3.5,
+    "c": 25,
+    "f": 5.5,
+    "std": 100,
+    "pieceGrams": 250,
+    "unit": "G"
+  },
+  "RABRI FALUDA": {
+    "kcal": 185,
+    "p": 4.2,
+    "c": 26,
+    "f": 7.2,
+    "std": 100,
+    "pieceGrams": 260,
+    "unit": "G"
+  }
+}

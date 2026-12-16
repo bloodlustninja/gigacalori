@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* GREEN -> EMERALD OBSIDIAN (True iOS 26 Liquid Glass Dark) */
+    --bg: #070910;
+    --mesh-a: rgba(16, 185, 129, 0.38);
+    --mesh-b: rgba(56, 189, 248, 0.30);
+    --mesh-c: rgba(99, 102, 241, 0.28);
+    --glass-bg: rgba(255, 255, 255, 0.068);
+    --glass-bg-elevated: rgba(20, 25, 38, 0.72);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0.22) 100%);
+    --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
+    --ink: #f8fafc;
+    --ink-secondary: rgba(248, 250, 252, 0.62);
+    --ink-tertiary: rgba(248, 250, 252, 0.40);
+    --pill-bg: rgba(255, 255, 255, 0.09);
+    --ferro-core: #05070c;
+    --ferro-mid: #1e293b;
+    --ferro-rim: #94a3b8;
+    --accent: #10b981;
+    --secondary: #38bdf8;
+    --warm: #f59e0b;
+    --alert: #fb7185;
+  }
+
+  [data-theme="PURPLE"] {
+    /* PURPLE -> NEBULA GLASS */
+    --bg: #090612;
+    --mesh-a: rgba(168, 85, 247, 0.40);
+    --mesh-b: rgba(236, 72, 153, 0.32);
+    --mesh-c: rgba(59, 130, 246, 0.28);
+    --glass-bg: rgba(255, 255, 255, 0.072);
+    --glass-bg-elevated: rgba(22, 16, 40, 0.74);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(244,114,182,0.12) 45%, rgba(168,85,247,0.28) 100%);
+    --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.68);
+    --ink: #faf5ff;
+    --ink-secondary: rgba(250, 245, 255, 0.64);
+    --ink-tertiary: rgba(250, 245, 255, 0.40);
+    --pill-bg: rgba(255, 255, 255, 0.09);
+    --ferro-core: #06040d;
+    --ferro-mid: #271e42;
+    --ferro-rim: #c4b5fd;
+    --accent: #e879f9;
+    --secondary: #818cf8;
+    --warm: #fb923c;
+    --alert: #fb7185;
+  }
+
+  [data-theme="GLASS"] {
+    /* GLASS -> TITANIUM CYAN */
+    --bg: #050811;
+    --mesh-a: rgba(56, 189, 248, 0.42);
+    --mesh-b: rgba(14, 165, 233, 0.28);
+    --mesh-c: rgba(20, 184, 166, 0.26);
+    --glass-bg: rgba(255, 255, 255, 0.068);
+    --glass-bg-elevated: rgba(14, 22, 36, 0.74);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.44) 0%, rgba(56,189,248,0.10) 45%, rgba(255,255,255,0.22) 100%);
+    --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.68);
+    --ink: #f1f5f9;
+    --ink-secondary: rgba(241, 245, 249, 0.64);
+    --ink-tertiary: rgba(241, 245, 249, 0.40);
+    --pill-bg: rgba(255, 255, 255, 0.09);
+    --ferro-core: #04070e;
+    --ferro-mid: #1a293d;
+    --ferro-rim: #7dd3fc;
+    --accent: #38bdf8;
+    --secondary: #2dd4bf;
+    --warm: #fbbf24;
+    --alert: #f43f5e;
+  }
+
+  [data-theme="BEIGE"] {
+    /* BEIGE -> PORCELAIN DAYLIGHT (Rich Saturated Sky/Apricot Underlay so Light Glass Refracts!) */
+    --bg: #dce3ee;
+    --mesh-a: rgba(255, 138, 101, 0.50);
+    --mesh-b: rgba(96, 165, 250, 0.48);
+    --mesh-c: rgba(167, 139, 250, 0.36);
+    --glass-bg: rgba(255, 255, 255, 0.56);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.84);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.8) 100%);
+    --glass-shadow: 0 20px 42px -14px rgba(15, 23, 42, 0.14);
+    --ink: #0f172a;
+    --ink-secondary: rgba(15, 23, 42, 0.62);
+    --ink-tertiary: rgba(15, 23, 42, 0.42);
+    --pill-bg: rgba(15, 23, 42, 0.06);
+    --ferro-core: #0b0f19;
+    --ferro-mid: #283548;
+    --ferro-rim: #94a3b8;
+    --accent: #ea580c;
+    --secondary: #2563eb;
+    --warm: #d97706;
+    --alert: #e11d48;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+    touch-action: manipulation;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Figma iOS 26 Liquid Glass with 1px Specular Gradient Rim */
+.liquid-glass {
+  position: relative;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-elevated {
+  position: relative;
+  background: var(--glass-bg-elevated);
+  box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(44px) saturate(200%);
+  -webkit-backdrop-filter: blur(44px) saturate(200%);
+}
+
+.liquid-glass-elevated::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  mask-image: linear-gradient(to right, black 85%, transparent 100%);
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
