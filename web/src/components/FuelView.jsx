@@ -18,10 +18,10 @@ import {
 } from './FerrofluidPrimitives';
 import { previewFoodInput, androidBridge } from '../engine/nutritionEngine';
 
-// Swipeable Liquid Glass Meal Row
-const LiquidMealRow = React.forwardRef(({ item, onDelete }, ref) => {
+// Swipeable Liquid Glass / Comic Ledger Meal Row
+const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }, ref) => {
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-140, 0], [-3, 0]);
+  const rotate = useTransform(x, [-140, 0], [compactComic ? 0 : -3, 0]);
   const deleteOpacity = useTransform(x, [-110, -25, 0], [1, 0.35, 0]);
 
   return (
@@ -32,11 +32,13 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete }, ref) => {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: -160, scale: 0.94, transition: { duration: 0.2 } }}
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-      className="relative overflow-hidden rounded-[22px]"
+      className={`relative overflow-hidden ${compactComic ? '' : 'rounded-[22px]'}`}
     >
       <motion.div
         style={{ opacity: deleteOpacity, background: 'var(--alert)', color: '#fff' }}
-        className="absolute inset-0 flex items-center justify-end pr-5 rounded-[22px] text-xs font-semibold gap-1.5"
+        className={`absolute inset-0 flex items-center justify-end pr-5 text-xs font-semibold gap-1.5 ${
+          compactComic ? '' : 'rounded-[22px]'
+        }`}
       >
         <Trash2 className="h-4 w-4" />
         Drop
@@ -47,7 +49,12 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete }, ref) => {
         dragConstraints={{ left: -130, right: 0 }}
         dragElastic={0.22}
         dragMomentum={false}
-        style={{ x, rotate, touchAction: 'pan-y' }}
+        style={{
+          x,
+          rotate,
+          touchAction: 'pan-y',
+          background: compactComic ? 'var(--glass-bg)' : undefined
+        }}
         onDragEnd={(_, info) => {
           if (info.offset.x < -75 || info.velocity.x < -420) {
             androidBridge.haptic('tick');
@@ -56,7 +63,11 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete }, ref) => {
             animate(x, 0, { type: 'spring', duration: 0.4, bounce: 0.2, velocity: info.velocity.x });
           }
         }}
-        className="liquid-glass relative z-10 flex items-center justify-between gap-3 rounded-[22px] px-4 py-2.5 cursor-grab active:cursor-grabbing"
+        className={
+          compactComic
+            ? 'relative z-10 flex items-center justify-between gap-2.5 px-3.5 py-2 cursor-grab active:cursor-grabbing'
+            : 'liquid-glass relative z-10 flex items-center justify-between gap-3 rounded-[22px] px-4 py-2.5 cursor-grab active:cursor-grabbing'
+        }
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
@@ -120,6 +131,7 @@ export const FuelView = React.forwardRef(({
   direction
 }, ref) => {
   const theme = useThemeMode();
+  const isSnoopy = theme === 'SNOOPY';
   const [input, setInput] = useState('');
   const [multiplier, setMultiplier] = useState(1);
   const [burnInput, setBurnInput] = useState('');
@@ -208,26 +220,49 @@ export const FuelView = React.forwardRef(({
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col gap-2.5 pb-36"
     >
-      {/* 1. Draggable Liquid Glass Hero Stage + 3D Ferrofluid Orb */}
-      <DraggableGlassModule dragVelRef={heroDragVelRef} className="p-4">
-        <div className="flex items-center justify-between gap-3">
+      {/* 1. Draggable Hero Stage (Sunday Sky Comic Panel in SNOOPY, Liquid Glass Orb otherwise) */}
+      <DraggableGlassModule dragVelRef={heroDragVelRef} className={isSnoopy ? 'overflow-hidden p-0' : 'p-4'}>
+        <div
+          className={`flex items-center justify-between gap-2 ${isSnoopy ? 'px-4 pt-3.5 pb-2.5' : ''}`}
+          style={
+            isSnoopy
+              ? {
+                  background: 'linear-gradient(180deg, #cbe7f5 0%, #e4f3fa 76%, #faf5e8 100%)'
+                }
+              : undefined
+          }
+        >
           <div className="min-w-0 flex-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: isOver ? 'var(--alert)' : 'var(--accent)' }} />
-              {goal} · {Math.round(ratio * 100)}%
-            </div>
+            {isSnoopy ? (
+              <div
+                className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#d9381e] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#faf5e8]"
+                style={{ border: '1.5px solid #1d1b18' }}
+              >
+                {goal} · {Math.round(ratio * 100)}%
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: isOver ? 'var(--alert)' : 'var(--accent)' }} />
+                {goal} · {Math.round(ratio * 100)}%
+              </div>
+            )}
 
             <div className="mt-1.5 flex items-baseline gap-1.5">
               <AnimatedNumber
                 value={Math.abs(remaining)}
-                className="text-[46px] sm:text-[52px] font-extrabold leading-none tracking-[-0.03em]"
+                className="text-[44px] sm:text-[50px] font-extrabold leading-none tracking-[-0.03em]"
               />
               <span className="text-sm font-semibold" style={{ color: isOver ? 'var(--alert)' : 'var(--accent)' }}>
                 {isOver ? 'over' : 'kcal'}
               </span>
             </div>
 
-            <div className="mt-2.5 flex items-center gap-3 text-xs font-mono-tech" style={{ color: 'var(--ink-secondary)' }}>
+            <div
+              className={`mt-2 flex items-center whitespace-nowrap font-mono-tech ${
+                isSnoopy ? 'gap-1.5 text-[11px]' : 'gap-2.5 text-xs'
+              }`}
+              style={{ color: 'var(--ink-secondary)' }}
+            >
               <span><strong style={{ color: 'var(--ink)' }}>{consumed}</strong> in</span>
               <span>·</span>
               <span style={{ color: 'var(--warm)' }}>-{burned} burn</span>
@@ -244,48 +279,81 @@ export const FuelView = React.forwardRef(({
           />
         </div>
 
-        {/* Ferrofluid Glass Capillary Energy Tube */}
-        <FerrofluidCapillaryBar ratio={ratio} isOver={isOver} impulseKey={impulseKey} />
+        {/* Lower Progress Panel (Charlie Brown Zig-Zag Strip in SNOOPY) */}
+        <div className={isSnoopy ? 'border-t-2 border-[#1d1b18] bg-[#faf5e8] px-4 pb-3 pt-0.5' : ''}>
+          <FerrofluidCapillaryBar ratio={ratio} isOver={isOver} impulseKey={impulseKey} />
+        </div>
       </DraggableGlassModule>
 
-      {/* 2. Clean 3-Column Liquid Glass Macro Bento with Micro Ferrofluid Beads */}
-      <div className="grid grid-cols-3 gap-2.5">
-        {macroCards.map((m) => {
-          const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
-          return (
-            <motion.div
-              key={m.label}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="liquid-glass rounded-[22px] p-3.5 flex flex-col justify-between gap-2.5"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>{m.label}</span>
-                <MicroFerroBead pct={pct} color={m.color} />
-              </div>
-
-              <div className="text-2xl font-bold tracking-tight tabular leading-none">
-                <AnimatedNumber value={m.grams} suffix="g" />
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <div className="h-1 w-full overflow-hidden rounded-full" style={{ background: 'var(--pill-bg)' }}>
-                  <motion.div
-                    animate={{ width: `${pct}%` }}
-                    transition={{ type: 'spring', stiffness: 140, damping: 22 }}
-                    className="h-full rounded-full"
-                    style={{ background: m.color }}
-                  />
+      {/* 2. Macro Strip (Unified 3-Pane 4-Color Sunday Comic Strip in SNOOPY, Liquid Glass Bento otherwise) */}
+      {isSnoopy ? (
+        <div
+          className="grid grid-cols-3 divide-x-2 divide-[#1d1b18] rounded-[6px] overflow-hidden"
+          style={{ border: '2px solid #1d1b18', boxShadow: '2.5px 2.5px 0 #1d1b18' }}
+        >
+          {macroCards.map((m, idx) => {
+            const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
+            const panelFills = ['#fbe3d2', '#d4ecf7', '#faf0be'];
+            return (
+              <div
+                key={m.label}
+                className="p-3 flex flex-col justify-between gap-2"
+                style={{ background: panelFills[idx] }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#1d1b18]">{m.label}</span>
+                  <MicroFerroBead pct={pct} color={m.color} />
                 </div>
-                <div className="flex justify-between text-[10px] font-mono-tech" style={{ color: 'var(--ink-tertiary)' }}>
+                <div className="text-2xl font-extrabold tracking-tight tabular leading-none text-[#1d1b18]">
+                  <AnimatedNumber value={m.grams} suffix="g" />
+                </div>
+                <div className="flex justify-between text-[10px] font-mono-tech font-bold text-[#4a453b]">
                   <span>{pct}%</span>
                   <span>/{m.goal}g</span>
                 </div>
               </div>
-            </motion.div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="grid grid-cols-3 gap-2.5">
+          {macroCards.map((m) => {
+            const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
+            return (
+              <motion.div
+                key={m.label}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="liquid-glass rounded-[22px] p-3.5 flex flex-col justify-between gap-2.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>{m.label}</span>
+                  <MicroFerroBead pct={pct} color={m.color} />
+                </div>
+
+                <div className="text-2xl font-bold tracking-tight tabular leading-none">
+                  <AnimatedNumber value={m.grams} suffix="g" />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <div className="h-1 w-full overflow-hidden rounded-full" style={{ background: 'var(--pill-bg)' }}>
+                    <motion.div
+                      animate={{ width: `${pct}%` }}
+                      transition={{ type: 'spring', stiffness: 140, damping: 22 }}
+                      className="h-full rounded-full"
+                      style={{ background: m.color }}
+                    />
+                  </div>
+                  <div className="flex justify-between text-[10px] font-mono-tech" style={{ color: 'var(--ink-tertiary)' }}>
+                    <span>{pct}%</span>
+                    <span>/{m.goal}g</span>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      )}
 
       {/* 3. Surgical Liquid Glass Command Bar */}
       <section className="liquid-glass rounded-[24px] p-3.5 flex flex-col gap-2.5">
@@ -467,36 +535,72 @@ export const FuelView = React.forwardRef(({
         </AnimatePresence>
       </section>
 
-      {/* 4. Intake Feed */}
-      <section className="flex flex-col gap-2">
-        <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
-            {theme === 'SNOOPY' ? `Supper Log (${intakeUnits.length})` : theme === 'PURPLE' ? `Hive Intake (${intakeUnits.length})` : `Today's Log (${intakeUnits.length})`}
-          </span>
-          <span className="text-[11px]" style={{ color: 'var(--ink-tertiary)' }}>
-            Swipe left to remove
-          </span>
-        </div>
+      {/* 4. Intake Feed (Unified Ruled Comic Ledger in SNOOPY, Liquid Glass Cards otherwise) */}
+      {isSnoopy ? (
+        <section
+          className="rounded-[6px] bg-[#faf5e8] overflow-hidden"
+          style={{ border: '2px solid #1d1b18', boxShadow: '2.5px 2.5px 0 #1d1b18' }}
+        >
+          <div className="flex items-center justify-between border-b-2 border-[#1d1b18] bg-[#f2c94c] px-3.5 py-1.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1d1b18]" style={{ fontFamily: 'var(--font-mono)' }}>
+              Supper Ledger ({intakeUnits.length})
+            </span>
+            <span className="text-[10px] font-bold uppercase tracking-wide text-[#4a453b]" style={{ fontFamily: 'var(--font-mono)' }}>
+              Swipe left to bury
+            </span>
+          </div>
 
-        <AnimatePresence mode="popLayout">
-          {intakeUnits.length === 0 ? (
-            <motion.div
-              key="empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="liquid-glass rounded-[22px] p-6 text-center text-xs font-medium"
-              style={{ color: 'var(--ink-secondary)' }}
-            >
-              No entries yet today. Log a meal or tap a quick pill above.
-            </motion.div>
-          ) : (
-            intakeUnits.map((item) => (
-              <LiquidMealRow key={item.id} item={item} onDelete={onDeleteUnit} />
-            ))
-          )}
-        </AnimatePresence>
-      </section>
+          <AnimatePresence mode="popLayout">
+            {intakeUnits.length === 0 ? (
+              <motion.div
+                key="empty"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="p-6 text-center text-xs font-medium text-[#4a453b]"
+              >
+                Empty supper bowl! Log a meal above.
+              </motion.div>
+            ) : (
+              <div className="divide-y divide-dashed divide-[#1d1b18]/30">
+                {intakeUnits.map((item) => (
+                  <LiquidMealRow key={item.id} item={item} onDelete={onDeleteUnit} compactComic />
+                ))}
+              </div>
+            )}
+          </AnimatePresence>
+        </section>
+      ) : (
+        <section className="flex flex-col gap-2">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
+              {theme === 'PURPLE' ? `Hive Intake (${intakeUnits.length})` : `Today's Log (${intakeUnits.length})`}
+            </span>
+            <span className="text-[11px]" style={{ color: 'var(--ink-tertiary)' }}>
+              Swipe left to remove
+            </span>
+          </div>
+
+          <AnimatePresence mode="popLayout">
+            {intakeUnits.length === 0 ? (
+              <motion.div
+                key="empty"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="liquid-glass rounded-[22px] p-6 text-center text-xs font-medium"
+                style={{ color: 'var(--ink-secondary)' }}
+              >
+                No entries yet today. Log a meal or tap a quick pill above.
+              </motion.div>
+            ) : (
+              intakeUnits.map((item) => (
+                <LiquidMealRow key={item.id} item={item} onDelete={onDeleteUnit} />
+              ))
+            )}
+          </AnimatePresence>
+        </section>
+      )}
     </motion.div>
   );
 });

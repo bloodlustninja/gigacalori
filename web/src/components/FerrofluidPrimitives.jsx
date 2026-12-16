@@ -498,36 +498,36 @@ const PeanutsSkyBackdrop = () => (
       }}
     />
 
-    {/* Hand-inked drifting Schulz Clouds */}
+    {/* Hand-inked drifting Schulz Clouds positioned clear of masthead lettering */}
     <motion.svg
-      width="168"
-      height="74"
+      width="116"
+      height="52"
       viewBox="0 0 168 74"
-      animate={{ x: [-20, 42, -20] }}
+      animate={{ x: [-12, 24, -12] }}
       transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-6 -left-6 opacity-90"
+      className="absolute top-3 left-[48%] opacity-85"
     >
       <path
         d="M 24 54 C 12 54, 6 44, 14 35 C 12 22, 26 14, 38 22 C 48 10, 74 10, 84 24 C 98 16, 118 22, 118 36 C 132 36, 138 50, 124 54 Z"
-        fill="#fffdf5"
-        stroke="#18181b"
-        strokeWidth="2.6"
+        fill="#faf5e8"
+        stroke="#1d1b18"
+        strokeWidth="2.4"
         strokeLinejoin="round"
       />
     </motion.svg>
 
     <motion.svg
-      width="148"
-      height="66"
+      width="132"
+      height="58"
       viewBox="0 0 148 66"
-      animate={{ x: [24, -36, 24] }}
+      animate={{ x: [18, -28, 18] }}
       transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-24 -right-6 opacity-85"
+      className="absolute top-44 -right-8 opacity-75"
     >
       <path
         d="M 20 50 C 8 50, 6 38, 16 32 C 18 18, 38 14, 48 24 C 60 12, 86 14, 94 28 C 110 26, 122 40, 110 50 Z"
-        fill="#fffdf5"
-        stroke="#18181b"
+        fill="#faf5e8"
+        stroke="#1d1b18"
         strokeWidth="2.4"
         strokeLinejoin="round"
       />
@@ -598,8 +598,7 @@ export const LiquidMeshBackdrop = () => {
 };
 
 /**
- * Peanuts Comic Hero Centerpiece (for SNOOPY theme):
- * Animated Snoopy relaxing/happy-dancing on top of his Iconic Red Doghouse with tiny yellow Woodstock!
+ * Authentic Charles Schulz Side-Profile Snoopy + 3/4 Peanuts Red Doghouse + Woodstock (for SNOOPY theme)
  */
 const SnoopyDoghouseHero = ({ isOver, impulseKey }) => {
   const [excited, setExcited] = useState(false);
@@ -621,132 +620,152 @@ const SnoopyDoghouseHero = ({ isOver, impulseKey }) => {
         androidBridge.haptic('confirm');
         setExcited((v) => !v);
       }}
-      whileTap={{ scale: 0.94 }}
-      className="relative h-[142px] w-[144px] shrink-0 cursor-pointer select-none flex items-center justify-center"
+      whileTap={{ scale: 0.95 }}
+      className="relative h-[138px] w-[164px] shrink-0 cursor-pointer select-none flex items-center justify-center"
     >
-      {/* Floating Peanuts Comic Speech Bubble with Pointer Wedge */}
+      {/* Vintage Comic Speech Balloon with Ink Tail */}
       <AnimatePresence>
         {(excited || isOver) && (
           <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.7 }}
-            animate={{ opacity: 1, y: -4, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.8 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-            className="absolute -top-2 right-1 z-20 rounded-full bg-[#fffdf5] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#18181b]"
-            style={{ border: '2px solid #18181b', boxShadow: '2px 2px 0 #18181b' }}
+            initial={{ opacity: 0, y: 6, scale: 0.78 }}
+            animate={{ opacity: 1, y: -2, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.82 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+            className="absolute -top-2 right-1 z-20 rounded-[8px] bg-[#faf5e8] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#1d1b18]"
+            style={{ border: '2px solid #1d1b18', boxShadow: '2px 2px 0 #1d1b18' }}
           >
-            {isOver ? 'URP!' : 'SUPPER! ♪'}
+            {isOver ? 'GOOD GRIEF!' : 'SUPPER! ♪'}
             <span
-              className="absolute -bottom-1.5 left-4 h-2.5 w-2.5 rotate-45 bg-[#fffdf5]"
-              style={{ borderRight: '2px solid #18181b', borderBottom: '2px solid #18181b' }}
+              className="absolute -bottom-1.5 left-5 h-2.5 w-2.5 rotate-45 bg-[#faf5e8]"
+              style={{ borderRight: '2px solid #1d1b18', borderBottom: '2px solid #1d1b18' }}
             />
           </motion.div>
         )}
       </AnimatePresence>
 
-      <svg viewBox="0 0 150 144" className="h-full w-full overflow-visible">
-        {/* Hand-inked Iconic Red Peanuts Doghouse */}
+      <svg viewBox="0 0 180 144" className="h-full w-full overflow-visible">
+        {/* Hand-Inked Ground Tuft Line */}
+        <path
+          d="M 12 132 L 170 132 M 18 132 L 15 126 M 22 132 L 24 127 M 158 132 L 161 126 M 164 132 L 167 128"
+          fill="none"
+          stroke="#1d1b18"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+
+        {/* Classic 3/4 Side-Perspective Red Peanuts Doghouse */}
         <g>
-          {/* Wooden Front Wall */}
-          <rect x="28" y="84" width="94" height="50" rx="3" fill="#fde68a" stroke="#18181b" strokeWidth="2.8" />
-          {/* Slats */}
-          <line x1="28" y1="101" x2="122" y2="101" stroke="#18181b" strokeWidth="1.6" strokeOpacity="0.45" />
-          <line x1="28" y1="118" x2="122" y2="118" stroke="#18181b" strokeWidth="1.6" strokeOpacity="0.45" />
-          {/* Dark Arched Doghouse Doorway */}
-          <path d="M 58 134 L 58 106 C 58 95, 92 95, 92 106 L 92 134 Z" fill="#18181b" />
-          {/* Classic Red Slanted Pitched Roof */}
-          <path
-            d="M 16 86 L 75 56 L 134 86 L 126 95 L 75 70 L 24 95 Z"
-            fill="#e11d48"
-            stroke="#18181b"
-            strokeWidth="2.8"
-            strokeLinejoin="round"
-          />
+          {/* Left Front Shadowed Gable Wall */}
+          <path d="M 28 84 L 48 62 L 68 84 L 68 132 L 28 132 Z" fill="#b91c1c" stroke="#1d1b18" strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Dark Arched Front Doorway */}
+          <path d="M 39 132 L 39 106 C 39 95, 57 95, 57 106 L 57 132 Z" fill="#1d1b18" />
+          {/* Side Planked Crimson Wall */}
+          <rect x="68" y="84" width="88" height="48" fill="#d9381e" stroke="#1d1b18" strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Horizontal Schulz Siding Ink Seams */}
+          <line x1="68" y1="96" x2="156" y2="96" stroke="#1d1b18" strokeWidth="1.5" strokeOpacity="0.6" />
+          <line x1="68" y1="108" x2="156" y2="108" stroke="#1d1b18" strokeWidth="1.5" strokeOpacity="0.6" />
+          <line x1="68" y1="120" x2="156" y2="120" stroke="#1d1b18" strokeWidth="1.5" strokeOpacity="0.6" />
+          {/* Sloped Roof Side Plane */}
+          <path d="M 46 58 L 144 58 L 163 84 L 66 84 Z" fill="#e0482e" stroke="#1d1b18" strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Front Roof Trim Edge */}
+          <path d="M 21 86 L 46 58 L 66 84 L 59 88 L 46 70 L 27 89 Z" fill="#d9381e" stroke="#1d1b18" strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Roof Plank Lines */}
+          <line x1="56" y1="71" x2="153" y2="71" stroke="#1d1b18" strokeWidth="1.4" strokeOpacity="0.5" />
         </g>
 
-        {/* Animated Snoopy chilling / dancing atop the red doghouse roof */}
+        {/* Authentic Side-Profile Roof-Top Snoopy lying horizontally */}
         <motion.g
           animate={
             excited
-              ? { y: [0, -10, -2, -8, 0], rotate: [0, -3, 3, -2, 0] }
-              : { y: [0, -2, 0] }
+              ? { y: [0, -7, 0, -5, 0], rotate: [0, -1.5, 1.5, 0] }
+              : { y: [0, -1.2, 0] }
           }
           transition={
             excited
-              ? { duration: 0.75, repeat: Infinity, ease: 'easeInOut' }
-              : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+              ? { duration: 0.72, repeat: Infinity, ease: 'easeInOut' }
+              : { duration: 3.4, repeat: Infinity, ease: 'easeInOut' }
           }
-          style={{ originX: '75px', originY: '68px' }}
+          style={{ originX: '100px', originY: '56px' }}
         >
-          {/* Snoopy Beagle Body & Upward Hind Foot */}
+          {/* Tail Wag */}
+          <motion.path
+            d="M 60 54 Q 50 47, 52 40"
+            fill="none"
+            stroke="#1d1b18"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            animate={{ rotate: excited ? [-16, 22, -16] : [-4, 8, -4] }}
+            transition={{ duration: excited ? 0.32 : 2.0, repeat: Infinity }}
+            style={{ originX: '60px', originY: '54px' }}
+          />
+          {/* Iconic Upright Big Snoopy Hind Foot on Left Edge of Roof */}
           <path
-            d="M 42 74 C 38 66, 46 58, 56 60 L 90 58 C 98 58, 102 65, 96 71 L 46 76 Z"
+            d="M 55 57 C 48 56, 46 46, 52 42 C 58 38, 64 44, 64 56 Z"
             fill="#ffffff"
-            stroke="#18181b"
-            strokeWidth="2.6"
+            stroke="#1d1b18"
+            strokeWidth="2.4"
             strokeLinejoin="round"
           />
-          {/* Tail wagging */}
-          <motion.path
-            d="M 42 66 Q 32 58, 34 50"
-            fill="none"
-            stroke="#18181b"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            animate={{ rotate: excited ? [-18, 22, -18] : [-5, 10, -5] }}
-            transition={{ duration: excited ? 0.3 : 1.8, repeat: Infinity }}
-            style={{ originX: '42px', originY: '66px' }}
+          {/* Horizontal Beagle Torso + Belly Ridge */}
+          <path
+            d="M 62 57 C 66 47, 82 44, 96 47 C 106 49, 114 48, 120 49 L 120 57 Z"
+            fill="#ffffff"
+            stroke="#1d1b18"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
           />
-          {/* Front Foot / Paw resting on belly */}
-          <ellipse cx="44" cy="57" rx="8" ry="5" transform="rotate(-18 44 57)" fill="#ffffff" stroke="#18181b" strokeWidth="2.5" />
-          {/* Red Dog Collar */}
-          <path d="M 86 58 L 93 70" stroke="#e11d48" strokeWidth="4.2" strokeLinecap="round" />
+          {/* Paw Folded Across Chest */}
+          <ellipse cx="92" cy="49" rx="7" ry="4" fill="#ffffff" stroke="#1d1b18" strokeWidth="2.2" />
+          {/* Classic Red Dog Collar */}
+          <path d="M 118 47 L 122 57" stroke="#d9381e" strokeWidth="4.2" strokeLinecap="round" />
 
-          {/* Snoopy Head & Classic Large Rounded Beagle Snout */}
-          <g transform="translate(82, 24)">
+          {/* Iconic Two-Lobe Peanut Beagle Head Pointing Upward Toward the Sky */}
+          <g transform="translate(115, 16)">
             <path
-              d="M 4 28 C -4 26, -6 14, 4 10 C 12 4, 28 2, 36 10 C 44 16, 42 28, 30 30 C 20 32, 12 31, 4 28 Z"
+              d="M 4 38 C -2 34, 0 24, 9 22 C 13 14, 21 5, 32 7 C 41 9, 44 20, 36 29 C 31 35, 22 40, 12 41 Z"
               fill="#ffffff"
-              stroke="#18181b"
-              strokeWidth="2.6"
+              stroke="#1d1b18"
+              strokeWidth="2.4"
               strokeLinejoin="round"
             />
-            {/* Big Shiny Black Nose */}
-            <ellipse cx="38" cy="14" rx="4.6" ry="3.8" fill="#18181b" />
-            <circle cx="37" cy="12.8" r="1.2" fill="#ffffff" />
-            {/* Happy Comic Eye / Smile */}
+            {/* Big Round Glossy Beagle Nose on Sky-Facing Tip */}
+            <circle cx="35" cy="9" r="4.5" fill="#1d1b18" />
+            <circle cx="33.5" cy="7.5" r="1.2" fill="#ffffff" />
+            {/* Content Closed Eye or Perked Eye on Hover + Smiling Snout Line */}
             {excited ? (
-              <ellipse cx="22" cy="14" rx="2.1" ry="3.2" fill="#18181b" />
+              <ellipse cx="21" cy="18" rx="1.8" ry="2.8" fill="#1d1b18" />
             ) : (
-              <path d="M 18 15 Q 22 12, 26 15" fill="none" stroke="#18181b" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M 18 19 Q 22 16, 25 19" fill="none" stroke="#1d1b18" strokeWidth="2.0" strokeLinecap="round" />
             )}
-            <path d="M 14 23 Q 22 27, 29 23" fill="none" stroke="#18181b" strokeWidth="2.0" strokeLinecap="round" />
-            {/* Signature Floppy Black Beagle Ear reacting with spring physics! */}
+            <path d="M 28 28 Q 33 27, 36 22" fill="none" stroke="#1d1b18" strokeWidth="1.9" strokeLinecap="round" />
+            {/* Signature Tear-Drop Black Ear Hanging Down Over Roof */}
             <motion.path
-              d="M 8 18 C 0 18, -5 30, 0 38 C 4 42, 12 38, 12 28 C 12 22, 11 18, 8 18 Z"
-              fill="#18181b"
-              animate={{ rotate: excited ? [0, 32, -8, 26, 0] : [0, 6, 0] }}
-              transition={{ duration: excited ? 0.55 : 2.8, repeat: Infinity }}
-              style={{ originX: '9px', originY: '19px' }}
+              d="M 8 28 C 1 30, -3 41, 2 46 C 7 50, 14 44, 13 34 C 12 30, 10 28, 8 28 Z"
+              fill="#1d1b18"
+              animate={{ rotate: excited ? [0, 22, -6, 18, 0] : [0, 4, 0] }}
+              transition={{ duration: excited ? 0.52 : 3.0, repeat: Infinity }}
+              style={{ originX: '9px', originY: '29px' }}
             />
           </g>
 
-          {/* Tiny Canary-Yellow Woodstock perched cleanly on Snoopy's belly (wrapped outer g preserves translate) */}
-          <g transform="translate(56, 36)">
+          {/* Tiny Canary-Yellow Woodstock standing proudly on Snoopy's belly! */}
+          <g transform="translate(80, 22)">
             <motion.g
-              animate={excited ? { y: [-1, -7, -1], rotate: [-6, 8, -6] } : { y: [0, -2, 0] }}
-              transition={{ duration: excited ? 0.45 : 2.1, repeat: Infinity }}
-              style={{ originX: '10px', originY: '12px' }}
+              animate={excited ? { y: [-1, -6, -1], rotate: [-5, 7, -5] } : { y: [0, -1.5, 0] }}
+              transition={{ duration: excited ? 0.44 : 2.2, repeat: Infinity }}
+              style={{ originX: '10px', originY: '20px' }}
             >
+              {/* Little Bird Legs */}
+              <path d="M 9 20 L 9 25 M 13 20 L 13 25" stroke="#1d1b18" strokeWidth="1.6" strokeLinecap="round" />
               <path
-                d="M 7 1 L 9 5 L 13 2 L 11 7 L 15 6 L 12 9 C 16 10, 18 14, 16 18 C 14 21, 8 21, 5 18 C 3 15, 4 10, 7 8 L 4 3 Z"
-                fill="#facc15"
-                stroke="#18181b"
+                d="M 6 2 L 9 6 L 13 2 L 12 7 L 16 6 L 13 10 C 17 11, 18 16, 15 19 C 12 21, 7 21, 5 18 C 3 15, 5 11, 7 8 L 4 3 Z"
+                fill="#f2c94c"
+                stroke="#1d1b18"
                 strokeWidth="2.0"
                 strokeLinejoin="round"
               />
-              <path d="M 16 12 L 22 10 L 17 15 Z" fill="#facc15" stroke="#18181b" strokeWidth="1.7" />
-              <circle cx="13.5" cy="11.5" r="1.2" fill="#18181b" />
+              <path d="M 16 12 L 22 10 L 16 15 Z" fill="#f2c94c" stroke="#1d1b18" strokeWidth="1.6" />
+              <circle cx="13.5" cy="11.5" r="1.2" fill="#1d1b18" />
             </motion.g>
           </g>
         </motion.g>
@@ -981,7 +1000,7 @@ const FerrofluidOrb3DCanvas = ({ ratio, isOver, impulseKey, dragVelRef }) => {
 };
 
 /**
- * Peanuts Charlie Brown Zig-Zag & Red Supper Bowl Progress Meter (for SNOOPY theme)
+ * Crisp Wide-Chevron Charlie Brown & Red Supper Bowl Progress Meter (for SNOOPY theme)
  */
 const PeanutsSupperBar = ({ ratio, isOver, impulseKey }) => {
   const pct = Math.min(100, Math.max(6, Math.round(ratio * 100)));
@@ -999,48 +1018,48 @@ const PeanutsSupperBar = ({ ratio, isOver, impulseKey }) => {
   return (
     <div
       onClick={() => setBump((b) => !b)}
-      className="relative mt-3 h-7 w-full flex items-center cursor-pointer select-none"
+      className="relative mt-2.5 h-8 w-full flex items-center cursor-pointer select-none"
     >
       <div
-        className="relative h-4 w-full rounded-full overflow-hidden bg-[#fff9e6]"
-        style={{ border: '2px solid #18181b', boxShadow: '2px 2px 0 #18181b' }}
+        className="relative h-5 w-full rounded-[4px] overflow-hidden bg-[#f4eedc]"
+        style={{ border: '2px solid #1d1b18' }}
       >
         <motion.div
           animate={{ width: `${pct}%` }}
           transition={{ type: 'spring', stiffness: 180, damping: 20 }}
           className="relative h-full overflow-hidden"
           style={{
-            background: isOver ? '#dc2626' : '#facc15',
-            borderRight: '2px solid #18181b'
+            background: isOver ? '#d9381e' : '#f2c94c',
+            borderRight: '2px solid #1d1b18'
           }}
         >
-          {/* Iconic Charlie Brown Black Zig-Zag Chevron */}
-          <svg className="h-full w-full" preserveAspectRatio="none" viewBox="0 0 240 16">
+          {/* Wide Bold Authentic Charlie Brown Chevron Stripe */}
+          <svg className="h-full w-full" preserveAspectRatio="none" viewBox="0 0 288 20">
             <defs>
-              <pattern id={`zigzag-${uid}`} width="24" height="16" patternUnits="userSpaceOnUse">
+              <pattern id={`zigzag-${uid}`} width="36" height="20" patternUnits="userSpaceOnUse">
                 <path
-                  d="M0,12 L6,4 L12,12 L18,4 L24,12"
+                  d="M0,15 L9,5 L18,15 L27,5 L36,15"
                   fill="none"
-                  stroke="#18181b"
-                  strokeWidth="2.8"
+                  stroke="#1d1b18"
+                  strokeWidth="3.2"
                   strokeLinejoin="miter"
                 />
               </pattern>
             </defs>
-            <rect width="240" height="16" fill={`url(#zigzag-${uid})`} />
+            <rect width="288" height="20" fill={`url(#zigzag-${uid})`} />
           </svg>
         </motion.div>
       </div>
 
-      {/* Tiny Red "SUPPER" Bowl riding at the progress edge */}
+      {/* Inked Red "SUPPER" Dish Riding Smoothly at Fill Boundary */}
       <motion.div
-        animate={{ left: `calc(${Math.min(93, Math.max(4, pct))}% - 12px)`, y: bump ? -5 : 0, rotate: bump ? [-8, 8, 0] : 0 }}
+        animate={{ left: `calc(${Math.min(93, Math.max(4, pct))}% - 13px)`, y: bump ? -4 : 0, rotate: bump ? [-6, 6, 0] : 0 }}
         transition={{ type: 'spring', stiffness: 320, damping: 18 }}
         className="pointer-events-none absolute top-1/2 -translate-y-1/2 z-10"
       >
         <svg width="26" height="18" viewBox="0 0 26 18">
-          <path d="M 3 5 L 23 5 L 25 15 Q 13 17, 1 15 Z" fill="#e11d48" stroke="#18181b" strokeWidth="2.1" strokeLinejoin="round" />
-          <ellipse cx="13" cy="5" rx="10" ry="2.6" fill="#fef08a" stroke="#18181b" strokeWidth="1.8" />
+          <path d="M 3 5 L 23 5 L 25 15 Q 13 17, 1 15 Z" fill="#d9381e" stroke="#1d1b18" strokeWidth="2.1" strokeLinejoin="round" />
+          <ellipse cx="13" cy="5" rx="10" ry="2.6" fill="#fef08a" stroke="#1d1b18" strokeWidth="1.8" />
         </svg>
       </motion.div>
     </div>
@@ -1201,9 +1220,9 @@ const PeanutsMacroBadge = ({ color }) => {
       transition={{ type: 'spring', stiffness: 420, damping: 16 }}
       className="flex h-7 w-7 items-center justify-center rounded-full cursor-pointer"
       style={{
-        background: isWarm ? '#fde047' : isSecondary ? '#bae6fd' : '#fecdd3',
-        border: '2px solid #18181b',
-        boxShadow: '2px 2px 0 #18181b'
+        background: '#faf5e8',
+        border: '1.8px solid #1d1b18',
+        boxShadow: '1.5px 1.5px 0 #1d1b18'
       }}
     >
       {isSecondary ? (
@@ -1301,15 +1320,15 @@ const MicroFerroBeadGoo = ({ pct, color }) => {
 };
 
 /**
- * Peanuts Vintage Comic-Strip Bottom Pill Nav (for SNOOPY theme):
- * Draggable 1:1 Doghouse-Roof Rider sliding smoothly across Supper / Scouts / Strip!
+ * Vintage 3-Panel Sunday Comic Strip Navigation Bar (for SNOOPY theme):
+ * Crisp inked comic strip gutters across Supper | Scouts | Strip with spring-sliding canary highlight
  */
 const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
   const barRef = useRef(null);
   const activeIdx = Math.max(0, tabs.findIndex((t) => t.id === activePage));
   const thumbX = useSpring((activeIdx / Math.max(tabs.length, 1)) * 100, {
     stiffness: 420,
-    damping: 28
+    damping: 30
   });
 
   useEffect(() => {
@@ -1337,7 +1356,7 @@ const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
   };
 
   return (
-    <nav className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none">
+    <nav className="fixed bottom-4 left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none">
       <div
         ref={barRef}
         onPointerDown={(e) => {
@@ -1348,44 +1367,43 @@ const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
           if (e.buttons > 0) handlePointer(e.clientX, false);
         }}
         onPointerUp={(e) => handlePointer(e.clientX, true)}
-        className="relative h-[58px] w-full rounded-full bg-[#fffdf5] p-1.5 cursor-grab active:cursor-grabbing touch-none"
+        className="relative h-[48px] w-full rounded-[6px] bg-[#faf5e8] overflow-visible cursor-grab active:cursor-grabbing touch-none"
         style={{
-          border: '2.5px solid #18181b',
-          boxShadow: '0 6px 0 #18181b'
+          border: '2px solid #1d1b18',
+          boxShadow: '3px 3px 0 #1d1b18'
         }}
       >
-        {/* Sliding Canary-Yellow Comic Pill + Mini Snoopy Ear Crest */}
+        {/* Sliding Sunday-Yellow Active Strip Panel */}
         <motion.div
           style={{
-            left: useTransform(thumbX, (v) => `calc(${v}% + 6px)`),
-            width: `calc(${100 / tabs.length}% - 8px)`
+            left: useTransform(thumbX, (v) => `${v}%`),
+            width: `${100 / tabs.length}%`
           }}
-          className="pointer-events-none absolute top-1.5 bottom-1.5 rounded-full bg-[#facc15]"
+          className="pointer-events-none absolute top-0 bottom-0 bg-[#f2c94c] rounded-[4px]"
         >
-          <div className="h-full w-full rounded-full" style={{ border: '2px solid #18181b', boxShadow: '2px 2px 0 #18181b' }} />
-          {/* Crisp Inked Miniature Red Doghouse Crest (replaces fuzzy emoji) */}
+          {/* Crisp Red Roof Doghouse Stamp Bookmark */}
           <div
-            className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex h-5 w-7 items-center justify-center rounded-full bg-[#e11d48]"
-            style={{ border: '2px solid #18181b', boxShadow: '1px 1px 0 #18181b' }}
+            className="absolute -top-3 left-1/2 -translate-x-1/2 flex h-4 px-2 items-center justify-center rounded-[3px] bg-[#d9381e]"
+            style={{ border: '1.8px solid #1d1b18' }}
           >
-            <svg width="14" height="12" viewBox="0 0 16 12">
-              <path d="M 1 8 L 8 2 L 15 8" fill="none" stroke="#fffdf5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="8" cy="8.5" r="2" fill="#facc15" />
+            <svg width="10" height="8" viewBox="0 0 12 10">
+              <path d="M 1 8 L 6 2 L 11 8" fill="none" stroke="#faf5e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </motion.div>
 
-        <div className="pointer-events-none relative z-10 grid h-full grid-cols-3">
+        {/* Crisp Comic Strip Vertical Gutters Between Panels */}
+        <div className="pointer-events-none relative z-10 grid h-full grid-cols-3 divide-x-2 divide-[#1d1b18]">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active = activePage === tab.id;
             return (
               <div
                 key={tab.id}
-                className="flex items-center justify-center gap-1.5 text-sm font-bold tracking-wide"
-                style={{ color: active ? '#18181b' : '#52525b' }}
+                className="flex items-center justify-center gap-1.5 text-sm font-bold tracking-wide uppercase"
+                style={{ color: active ? '#1d1b18' : '#575146', fontFamily: 'var(--font-mono)' }}
               >
-                <Icon className="h-3.5 w-3.5" style={{ color: active ? '#e11d48' : undefined }} />
+                <Icon className="h-3.5 w-3.5" style={{ color: active ? '#d9381e' : undefined }} />
                 <span>{tab.label}</span>
               </div>
             );

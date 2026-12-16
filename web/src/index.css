@@ -98,29 +98,29 @@
   }
 
   [data-theme="SNOOPY"] {
-    /* SNOOPY -> PEANUTS VINTAGE SUNDAY COMIC STRIP WORLD */
+    /* SNOOPY -> VINTAGE 1965 SUNDAY FUNNIES 4-COLOR PRINT ENGINE */
     --font-sans: 'Patrick Hand', 'Comic Neue', system-ui, sans-serif;
     --font-display: 'Bangers', 'Patrick Hand', cursive, sans-serif;
-    --font-mono: 'Patrick Hand', 'JetBrains Mono', monospace;
-    --bg: #fbf4de;
-    --mesh-a: rgba(250, 204, 21, 0.36);
-    --mesh-b: rgba(56, 189, 248, 0.30);
-    --mesh-c: rgba(225, 29, 72, 0.16);
-    --glass-bg: #fffdf5;
-    --glass-bg-elevated: #fff9e6;
-    --glass-rim: linear-gradient(135deg, #18181b 0%, #18181b 100%);
-    --glass-shadow: 4px 4px 0px #18181b;
-    --ink: #18181b;
-    --ink-secondary: #3f3f46;
-    --ink-tertiary: #71717a;
-    --pill-bg: #f4ebd0;
-    --ferro-core: #18181b;
-    --ferro-mid: #3f3f46;
-    --ferro-rim: #facc15;
-    --accent: #e11d48;
-    --secondary: #0284c7;
-    --warm: #eab308;
-    --alert: #dc2626;
+    --font-mono: 'Courier Prime', 'JetBrains Mono', monospace;
+    --bg: #f4eedc;
+    --mesh-a: rgba(242, 201, 76, 0.30);
+    --mesh-b: rgba(158, 210, 230, 0.34);
+    --mesh-c: rgba(217, 56, 30, 0.14);
+    --glass-bg: #faf5e8;
+    --glass-bg-elevated: #f5edd7;
+    --glass-rim: linear-gradient(135deg, #1d1b18 0%, #1d1b18 100%);
+    --glass-shadow: 2.5px 2.5px 0px #1d1b18;
+    --ink: #1d1b18;
+    --ink-secondary: #4a453b;
+    --ink-tertiary: #787163;
+    --pill-bg: #ebe1c8;
+    --ferro-core: #1d1b18;
+    --ferro-mid: #4a453b;
+    --ferro-rim: #f2c94c;
+    --accent: #d9381e;
+    --secondary: #2a6f97;
+    --warm: #e07a38;
+    --alert: #b91c1c;
   }
 
   * {
@@ -197,22 +197,29 @@
   letter-spacing: -0.02em;
 }
 
-/* SNOOPY / PEANUTS COMIC STRIP PANEL ENGINE */
+/* SNOOPY / PEANUTS SUNDAY COMIC STRIP EDITORIAL PANEL SYSTEM */
 [data-theme="SNOOPY"] body {
-  background-image: radial-gradient(rgba(24, 24, 27, 0.055) 1px, transparent 1px);
-  background-size: 10px 10px;
+  background-color: #f4eedc;
+  background-image:
+    radial-gradient(rgba(29, 27, 24, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(217, 56, 30, 0.03) 1px, transparent 1px);
+  background-size: 12px 12px, 24px 24px;
+  background-position: 0 0, 6px 6px;
 }
 
 [data-theme="SNOOPY"] h1 {
   font-family: var(--font-display);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.045em;
+  text-shadow: 2px 2px 0px #f2c94c;
 }
 
+/* Crisp Rectangular Comic Strip Panels (replaces generic inflated 28px pills!) */
 [data-theme="SNOOPY"] .liquid-glass,
 [data-theme="SNOOPY"] .liquid-glass-elevated {
   background: var(--glass-bg);
-  border: 2.5px solid #18181b;
-  box-shadow: 4px 4px 0px #18181b;
+  border: 2px solid #1d1b18;
+  border-radius: 6px !important;
+  box-shadow: 2.5px 2.5px 0px #1d1b18;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -220,6 +227,12 @@
 [data-theme="SNOOPY"] .liquid-glass::before,
 [data-theme="SNOOPY"] .liquid-glass-elevated::before {
   display: none;
+}
+
+/* Preserve pill radius strictly on header theme pill & rounded badges */
+[data-theme="SNOOPY"] button.liquid-glass,
+[data-theme="SNOOPY"] .rounded-full.liquid-glass {
+  border-radius: 9999px !important;
 }
 
 .no-scrollbar::-webkit-scrollbar {

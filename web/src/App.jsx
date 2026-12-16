@@ -417,14 +417,21 @@ export default function App() {
           <LiquidMeshBackdrop />
 
           {/* Clean Spacious Theme-Reactive Header */}
-          <div className="relative z-10 mx-auto max-w-md px-4 pt-5">
-            <header className="mb-4 flex items-center justify-between">
+          <div className="relative z-10 mx-auto max-w-md px-4 pt-4">
+            <header
+              className={`mb-3.5 flex items-center justify-between ${
+                isSnoopy ? 'pb-2.5 border-b-2 border-[#1d1b18]' : ''
+              }`}
+            >
               <div>
-                <div className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                  {isSnoopy ? `★ ${todayLabel.toUpperCase()} · SUNDAY EDITION` : todayLabel}
+                <div
+                  className="text-[11px] font-semibold tracking-wider uppercase"
+                  style={{ color: 'var(--ink-secondary)', fontFamily: isSnoopy ? 'var(--font-mono)' : undefined }}
+                >
+                  {isSnoopy ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}` : todayLabel}
                 </div>
-                <h1 className="text-[28px] font-extrabold tracking-tight leading-tight">
-                  {isSnoopy ? 'PeanutsCalori' : 'GigaCalori'}
+                <h1 className="text-[28px] font-extrabold tracking-tight leading-none mt-0.5">
+                  {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
                 </h1>
               </div>
 
@@ -436,7 +443,7 @@ export default function App() {
                   setShowThemeModal(true);
                 }}
                 aria-label="Switch Theme"
-                className="liquid-glass flex h-10 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
+                className="liquid-glass flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
               >
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
                 <span>{currentThemeObj.name.split(' ')[0]}</span>
