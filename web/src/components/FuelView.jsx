@@ -14,6 +14,7 @@ import {
   FerrofluidButton,
   DraggableGlassModule,
   AnimatedNumber,
+  PEANUTS_ASSETS,
   useThemeMode
 } from './FerrofluidPrimitives';
 import { previewFoodInput, androidBridge } from '../engine/nutritionEngine';
@@ -599,6 +600,57 @@ export const FuelView = React.forwardRef(({
               ))
             )}
           </AnimatePresence>
+        </section>
+      )}
+
+      {/* 5. Animated Peanuts Friends Sunday Funnies Strip Frame (when SNOOPY theme is active) */}
+      {isSnoopy && (
+        <section
+          className="relative overflow-hidden rounded-[6px]"
+          style={{
+            border: '2px solid #1d1b18',
+            boxShadow: '2.5px 2.5px 0 #1d1b18',
+            background: 'linear-gradient(180deg, #cbe7f5 0%, #eaf5fa 68%, #d9eec0 69%, #cbe5a6 100%)'
+          }}
+        >
+          <div className="flex items-center justify-between border-b-2 border-[#1d1b18] bg-[#faf0be] px-3 py-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#1d1b18]" style={{ fontFamily: 'var(--font-mono)' }}>
+              PEANUTS & CO. · CHEERING YOU ON!
+            </span>
+            <span className="text-[10px] font-bold text-[#d9381e]" style={{ fontFamily: 'var(--font-mono)' }}>
+              SUNDAY STRIP
+            </span>
+          </div>
+          <div className="relative flex items-end justify-around px-3 pt-4 pb-1.5 h-[132px]">
+            <motion.img
+              src={PEANUTS_ASSETS.charlieBrownImg}
+              alt="Charlie Brown"
+              animate={{ y: [0, -4, 0], rotate: [-1.5, 1.5, -1.5] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="h-[104px] w-auto object-contain"
+            />
+            <motion.img
+              src={PEANUTS_ASSETS.woodstockImg}
+              alt="Woodstock"
+              animate={{ y: [-6, -18, -6], x: [-4, 6, -4], rotate: [-8, 8, -8] }}
+              transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
+              className="mb-12 h-8 w-auto object-contain"
+            />
+            <motion.img
+              src={PEANUTS_ASSETS.lucyImg}
+              alt="Lucy van Pelt"
+              animate={{ y: [0, -3, 0], rotate: [1.5, -1.5, 1.5] }}
+              transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+              className="h-[102px] w-auto object-contain"
+            />
+            <motion.img
+              src={PEANUTS_ASSETS.linusImg}
+              alt="Linus van Pelt"
+              animate={{ y: [0, -3.5, 0], rotate: [-1, 1.5, -1] }}
+              transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+              className="h-[100px] w-auto object-contain"
+            />
+          </div>
         </section>
       )}
     </motion.div>

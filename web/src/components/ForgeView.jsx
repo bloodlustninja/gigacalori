@@ -24,6 +24,7 @@ import {
   DraggableGlassModule,
   FerrofluidButton,
   FluidSheet,
+  PEANUTS_ASSETS,
   useThemeMode
 } from './FerrofluidPrimitives';
 
@@ -119,13 +120,23 @@ export const ForgeView = React.forwardRef(({
     >
       {/* Draggable Split Stage */}
       <DraggableGlassModule className="p-5 flex flex-col gap-3.5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
               {isSnoopy ? `BEAGLE SCOUTS · ${DAY_LABELS[selectedDayIdx]} · ${progressPct}%` : `${DAY_LABELS[selectedDayIdx]} · ${progressPct}% Complete`}
             </span>
             <h2 className="text-2xl font-extrabold tracking-tight mt-0.5">{activeSplit}</h2>
           </div>
+
+          {isSnoopy && (
+            <motion.img
+              src={PEANUTS_ASSETS.beagleScoutImg}
+              alt="Beagle Scout Snoopy & Woodstock"
+              animate={{ y: [0, -4, 0], rotate: [-1.8, 1.8, -1.8] }}
+              transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+              className="h-16 w-auto object-contain shrink-0"
+            />
+          )}
 
           <div className="flex items-center gap-2">
             <button

@@ -8,6 +8,7 @@ import {
   FerrofluidSlider,
   FerrofluidToggle,
   FluidSheet,
+  PEANUTS_ASSETS,
   useThemeMode
 } from './FerrofluidPrimitives';
 
@@ -175,14 +176,32 @@ export const PulseView = React.forwardRef(({
 
         {isSnoopy && (
           <div
-            className="rounded-xl px-3 py-1.5 text-xs font-bold tracking-wide"
-            style={{ background: '#fff9e6', border: '1.5px solid #18181b', color: '#18181b' }}
+            className="flex items-center justify-between gap-2 rounded-[6px] px-3 py-1.5 text-xs font-bold tracking-wide"
+            style={{ background: '#fff9e6', border: '1.8px solid #1d1b18', color: '#1d1b18' }}
           >
-            {goal === 'CUT'
-              ? '“It was a dark and stormy cut...” — Snoopy'
-              : goal === 'BULK'
-              ? '“Good grief! Pass another bowl of kibble!” — Snoopy'
-              : '“Keeping life balanced on top of the doghouse.” — Snoopy'}
+            <span>
+              {goal === 'CUT'
+                ? '“It was a dark and stormy cut...” — Snoopy'
+                : goal === 'BULK'
+                ? '“Good grief! Pass another bowl of kibble!” — Snoopy'
+                : '“Keeping life balanced on top of the doghouse.” — Snoopy'}
+            </span>
+            <div className="flex items-end gap-1 shrink-0">
+              <motion.img
+                src={PEANUTS_ASSETS.charlieBrownImg}
+                alt="Charlie Brown"
+                animate={{ y: [0, -2.5, 0] }}
+                transition={{ duration: 2.4, repeat: Infinity }}
+                className="h-9 w-auto object-contain"
+              />
+              <motion.img
+                src={PEANUTS_ASSETS.lucyImg}
+                alt="Lucy"
+                animate={{ y: [0, -2, 0] }}
+                transition={{ duration: 2.8, repeat: Infinity, delay: 0.4 }}
+                className="h-9 w-auto object-contain"
+              />
+            </div>
           </div>
         )}
 
