@@ -5,96 +5,97 @@
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* GREEN -> EMERALD OBSIDIAN (True iOS 26 Liquid Glass Dark) */
-    --bg: #070910;
-    --mesh-a: rgba(16, 185, 129, 0.38);
-    --mesh-b: rgba(56, 189, 248, 0.30);
-    --mesh-c: rgba(99, 102, 241, 0.28);
-    --glass-bg: rgba(255, 255, 255, 0.068);
-    --glass-bg-elevated: rgba(20, 25, 38, 0.72);
-    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0.22) 100%);
-    --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
-    --ink: #f8fafc;
-    --ink-secondary: rgba(248, 250, 252, 0.62);
-    --ink-tertiary: rgba(248, 250, 252, 0.40);
-    --pill-bg: rgba(255, 255, 255, 0.09);
-    --ferro-core: #05070c;
-    --ferro-mid: #1e293b;
-    --ferro-rim: #94a3b8;
-    --accent: #10b981;
-    --secondary: #38bdf8;
-    --warm: #f59e0b;
-    --alert: #fb7185;
+    /* GREEN -> PHOSPHOR GREEN CRT // ORIGINAL HARDWARE DECK */
+    --bg: #030805;
+    --mesh-a: rgba(0, 255, 102, 0.28);
+    --mesh-b: rgba(16, 185, 129, 0.22);
+    --mesh-c: rgba(0, 212, 255, 0.16);
+    --glass-bg: rgba(4, 16, 9, 0.72);
+    --glass-bg-elevated: rgba(5, 22, 12, 0.88);
+    --glass-rim: linear-gradient(135deg, rgba(0, 255, 102, 0.52) 0%, rgba(0, 255, 102, 0.12) 45%, rgba(0, 255, 102, 0.35) 100%);
+    --glass-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.85);
+    --ink: #d9ffe8;
+    --ink-secondary: rgba(134, 239, 172, 0.90);
+    --ink-tertiary: rgba(74, 222, 128, 0.72);
+    --pill-bg: rgba(0, 255, 102, 0.14);
+    --ferro-core: #041c0f;
+    --ferro-mid: #0d4a29;
+    --ferro-rim: #00ff66;
+    --accent: #00ff66;
+    --secondary: #00d4ff;
+    --warm: #ffb000;
+    --alert: #ff3344;
   }
 
   [data-theme="PURPLE"] {
-    /* PURPLE -> NEBULA GLASS */
-    --bg: #090612;
-    --mesh-a: rgba(168, 85, 247, 0.40);
-    --mesh-b: rgba(236, 72, 153, 0.32);
-    --mesh-c: rgba(59, 130, 246, 0.28);
-    --glass-bg: rgba(255, 255, 255, 0.072);
-    --glass-bg-elevated: rgba(22, 16, 40, 0.74);
-    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.42) 0%, rgba(244,114,182,0.12) 45%, rgba(168,85,247,0.28) 100%);
-    --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.68);
-    --ink: #faf5ff;
-    --ink-secondary: rgba(250, 245, 255, 0.64);
-    --ink-tertiary: rgba(250, 245, 255, 0.40);
-    --pill-bg: rgba(255, 255, 255, 0.09);
-    --ferro-core: #06040d;
-    --ferro-mid: #271e42;
-    --ferro-rim: #c4b5fd;
-    --accent: #e879f9;
-    --secondary: #818cf8;
-    --warm: #fb923c;
+    /* PURPLE -> GAME BOY COLOR ATOMIC PURPLE (Translucent Polycarbonate over Exposed PCB) */
+    --bg: #1b1035;
+    --mesh-a: rgba(168, 85, 247, 0.34);
+    --mesh-b: rgba(236, 72, 153, 0.28);
+    --mesh-c: rgba(16, 185, 129, 0.24);
+    --glass-bg: rgba(88, 46, 158, 0.34);
+    --glass-bg-elevated: rgba(46, 22, 92, 0.82);
+    --glass-rim: linear-gradient(135deg, rgba(244, 211, 238, 0.65) 0%, rgba(192, 132, 252, 0.20) 50%, rgba(236, 72, 153, 0.45) 100%);
+    --glass-shadow: 0 18px 36px -12px rgba(9, 4, 24, 0.72);
+    --ink: #fdf4ff;
+    --ink-secondary: rgba(245, 208, 254, 0.92);
+    --ink-tertiary: rgba(232, 196, 255, 0.76);
+    --pill-bg: rgba(26, 13, 56, 0.62);
+    --ferro-core: #581c87;
+    --ferro-mid: #9333ea;
+    --ferro-rim: #f4d3ee;
+    --accent: #ec4899;
+    --secondary: #9bbc0f;
+    --warm: #fbbf24;
     --alert: #fb7185;
   }
 
   [data-theme="GLASS"] {
-    /* GLASS -> TITANIUM PRISM (Spatial Chromatic Dispersion) */
-    --bg: #050811;
-    --mesh-a: rgba(56, 189, 248, 0.42);
-    --mesh-b: rgba(14, 165, 233, 0.28);
-    --mesh-c: rgba(20, 184, 166, 0.26);
-    --glass-bg: rgba(255, 255, 255, 0.088);
-    --glass-bg-elevated: rgba(14, 22, 36, 0.72);
-    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.68) 0%, rgba(56,189,248,0.28) 38%, rgba(244,114,182,0.22) 68%, rgba(255,255,255,0.45) 100%);
-    --glass-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.68);
-    --ink: #f1f5f9;
-    --ink-secondary: rgba(241, 245, 249, 0.68);
-    --ink-tertiary: rgba(241, 245, 249, 0.44);
-    --pill-bg: rgba(255, 255, 255, 0.11);
-    --ferro-core: #04070e;
-    --ferro-mid: #334155;
-    --ferro-rim: #bae6fd;
-    --accent: #38bdf8;
-    --secondary: #2dd4bf;
+    /* GLASS -> NOTHING GLASS_OS (Transparent Polycarbonate Back & Crimson REC) */
+    --bg: #05070a;
+    --mesh-a: rgba(255, 42, 75, 0.26);
+    --mesh-b: rgba(148, 163, 184, 0.20);
+    --mesh-c: rgba(255, 255, 255, 0.14);
+    --glass-bg: rgba(16, 20, 28, 0.44);
+    --glass-bg-elevated: rgba(14, 17, 24, 0.84);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.08) 45%, rgba(255,42,75,0.34) 100%);
+    --glass-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.78);
+    --ink: #f8fafc;
+    --ink-secondary: rgba(226, 232, 240, 0.72);
+    --ink-tertiary: rgba(148, 163, 184, 0.48);
+    --pill-bg: rgba(255, 255, 255, 0.08);
+    --ferro-core: #0a0d14;
+    --ferro-mid: #27272a;
+    --ferro-rim: #e4e4e7;
+    --accent: #ff2a4b;
+    --secondary: #38bdf8;
     --warm: #fbbf24;
-    --alert: #f43f5e;
+    --alert: #ff2a4b;
   }
 
   [data-theme="BEIGE"] {
-    /* BEIGE -> EDITORIAL PORCELAIN DAYLIGHT */
-    --font-display: 'Playfair Display', Georgia, serif;
-    --bg: #e8e2d8;
-    --mesh-a: rgba(255, 138, 101, 0.44);
-    --mesh-b: rgba(96, 165, 250, 0.40);
-    --mesh-c: rgba(245, 158, 11, 0.28);
-    --glass-bg: rgba(255, 252, 247, 0.64);
-    --glass-bg-elevated: rgba(255, 252, 247, 0.88);
-    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(234,88,12,0.18) 50%, rgba(255,255,255,0.85) 100%);
-    --glass-shadow: 0 20px 42px -14px rgba(28, 25, 23, 0.14);
-    --ink: #1c1917;
-    --ink-secondary: rgba(28, 25, 23, 0.66);
-    --ink-tertiary: rgba(28, 25, 23, 0.44);
-    --pill-bg: rgba(28, 25, 23, 0.065);
-    --ferro-core: #1c1917;
-    --ferro-mid: #44403c;
-    --ferro-rim: #a8a29e;
-    --accent: #ea580c;
-    --secondary: #2563eb;
-    --warm: #d97706;
-    --alert: #e11d48;
+    /* BEIGE -> 80S BEIGE MACINTOSH // ATARI ST HARDWARE PLASTIC */
+    --font-sans: 'JetBrains Mono', 'Courier Prime', monospace;
+    --font-display: 'JetBrains Mono', monospace;
+    --bg: #b8b2a6;
+    --mesh-a: rgba(0, 68, 170, 0.16);
+    --mesh-b: rgba(26, 26, 26, 0.10);
+    --mesh-c: rgba(0, 163, 108, 0.12);
+    --glass-bg: #e2ddd5;
+    --glass-bg-elevated: #eae5dd;
+    --glass-rim: linear-gradient(135deg, #ffffff 0%, #8a847b 100%);
+    --glass-shadow: 4px 4px 0px #1a1a1a;
+    --ink: #1a1a1a;
+    --ink-secondary: #383632;
+    --ink-tertiary: #57534e;
+    --pill-bg: #cfc9bf;
+    --ferro-core: #1a1a1a;
+    --ferro-mid: #4a4843;
+    --ferro-rim: #ffffff;
+    --accent: #0044aa;
+    --secondary: #00884a;
+    --warm: #c2410c;
+    --alert: #b91c1c;
   }
 
   [data-theme="SNOOPY"] {
@@ -201,9 +202,99 @@
   pointer-events: none;
 }
 
+/* 1. ATOMIC PURPLE GAME BOY CHASSIS -> Clear Violet Polycarbonate Over Exposed PCB */
+[data-theme="PURPLE"] .liquid-glass,
+[data-theme="PURPLE"] .liquid-glass-elevated {
+  border-radius: 14px !important;
+  border: 2px solid rgba(244, 211, 238, 0.56);
+  backdrop-filter: blur(4px) saturate(165%);
+  -webkit-backdrop-filter: blur(4px) saturate(165%);
+  box-shadow:
+    0 14px 28px -10px rgba(7, 3, 20, 0.72),
+    inset 0 2px 0 rgba(244, 211, 238, 0.52),
+    inset 0 -3px 6px rgba(30, 10, 64, 0.62);
+}
+
+[data-theme="PURPLE"] .liquid-glass::before,
+[data-theme="PURPLE"] .liquid-glass-elevated::before {
+  display: none;
+}
+
+[data-theme="PURPLE"] button.liquid-glass,
+[data-theme="PURPLE"] .rounded-full.liquid-glass {
+  border-radius: 9999px !important;
+}
+
+/* 2. 80S BEIGE MACINTOSH // ATARI ST HARDWARE -> Solid Molded ABS + 3D Bevel */
+[data-theme="BEIGE"] body {
+  background-color: #b8b2a6;
+  background-image:
+    radial-gradient(rgba(26, 26, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(26, 26, 26, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 26, 26, 0.04) 1px, transparent 1px);
+  background-size: 6px 6px, 24px 24px, 24px 24px;
+}
+
 [data-theme="BEIGE"] h1 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+}
+
+[data-theme="BEIGE"] .liquid-glass,
+[data-theme="BEIGE"] .liquid-glass-elevated {
+  background: #e2ddd5;
+  border: 2px solid #1a1a1a;
+  border-radius: 4px !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 2px 2px 0px #ffffff,
+    inset -2px -2px 0px #8c857b,
+    4px 4px 0px #1a1a1a;
+}
+
+[data-theme="BEIGE"] .liquid-glass::before,
+[data-theme="BEIGE"] .liquid-glass-elevated::before {
+  display: none;
+}
+
+[data-theme="BEIGE"] button.liquid-glass,
+[data-theme="BEIGE"] .rounded-full.liquid-glass {
+  border-radius: 3px !important;
+}
+
+/* 3. PHOSPHOR GREEN CRT // ORIGINAL HARDWARE DECK -> Recessed Smoked Glass + Phosphor Bloom */
+[data-theme="GREEN"] body {
+  font-family: var(--font-mono);
+}
+
+[data-theme="GREEN"] .liquid-glass,
+[data-theme="GREEN"] .liquid-glass-elevated {
+  border-radius: 8px !important;
+  border: 1.5px solid #1b4d31;
+  background: linear-gradient(165deg, rgba(4, 18, 10, 0.78) 0%, rgba(2, 9, 5, 0.86) 100%);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  box-shadow:
+    0 16px 32px -12px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(0, 255, 102, 0.35),
+    inset 0 0 22px rgba(0, 255, 102, 0.08);
+}
+
+[data-theme="GREEN"] .liquid-glass::before,
+[data-theme="GREEN"] .liquid-glass-elevated::before {
+  display: none;
+}
+
+/* 4. NOTHING GLASS_OS -> Translucent Polycarbonate Backplate */
+[data-theme="GLASS"] .liquid-glass,
+[data-theme="GLASS"] .liquid-glass-elevated {
+  border-radius: 16px !important;
+  backdrop-filter: blur(8px) saturate(145%);
+  -webkit-backdrop-filter: blur(8px) saturate(145%);
+  box-shadow:
+    0 16px 36px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 /* SNOOPY / PEANUTS SUNDAY COMIC STRIP EDITORIAL PANEL SYSTEM */

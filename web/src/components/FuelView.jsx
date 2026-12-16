@@ -19,11 +19,16 @@ import {
 } from './FerrofluidPrimitives';
 import { previewFoodInput, androidBridge } from '../engine/nutritionEngine';
 
-// Swipeable Liquid Glass / Comic Ledger Meal Row
+// Swipeable Liquid Glass / Hardware / Comic Ledger Meal Row
 const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }, ref) => {
+  const theme = useThemeMode();
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
+  const isPurple = theme === 'PURPLE';
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-140, 0], [compactComic ? 0 : -3, 0]);
+  const rotate = useTransform(x, [-140, 0], [compactComic || isBeige ? 0 : -3, 0]);
   const deleteOpacity = useTransform(x, [-110, -25, 0], [1, 0.35, 0]);
+  const radiusCls = compactComic ? '' : isBeige ? 'rounded-[4px]' : isGreen ? 'rounded-[8px]' : 'rounded-[18px]';
 
   return (
     <motion.div
@@ -33,13 +38,11 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: -160, scale: 0.94, transition: { duration: 0.2 } }}
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-      className={`relative overflow-hidden ${compactComic ? '' : 'rounded-[22px]'}`}
+      className={`relative overflow-hidden ${radiusCls}`}
     >
       <motion.div
         style={{ opacity: deleteOpacity, background: 'var(--alert)', color: '#fff' }}
-        className={`absolute inset-0 flex items-center justify-end pr-5 text-xs font-semibold gap-1.5 ${
-          compactComic ? '' : 'rounded-[22px]'
-        }`}
+        className={`absolute inset-0 flex items-center justify-end pr-5 text-xs font-semibold gap-1.5 ${radiusCls}`}
       >
         <Trash2 className="h-4 w-4" />
         Drop
@@ -67,7 +70,7 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }
         className={
           compactComic
             ? 'relative z-10 flex items-center justify-between gap-2.5 px-3.5 py-2 cursor-grab active:cursor-grabbing'
-            : 'liquid-glass relative z-10 flex items-center justify-between gap-3 rounded-[22px] px-4 py-2.5 cursor-grab active:cursor-grabbing'
+            : `liquid-glass relative z-10 flex items-center justify-between gap-3 ${radiusCls} px-4 py-2.5 cursor-grab active:cursor-grabbing`
         }
       >
         <div className="min-w-0 flex-1">
@@ -75,8 +78,12 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }
             <span className="truncate text-sm font-semibold tracking-tight">{item.name}</span>
             {item.source && (
               <span
-                className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-mono-tech font-semibold"
-                style={{ background: 'var(--pill-bg)', color: 'var(--accent)' }}
+                className={`shrink-0 px-2 py-0.5 text-[9px] font-mono-tech font-bold ${isBeige ? 'rounded-[2px]' : isGreen ? 'rounded-[3px]' : 'rounded-full'}`}
+                style={{
+                  background: isGreen ? 'rgba(0,255,102,0.18)' : isPurple ? 'rgba(236,72,153,0.22)' : 'var(--pill-bg)',
+                  color: isGreen ? '#4ade80' : isPurple ? '#fbcfe8' : 'var(--accent)',
+                  border: isBeige ? '1px solid #1a1a1a' : isGreen ? '1px solid #1b4d31' : undefined
+                }}
               >
                 {item.source}
               </span>
@@ -133,6 +140,10 @@ export const FuelView = React.forwardRef(({
 }, ref) => {
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isPurple = theme === 'PURPLE';
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
+  const isHardware = isPurple || isBeige || isGreen;
   const [input, setInput] = useState('');
   const [multiplier, setMultiplier] = useState(1);
   const [burnInput, setBurnInput] = useState('');
@@ -221,10 +232,25 @@ export const FuelView = React.forwardRef(({
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col gap-2.5 pb-36"
     >
-      {/* 1. Draggable Hero Stage (Sunday Sky Comic Panel in SNOOPY, Liquid Glass Orb otherwise) */}
-      <DraggableGlassModule dragVelRef={heroDragVelRef} className={isSnoopy ? 'overflow-hidden p-0' : 'p-4'}>
+      {/* 1. Draggable Hero Stage */}
+      <DraggableGlassModule dragVelRef={heroDragVelRef} className={isSnoopy ? 'overflow-hidden p-0' : isHardware ? 'overflow-hidden p-0' : 'p-4'}>
+        {isHardware && (
+          <div
+            className="flex items-center justify-between px-3.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase tracking-widest"
+            style={
+              isPurple
+                ? { background: '#f4d3ee', color: '#1e1b4b', borderBottom: '2px solid #ec4899' }
+                : isBeige
+                ? { background: '#0044aa', color: '#ffffff', borderBottom: '2px solid #1a1a1a' }
+                : { background: '#041f0f', color: '#00ff66', borderBottom: '1px solid #1f5c3a' }
+            }
+          >
+            <span>{isPurple ? 'GBC // METABOLIC ENGINE' : isBeige ? 'MAC_CAL // SYSTEM 6.0' : 'UNIT_01 // CONSUMPTION_CRT'}</span>
+            <span>{goal} · {Math.round(ratio * 100)}%</span>
+          </div>
+        )}
         <div
-          className={`flex items-center justify-between gap-2 ${isSnoopy ? 'px-4 pt-3.5 pb-2.5' : ''}`}
+          className={`flex items-center justify-between gap-2 ${isSnoopy || isHardware ? 'px-4 pt-3.5 pb-3' : ''}`}
           style={
             isSnoopy
               ? {
@@ -241,6 +267,10 @@ export const FuelView = React.forwardRef(({
               >
                 {goal} · {Math.round(ratio * 100)}%
               </div>
+            ) : isHardware ? (
+              <div className="text-[10px] font-mono-tech font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--ink-secondary)' }}>
+                {isOver ? 'CAPACITY EXCEEDED' : 'REMAINING BUDGET'}
+              </div>
             ) : (
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: isOver ? 'var(--alert)' : 'var(--accent)' }} />
@@ -251,7 +281,7 @@ export const FuelView = React.forwardRef(({
             <div className="mt-1.5 flex items-baseline gap-1.5">
               <AnimatedNumber
                 value={Math.abs(remaining)}
-                className="text-[44px] sm:text-[50px] font-extrabold leading-none tracking-[-0.03em]"
+                className="text-[42px] sm:text-[48px] font-extrabold leading-none tracking-[-0.03em]"
               />
               <span className="text-sm font-semibold" style={{ color: isOver ? 'var(--alert)' : 'var(--accent)' }}>
                 {isOver ? 'over' : 'kcal'}
@@ -260,7 +290,7 @@ export const FuelView = React.forwardRef(({
 
             <div
               className={`mt-2 flex items-center whitespace-nowrap font-mono-tech ${
-                isSnoopy ? 'gap-1.5 text-[11px]' : 'gap-2.5 text-xs'
+                isSnoopy || isHardware ? 'gap-1.5 text-[11px]' : 'gap-2.5 text-xs'
               }`}
               style={{ color: 'var(--ink-secondary)' }}
             >
@@ -280,8 +310,8 @@ export const FuelView = React.forwardRef(({
           />
         </div>
 
-        {/* Lower Progress Panel (Charlie Brown Zig-Zag Strip in SNOOPY) */}
-        <div className={isSnoopy ? 'border-t-2 border-[#1d1b18] bg-[#faf5e8] px-4 pb-3 pt-0.5' : ''}>
+        {/* Lower Progress Panel */}
+        <div className={isSnoopy ? 'border-t-2 border-[#1d1b18] bg-[#faf5e8] px-4 pb-3 pt-0.5' : isHardware ? 'px-4 pb-3.5 pt-0.5' : ''}>
           <FerrofluidCapillaryBar ratio={ratio} isOver={isOver} impulseKey={impulseKey} />
         </div>
       </DraggableGlassModule>
@@ -356,7 +386,7 @@ export const FuelView = React.forwardRef(({
         </div>
       )}
 
-      {/* 3. Surgical Liquid Glass Command Bar */}
+      {/* 3. Surgical Hardware / Liquid Command Bar */}
       <section className="liquid-glass rounded-[24px] p-3.5 flex flex-col gap-2.5">
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <div className="relative flex-1">
@@ -365,8 +395,21 @@ export const FuelView = React.forwardRef(({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="200g chicken + 150g rice..."
-              className="w-full rounded-full px-4 py-2.5 text-sm font-medium outline-none"
-              style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
+              className={`w-full px-4 py-2.5 text-sm font-medium outline-none ${
+                isBeige ? 'rounded-[3px]' : isGreen ? 'rounded-[5px]' : 'rounded-full'
+              }`}
+              style={{
+                background: isBeige ? '#ffffff' : 'var(--pill-bg)',
+                color: 'var(--ink)',
+                border: isBeige
+                  ? '2px solid #1a1a1a'
+                  : isGreen
+                  ? '1px solid #1f5c3a'
+                  : isPurple
+                  ? '1.5px solid rgba(244, 211, 238, 0.45)'
+                  : undefined,
+                boxShadow: isBeige ? 'inset 1.5px 1.5px 0 #8a847b' : undefined
+              }}
             />
             {isOnlineFetching && (
               <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin" style={{ color: 'var(--secondary)' }} />
@@ -380,10 +423,20 @@ export const FuelView = React.forwardRef(({
               onVoiceLog();
             }}
             aria-label="Voice Log"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center active:translate-y-[1.5px] ${
+              isBeige ? 'rounded-[3px]' : isGreen ? 'rounded-[5px]' : 'rounded-full'
+            }`}
             style={{
-              background: isListening ? 'var(--alert)' : 'var(--pill-bg)',
-              color: isListening ? '#fff' : 'var(--ink)'
+              background: isListening ? 'var(--alert)' : isBeige ? '#e2ddd5' : 'var(--pill-bg)',
+              color: isListening ? '#fff' : 'var(--ink)',
+              border: isBeige
+                ? '2px solid #1a1a1a'
+                : isGreen
+                ? '1px solid #1f5c3a'
+                : isPurple
+                ? '1.5px solid rgba(244, 211, 238, 0.45)'
+                : undefined,
+              boxShadow: isBeige ? 'inset 1.5px 1.5px 0 #fff, inset -1.5px -1.5px 0 #7a756e, 2px 2px 0 #1a1a1a' : undefined
             }}
           >
             <Mic className="h-4 w-4" />
@@ -442,7 +495,13 @@ export const FuelView = React.forwardRef(({
 
         {/* Multiplier & Quick-Add Row */}
         <div className="mask-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pr-5">
-          <div className="flex items-center gap-0.5 rounded-full p-0.5 shrink-0" style={{ background: 'var(--pill-bg)' }}>
+          <div
+            className={`flex items-center gap-0.5 p-0.5 shrink-0 ${isBeige ? 'rounded-[3px]' : isGreen ? 'rounded-[4px]' : 'rounded-full'}`}
+            style={{
+              background: 'var(--pill-bg)',
+              border: isBeige ? '1.5px solid #1a1a1a' : isGreen ? '1px solid #1b4d31' : undefined
+            }}
+          >
             {[0.5, 1, 1.5, 2].map((m) => (
               <button
                 key={m}
@@ -451,10 +510,10 @@ export const FuelView = React.forwardRef(({
                   androidBridge.haptic('tick');
                   setMultiplier(m);
                 }}
-                className="rounded-full px-2 py-0.5 text-[10px] font-mono-tech font-bold"
+                className={`px-2 py-0.5 text-[10px] font-mono-tech font-bold ${isBeige ? 'rounded-[2px]' : isGreen ? 'rounded-[3px]' : 'rounded-full'}`}
                 style={{
-                  background: multiplier === m ? 'var(--ferro-core)' : 'transparent',
-                  color: multiplier === m ? '#f8fafc' : 'var(--ink-secondary)'
+                  background: multiplier === m ? (isGreen ? '#00ff66' : isPurple ? '#ec4899' : 'var(--ferro-core)') : 'transparent',
+                  color: multiplier === m ? (isGreen ? '#031208' : '#f8fafc') : 'var(--ink-secondary)'
                 }}
               >
                 {m}×
@@ -468,8 +527,15 @@ export const FuelView = React.forwardRef(({
               androidBridge.haptic('tick');
               setShowBurnBar((v) => !v);
             }}
-            className="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"
-            style={{ background: 'var(--pill-bg)', color: 'var(--warm)' }}
+            className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold active:translate-y-[1px] ${
+              isBeige ? 'rounded-[3px]' : isGreen ? 'rounded-[4px]' : 'rounded-full'
+            }`}
+            style={{
+              background: isBeige ? '#e2ddd5' : 'var(--pill-bg)',
+              color: 'var(--warm)',
+              border: isBeige ? '1.5px solid #1a1a1a' : isGreen ? '1px solid #1b4d31' : undefined,
+              boxShadow: isBeige ? 'inset 1px 1px 0 #fff, 1.5px 1.5px 0 #1a1a1a' : undefined
+            }}
           >
             <Flame className="h-3 w-3" />
             Burn
@@ -480,10 +546,17 @@ export const FuelView = React.forwardRef(({
               key={item}
               type="button"
               onClick={() => submitFood(item)}
-              className="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
-              style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
+              className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium active:translate-y-[1px] ${
+                isBeige ? 'rounded-[3px]' : isGreen ? 'rounded-[4px]' : 'rounded-full'
+              }`}
+              style={{
+                background: isBeige ? '#e2ddd5' : 'var(--pill-bg)',
+                color: 'var(--ink)',
+                border: isBeige ? '1.5px solid #1a1a1a' : isGreen ? '1px solid #1b4d31' : undefined,
+                boxShadow: isBeige ? 'inset 1px 1px 0 #fff, 1.5px 1.5px 0 #1a1a1a' : undefined
+              }}
             >
-              <ArrowUpRight className="h-3 w-3 opacity-55" />
+              <ArrowUpRight className="h-3 w-3 opacity-60" />
               {item}
             </button>
           ))}
@@ -574,8 +647,14 @@ export const FuelView = React.forwardRef(({
       ) : (
         <section className="flex flex-col gap-2">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
-              {theme === 'PURPLE' ? `Hive Intake (${intakeUnits.length})` : `Today's Log (${intakeUnits.length})`}
+            <span className="text-xs font-mono-tech font-bold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
+              {isPurple
+                ? `CART_MEM // INTAKE (${intakeUnits.length})`
+                : isBeige
+                ? `LOG.TXT // ENTRIES (${intakeUnits.length})`
+                : isGreen
+                ? `BUFFER_FEED (${intakeUnits.length})`
+                : `Today's Log (${intakeUnits.length})`}
             </span>
             <span className="text-[11px]" style={{ color: 'var(--ink-tertiary)' }}>
               Swipe left to remove

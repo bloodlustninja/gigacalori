@@ -70,7 +70,9 @@ export const ForgeView = React.forwardRef(({
 
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
-  const isHive = theme === 'PURPLE';
+  const isPurple = theme === 'PURPLE';
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
   const activeSplit = weeklySplits[selectedDayIdx] || 'PUSH';
   const exercises = customRoutines[activeSplit] || ROUTINES[activeSplit] || ROUTINES.CUSTOM;
   const completedCount = exercises.filter((ex) => checkedExercises[ex.id]).length;
@@ -177,7 +179,7 @@ export const ForgeView = React.forwardRef(({
         </div>
 
         {/* Clean 7-column split bar (no awkward right-edge clipping!) */}
-        <div className="grid grid-cols-7 gap-1 rounded-2xl p-1" style={{ background: 'var(--pill-bg)' }}>
+        <div className={`grid grid-cols-7 gap-1 p-1 ${isBeige ? 'rounded-[4px]' : isGreen ? 'rounded-[6px]' : 'rounded-2xl'}`} style={{ background: 'var(--pill-bg)', border: isBeige ? '1.5px solid #1a1a1a' : undefined }}>
           {DAY_LABELS.map((day, idx) => {
             const isSelected = idx === selectedDayIdx;
             const split = weeklySplits[idx] || 'REST';
@@ -191,7 +193,7 @@ export const ForgeView = React.forwardRef(({
                   else onSelectDay(idx);
                 }}
                 className="relative flex flex-col items-center rounded-xl py-2 px-0.5 text-center transition-colors"
-                style={{ color: isSelected ? (isSnoopy ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)' }}
+                style={{ color: isSelected ? (isSnoopy ? '#18181b' : isGreen ? '#031208' : '#f8fafc') : 'var(--ink-secondary)' }}
               >
                 {isSelected && (
                   <motion.div
@@ -204,6 +206,24 @@ export const ForgeView = React.forwardRef(({
                             background: '#facc15',
                             border: '2px solid #18181b',
                             boxShadow: '1.5px 1.5px 0 #18181b'
+                          }
+                        : isPurple
+                        ? {
+                            background: 'linear-gradient(180deg, #f472b6, #db2777)',
+                            border: '1.5px solid #fdf2f8',
+                            boxShadow: '0 2px 0 #831843'
+                          }
+                        : isBeige
+                        ? {
+                            background: '#0044aa',
+                            border: '1.5px solid #1a1a1a',
+                            boxShadow: 'inset 1px 1px 0 rgba(255,255,255,0.4)'
+                          }
+                        : isGreen
+                        ? {
+                            background: '#00ff66',
+                            color: '#031208',
+                            boxShadow: '0 0 10px rgba(0,255,102,0.45)'
                           }
                         : {
                             background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)'
@@ -227,8 +247,14 @@ export const ForgeView = React.forwardRef(({
       {/* Checklist */}
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
-            {isSnoopy ? `Scout Merit Drills (${completedCount}/${exercises.length})` : isHive ? `Hive Drills (${completedCount}/${exercises.length})` : `Protocol (${completedCount}/${exercises.length})`}
+          <span className="text-xs font-mono-tech font-bold uppercase" style={{ color: 'var(--ink-secondary)' }}>
+            {isSnoopy
+              ? `Scout Merit Drills (${completedCount}/${exercises.length})`
+              : isPurple
+              ? `GBC TRAINING (${completedCount}/${exercises.length})`
+              : isBeige
+              ? `ROUTINE.SYS (${completedCount}/${exercises.length})`
+              : `Protocol (${completedCount}/${exercises.length})`}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -289,9 +315,29 @@ export const ForgeView = React.forwardRef(({
                   >
                     <svg viewBox="0 0 36 36" className="h-full w-full overflow-visible">
                       <motion.path
-                        fill={checked ? (isSnoopy ? '#facc15' : 'var(--ferro-core)') : 'var(--pill-bg)'}
-                        stroke={isSnoopy ? '#18181b' : checked ? 'var(--accent)' : 'var(--ink-tertiary)'}
-                        strokeWidth={isSnoopy ? '2.2' : '1.2'}
+                        fill={
+                          checked
+                            ? isSnoopy
+                              ? '#facc15'
+                              : isPurple
+                              ? '#ec4899'
+                              : isBeige
+                              ? '#0044aa'
+                              : isGreen
+                              ? '#00ff66'
+                              : 'var(--ferro-core)'
+                            : 'var(--pill-bg)'
+                        }
+                        stroke={
+                          isSnoopy
+                            ? '#18181b'
+                            : isBeige
+                            ? '#1a1a1a'
+                            : checked
+                            ? 'var(--accent)'
+                            : 'var(--ink-tertiary)'
+                        }
+                        strokeWidth={isSnoopy || isBeige ? '2.2' : '1.4'}
                         initial={false}
                         d="M18,5 C25,5 31,11 31,18 C31,25 25,31 18,31 C11,31 5,25 5,18 C5,11 11,5 18,5 Z"
                         animate={{

@@ -43,6 +43,8 @@ export const PulseView = React.forwardRef(({
 }, ref) => {
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
   const [sparkRange, setSparkRange] = useState('7D');
   const [hoverIdx, setHoverIdx] = useState(null);
   const [showAllHistory, setShowAllHistory] = useState(false);
@@ -227,13 +229,13 @@ export const PulseView = React.forwardRef(({
             </pattern>
           </defs>
 
-          <line x1="0" y1={targetY} x2={svgW} y2={targetY} stroke={isSnoopy ? '#18181b' : 'var(--ink-tertiary)'} strokeWidth={isSnoopy ? '1.5' : '1'} strokeDasharray="4 4" />
+          <line x1="0" y1={targetY} x2={svgW} y2={targetY} stroke={isSnoopy || isBeige ? '#1a1a1a' : 'var(--ink-tertiary)'} strokeWidth={isSnoopy || isBeige ? '1.5' : '1'} strokeDasharray="4 4" />
           <path d={areaPath} fill={isSnoopy ? 'url(#peanutsBenday)' : 'url(#glassCurveArea)'} />
           <motion.path
             d={linePath}
             fill="none"
-            stroke={isSnoopy ? '#18181b' : 'url(#glassCurveGrad)'}
-            strokeWidth={isSnoopy ? '3.4' : '2.8'}
+            stroke={isSnoopy || isBeige ? '#0044aa' : isGreen ? '#00ff66' : 'url(#glassCurveGrad)'}
+            strokeWidth={isSnoopy || isBeige ? '3.4' : '2.8'}
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}

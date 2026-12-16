@@ -17,11 +17,11 @@ import { OnboardingWizard } from './components/OnboardingWizard';
 import { ThemeContext, LiquidMeshBackdrop, FluidSheet, FerrofluidTestTubeNav } from './components/FerrofluidPrimitives';
 
 const THEMES = [
-  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Vintage Comic · Doghouse · Woodstock Ink', accent: '#e11d48', badge: 'NEW' },
-  { id: 'PURPLE', name: 'Purple Symbiote', desc: 'Saved v1 · Venom Hive & Orchid Glass', accent: '#e879f9', badge: 'SAVED' },
-  { id: 'GREEN', name: 'Emerald Venom', desc: 'Deep Obsidian · Emerald & Venom Ferrofluid', accent: '#10b981' },
-  { id: 'GLASS', name: 'Titanium Prism', desc: 'Spatial Refraction · Pure Liquid Mercury', accent: '#38bdf8' },
-  { id: 'BEIGE', name: 'Porcelain Editorial', desc: 'Daylight Gallery · Serif & Warm Frost', accent: '#ea580c' }
+  { id: 'PURPLE', name: 'Atomic Purple', desc: 'Game Boy Color · Translucent PCB & A/B Tactile Deck', accent: '#ec4899', badge: 'BASE' },
+  { id: 'BEIGE', name: '80s Beige Mac', desc: 'Platinum ABS · 1-Bit CRT & Alps Keycaps', accent: '#0044aa', badge: 'BASE' },
+  { id: 'GREEN', name: 'Phosphor CRT', desc: 'Original Terminal · Oscilloscope & LED Blocks', accent: '#00ff66', badge: 'BASE' },
+  { id: 'GLASS', name: 'Nothing Glass', desc: 'Obsidian Polycarbonate · Liquid Ferrofluid', accent: '#ff2a4b' },
+  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Saved · Vintage 1965 Sunday Comics', accent: '#e11d48', badge: 'SAVED' }
 ];
 
 const PAGES = ['NUTRITION', 'ACTIVITY', 'TELEMETRY'];
@@ -51,7 +51,7 @@ const loadJson = (key, fallback) => {
 };
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('cyber_theme') || 'SNOOPY');
+  const [theme, setTheme] = useState(() => localStorage.getItem('cyber_theme') || 'PURPLE');
   const [page, setPage] = useState(() => localStorage.getItem('cyber_current_page') || 'NUTRITION');
   const prevPageIdxRef = useRef(PAGES.indexOf(page));
   const [direction, setDirection] = useState(1);
@@ -395,19 +395,15 @@ export default function App() {
   const currentThemeObj = THEMES.find((t) => t.id === theme) || THEMES[0];
   const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   const isSnoopy = theme === 'SNOOPY';
-  const isSymbiote = theme === 'PURPLE';
+  const isPurple = theme === 'PURPLE';
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
 
   const dockTabs = isSnoopy
     ? [
         { id: 'NUTRITION', label: 'Supper', icon: Flame },
         { id: 'ACTIVITY', label: 'Scouts', icon: Dumbbell },
         { id: 'TELEMETRY', label: 'Strip', icon: Activity }
-      ]
-    : isSymbiote
-    ? [
-        { id: 'NUTRITION', label: 'Hive', icon: Flame },
-        { id: 'ACTIVITY', label: 'Forge', icon: Dumbbell },
-        { id: 'TELEMETRY', label: 'Cortex', icon: Activity }
       ]
     : [
         { id: 'NUTRITION', label: 'Fuel', icon: Flame },
@@ -425,17 +421,46 @@ export default function App() {
           <div className="relative z-10 mx-auto max-w-md px-4 pt-4">
             <header
               className={`mb-3.5 flex items-center justify-between ${
-                isSnoopy ? 'pb-2.5 border-b-2 border-[#1d1b18]' : ''
+                isSnoopy
+                  ? 'pb-2.5 border-b-2 border-[#1d1b18]'
+                  : isBeige
+                  ? 'pb-2.5 border-b-2 border-[#1a1a1a]'
+                  : isGreen
+                  ? 'pb-2 border-b border-[#1f5c3a]'
+                  : isPurple
+                  ? 'pb-2 border-b border-[#f4d3ee]/35'
+                  : ''
               }`}
             >
               <div>
                 <div
-                  className="text-[11px] font-semibold tracking-wider uppercase"
-                  style={{ color: 'var(--ink-secondary)', fontFamily: isSnoopy ? 'var(--font-mono)' : undefined }}
+                  className="flex items-center gap-1.5 text-[10px] font-mono-tech font-bold tracking-wider uppercase"
+                  style={{ color: 'var(--ink-secondary)' }}
                 >
-                  {isSnoopy ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}` : todayLabel}
+                  {(isPurple || isBeige || isGreen) && (
+                    <motion.span
+                      animate={{ opacity: [1, 0.35, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      className="h-2 w-2 rounded-full"
+                      style={{
+                        background: isPurple ? '#ec4899' : isBeige ? '#00a36c' : '#00ff66',
+                        boxShadow: `0 0 8px ${isPurple ? '#ec4899' : isBeige ? '#00a36c' : '#00ff66'}`
+                      }}
+                    />
+                  )}
+                  <span>
+                    {isSnoopy
+                      ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}`
+                      : isPurple
+                      ? `ATOMIC_GLASS · PCB_REV.2 · ${todayLabel}`
+                      : isBeige
+                      ? `SYS 6.0 · MAC_BEIGE · ${todayLabel}`
+                      : isGreen
+                      ? `CRT_TERM // PHOSPHOR · ${todayLabel}`
+                      : todayLabel}
+                  </span>
                 </div>
-                <h1 className="text-[28px] font-extrabold tracking-tight leading-none mt-0.5">
+                <h1 className="text-[26px] font-extrabold tracking-tight leading-none mt-0.5">
                   {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
                 </h1>
               </div>

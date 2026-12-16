@@ -582,12 +582,263 @@ const PeanutsSkyBackdrop = () => (
   </div>
 );
 
+/**
+ * Game Boy Color Atomic Purple Hardware Chassis Backdrop:
+ * Exposed emerald-green PCB circuit board, gold copper bus traces with animated data pulses,
+ * central QFP CPU microchip, capacitors, speaker grille dots & AA batteries visible UNDERNEATH translucent smoky violet acrylic!
+ */
+const AtomicPurpleChassisBackdrop = () => (
+  <div
+    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    style={{
+      background: 'linear-gradient(155deg, #271549 0%, #1a0d36 52%, #0c1718 100%)'
+    }}
+  >
+    {/* Deep Emerald PCB Solder-Mask Board Visible Through Smoky Purple Plastic */}
+    <svg
+      className="absolute inset-0 h-full w-full opacity-75"
+      preserveAspectRatio="xMidYMid slice"
+      viewBox="0 0 420 820"
+    >
+      <defs>
+        <pattern id="pcbGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(16, 185, 129, 0.14)" strokeWidth="0.7" />
+          <circle cx="0" cy="0" r="1.1" fill="rgba(251, 191, 36, 0.25)" />
+        </pattern>
+      </defs>
+
+      {/* Dark Emerald Solder-Mask Core Plate */}
+      <rect x="18" y="22" width="384" height="776" rx="22" fill="#053b29" fillOpacity="0.62" stroke="rgba(16, 185, 129, 0.35)" strokeWidth="2" />
+      <rect x="18" y="22" width="384" height="776" rx="22" fill="url(#pcbGrid)" />
+
+      {/* Copper / Gold PCB Traces Routing Across Board */}
+      <g fill="none" stroke="#fbbf24" strokeOpacity="0.48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M 48 90 L 48 220 L 118 290 L 118 410" />
+        <path d="M 62 90 L 62 212 L 130 280 L 130 410" />
+        <path d="M 372 110 L 372 260 L 298 334 L 298 460" />
+        <path d="M 358 110 L 358 252 L 284 326 L 284 460" />
+        <path d="M 70 670 L 70 530 L 154 456" />
+        <path d="M 350 670 L 350 540 L 266 462" />
+        <path d="M 110 740 H 310" />
+      </g>
+
+      {/* Gold Solder Via Pads */}
+      {[
+        [48, 90], [62, 90], [372, 110], [358, 110], [118, 410], [130, 410],
+        [298, 460], [284, 460], [70, 670], [350, 670], [154, 456], [266, 462]
+      ].map(([cx, cy], idx) => (
+        <g key={idx}>
+          <circle cx={cx} cy={cy} r="5.2" fill="#d97706" fillOpacity="0.82" />
+          <circle cx={cx} cy={cy} r="2.2" fill="#1a0d36" />
+        </g>
+      ))}
+
+      {/* Central QFP Microcontroller IC Chip ("GIGA-CPU") */}
+      <g transform="translate(154, 344)">
+        {/* Gull-Wing Silver IC Pins */}
+        {Array.from({ length: 8 }).map((_, i) => (
+          <g key={i} fill="#cbd5e1" fillOpacity="0.82">
+            <rect x={14 + i * 11} y="-8" width="5" height="9" rx="1" />
+            <rect x={14 + i * 11} y="111" width="5" height="9" rx="1" />
+            <rect x="-8" y={14 + i * 11} width="9" height="5" rx="1" />
+            <rect x="111" y={14 + i * 11} width="9" height="5" rx="1" />
+          </g>
+        ))}
+        <rect x="0" y="0" width="112" height="112" rx="8" fill="#111827" stroke="#475569" strokeWidth="2" />
+        <circle cx="14" cy="14" r="4" fill="#334155" />
+        <text x="56" y="52" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" fontWeight="bold">DMG-GIGA</text>
+        <text x="56" y="66" textAnchor="middle" fill="#64748b" fontSize="7.5" fontFamily="monospace">CPU-Z80B</text>
+      </g>
+
+      {/* Orange Ribbon Cable & Aluminum Electrolytic Capacitors */}
+      <rect x="166" y="48" width="88" height="44" rx="4" fill="#d97706" fillOpacity="0.65" stroke="#fde68a" strokeOpacity="0.45" />
+      <g stroke="#78350f" strokeWidth="1.5" opacity="0.65">
+        {Array.from({ length: 9 }).map((_, i) => (
+          <line key={i} x1={174 + i * 9} y1="50" x2={174 + i * 9} y2="90" />
+        ))}
+      </g>
+      <circle cx="322" cy="186" r="18" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
+      <path d="M 309 186 A 13 13 0 0 1 335 186" fill="#0ea5e9" fillOpacity="0.55" />
+      <circle cx="94" cy="186" r="14" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
+      <circle cx="94" cy="186" r="6" fill="#f59e0b" fillOpacity="0.7" />
+
+      {/* Bottom AA Battery Cells & Copper Springs Seen Behind Violet Shell */}
+      <g opacity="0.72">
+        <rect x="44" y="694" width="96" height="44" rx="8" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+        <rect x="44" y="694" width="32" height="44" rx="6" fill="#d97706" />
+        <text x="106" y="720" textAnchor="middle" fill="#e2e8f0" fontSize="8" fontFamily="monospace" fontWeight="bold">AA 1.5V</text>
+
+        <rect x="280" y="694" width="96" height="44" rx="8" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+        <rect x="344" y="694" width="32" height="44" rx="6" fill="#d97706" />
+        <text x="312" y="720" textAnchor="middle" fill="#e2e8f0" fontSize="8" fontFamily="monospace" fontWeight="bold">AA 1.5V</text>
+      </g>
+
+      {/* Bottom-Right Speaker Grille Perforation Holes */}
+      <g fill="#090418" opacity="0.7">
+        {Array.from({ length: 4 }).map((_, r) =>
+          Array.from({ length: 4 }).map((__, c) => (
+            <circle key={`${r}-${c}`} cx={332 + c * 11} cy={592 + r * 11} r="2.8" />
+          ))
+        )}
+      </g>
+
+      {/* Animated Flowing Gold Data Electron Pulses Along PCB Bus */}
+      <motion.circle
+        r="3.2"
+        fill="#fef08a"
+        initial={{ cx: 48, cy: 90, opacity: 0 }}
+        animate={{ cx: [48, 48, 118, 118], cy: [90, 220, 290, 410], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 3.6, repeat: Infinity, ease: 'linear' }}
+      />
+      <motion.circle
+        r="3.2"
+        fill="#f472b6"
+        initial={{ cx: 372, cy: 110, opacity: 0 }}
+        animate={{ cx: [372, 372, 298, 298], cy: [110, 260, 334, 460], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 4.1, repeat: Infinity, ease: 'linear', delay: 1.2 }}
+      />
+
+      {/* Tri-Wing Metallic Corner Screws Tucked Into Outer Bezel */}
+      {[
+        [14, 14], [406, 14], [14, 804], [406, 804]
+      ].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x}, ${y})`}>
+          <circle r="5.5" fill="#64748b" stroke="#cbd5e1" strokeWidth="1" />
+          <path d="M 0 -3 L 0 0 L -2.8 1.5 M 0 0 L 2.8 1.5" stroke="#1e293b" strokeWidth="1.3" strokeLinecap="round" />
+        </g>
+      ))}
+    </svg>
+
+    {/* Translucent Smoky-Violet Polycarbonate Shell Overlay */}
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          'radial-gradient(circle at 25% 18%, rgba(168, 85, 247, 0.28) 0%, rgba(88, 28, 135, 0.22) 55%, rgba(17, 7, 42, 0.42) 100%)'
+      }}
+    />
+  </div>
+);
+
+/**
+ * 80s Beige Macintosh // Atari ST Molded ABS Hardware Chassis Backdrop:
+ * Top ventilation louvers, recessed case seam lines, rainbow badge stripe & 3.5" Floppy slot LED.
+ */
+const BeigeMacChassisBackdrop = () => (
+  <div
+    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    style={{
+      background: 'linear-gradient(180deg, #c2bcb0 0%, #b5afa3 65%, #a8a296 100%)'
+    }}
+  >
+    {/* Molded ABS Horizontal Cooling Vent Slats Top */}
+    <div className="hidden sm:flex absolute top-3 inset-x-10 justify-between opacity-45">
+      <div className="flex gap-2">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-4 w-2 rounded-full bg-[#6d685f]"
+            style={{ boxShadow: 'inset 1px 1px 0 #1a1a1a, 1px 1px 0 #ebe6dd' }}
+          />
+        ))}
+      </div>
+      <div className="flex gap-2">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-4 w-2 rounded-full bg-[#6d685f]"
+            style={{ boxShadow: 'inset 1px 1px 0 #1a1a1a, 1px 1px 0 #ebe6dd' }}
+          />
+        ))}
+      </div>
+    </div>
+
+    {/* Side Case Seams & Floppy 3.5" Drive Bay Accent */}
+    <div className="hidden sm:block absolute bottom-8 right-6 w-44 rounded-[4px] bg-[#d6d0c6] p-3" style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 2px 2px 0 #ffffff, 3px 3px 0 #1a1a1a' }}>
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="font-mono-tech text-[8px] font-bold tracking-widest text-[#403e3a]">SONY 3.5&quot; FDD</span>
+        <motion.span
+          animate={{ opacity: [1, 0.25, 1] }}
+          transition={{ duration: 2.2, repeat: Infinity }}
+          className="h-2 w-2 rounded-full bg-[#00a36c]"
+          style={{ boxShadow: '0 0 6px #00a36c' }}
+        />
+      </div>
+      <div className="h-2 w-full rounded-sm bg-[#1a1a1a]" />
+      <div className="mt-1.5 ml-auto h-2 w-8 rounded-sm bg-[#b5afa3] border border-[#1a1a1a]" />
+    </div>
+
+    {/* Bottom-Left 80s Vintage Rainbow + Cobalt Asset Plaque */}
+    <div className="hidden sm:flex flex-col gap-1 absolute bottom-8 left-6 rounded-[4px] bg-[#e2ddd5] px-3 py-2" style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff, 3px 3px 0 #1a1a1a' }}>
+      <div className="flex h-1.5 w-24 overflow-hidden rounded-sm border border-[#1a1a1a]">
+        <span className="flex-1 bg-[#16a34a]" />
+        <span className="flex-1 bg-[#eab308]" />
+        <span className="flex-1 bg-[#f97316]" />
+        <span className="flex-1 bg-[#dc2626]" />
+        <span className="flex-1 bg-[#9333ea]" />
+        <span className="flex-1 bg-[#2563eb]" />
+      </div>
+      <span className="font-mono-tech text-[9px] font-bold text-[#1a1a1a]">MODEL M0110 // SYS 6.0</span>
+    </div>
+  </div>
+);
+
+/**
+ * Phosphor Green CRT Terminal Backdrop:
+ * Vacuum tube vignette, crisp CRT scanlines, phosphor calibration grid & oscilloscope drift waves.
+ */
+const PhosphorCrtBackdrop = () => (
+  <div
+    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    style={{
+      background: 'radial-gradient(circle at 50% 42%, #07190e 0%, #030b06 58%, #010402 100%)'
+    }}
+  >
+    {/* Fine Phosphor Coordinate Grid */}
+    <div
+      className="absolute inset-0 opacity-35"
+      style={{
+        backgroundImage:
+          'linear-gradient(rgba(0, 255, 102, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 102, 0.08) 1px, transparent 1px)',
+        backgroundSize: '28px 28px'
+      }}
+    />
+    {/* Authentic CRT Horizontal Scanlines */}
+    <div
+      className="absolute inset-0 opacity-40"
+      style={{
+        backgroundImage: 'repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.42) 3px, rgba(0,0,0,0.42) 4px)'
+      }}
+    />
+    {/* Subtle Moving CRT Refresh Beam Sweep */}
+    <motion.div
+      animate={{ y: ['-15vh', '115vh'] }}
+      transition={{ duration: 7.5, repeat: Infinity, ease: 'linear' }}
+      className="absolute inset-x-0 h-20 opacity-20"
+      style={{
+        background: 'linear-gradient(180deg, transparent, rgba(0, 255, 102, 0.35), transparent)'
+      }}
+    />
+    {/* Wide Screen Monitor Corner Phosphor Calibration Brackets */}
+    <div className="hidden sm:block absolute inset-4 rounded-xl border border-[#00ff66]/15" />
+  </div>
+);
+
 // Theme-Reactive Living Backdrop (Each theme fundamentally changes the visual universe!)
 export const LiquidMeshBackdrop = () => {
   const theme = useThemeMode();
 
   if (theme === 'SNOOPY') {
     return <PeanutsSkyBackdrop />;
+  }
+  if (theme === 'PURPLE') {
+    return <AtomicPurpleChassisBackdrop />;
+  }
+  if (theme === 'BEIGE') {
+    return <BeigeMacChassisBackdrop />;
+  }
+  if (theme === 'GREEN') {
+    return <PhosphorCrtBackdrop />;
   }
 
   return (
@@ -610,13 +861,9 @@ export const LiquidMeshBackdrop = () => {
         className="absolute -bottom-24 -left-20 h-[360px] w-[360px] rounded-full blur-[95px]"
         style={{ background: 'var(--mesh-c)' }}
       />
-      {theme !== 'BEIGE' && (
-        <div className="absolute inset-0">
-          <VenomSymbioteCanvas
-            mode={theme === 'GLASS' ? 'MERCURY' : theme === 'PURPLE' ? 'HIVE' : 'VENOM'}
-          />
-        </div>
-      )}
+      <div className="absolute inset-0">
+        <VenomSymbioteCanvas mode="MERCURY" />
+      </div>
     </div>
   );
 };
@@ -686,9 +933,321 @@ const SnoopyDoghouseHero = ({ isOver, impulseKey }) => {
   );
 };
 
+/**
+ * Game Boy Color LCD Display Lens & Real Tactile Mini A/B & D-Pad Controls (PURPLE Atomic theme)
+ */
+const GameBoyLcdHero = ({ ratio, isOver, impulseKey }) => {
+  const [pulse, setPulse] = useState(false);
+
+  useEffect(() => {
+    if (impulseKey > 0) {
+      setPulse(true);
+      const t = setTimeout(() => setPulse(false), 950);
+      return () => clearTimeout(t);
+    }
+  }, [impulseKey]);
+
+  const bars = Math.min(8, Math.max(1, Math.round((ratio || 0) * 8)));
+
+  return (
+    <div className="relative flex flex-col items-center gap-1.5 shrink-0 select-none">
+      {/* Dark Smoked GBC Screen Lens */}
+      <div
+        className="relative w-[136px] rounded-[10px] rounded-br-[22px] bg-[#1e1b2e] p-2"
+        style={{
+          border: '2px solid rgba(244, 211, 238, 0.45)',
+          boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.4)'
+        }}
+      >
+        <div className="mb-1 flex items-center justify-between px-0.5">
+          <div className="flex items-center gap-1">
+            <motion.span
+              animate={{ opacity: [1, 0.4, 1] }}
+              transition={{ duration: 1.4, repeat: Infinity }}
+              className="h-2 w-2 rounded-full bg-[#f43f5e]"
+              style={{ boxShadow: '0 0 8px #f43f5e' }}
+            />
+            <span className="text-[7px] font-mono-tech font-bold tracking-wider text-slate-300">BATT</span>
+          </div>
+          <span className="text-[6.5px] font-mono-tech font-bold tracking-widest text-purple-300">COLOR LCD</span>
+        </div>
+
+        {/* Classic Pea-Green Dot Matrix LCD */}
+        <div
+          className="relative h-[74px] w-full rounded-[3px] p-1.5 flex flex-col justify-between overflow-hidden"
+          style={{
+            background: 'linear-gradient(155deg, #9bbc0f 0%, #8bac0f 100%)',
+            boxShadow: 'inset 2px 2px 4px rgba(15, 56, 15, 0.48)'
+          }}
+        >
+          {/* LCD Subpixel Grid */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-25"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(15,56,15,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(15,56,15,0.4) 1px, transparent 1px)',
+              backgroundSize: '4px 4px'
+            }}
+          />
+          <div className="relative z-10 flex items-center justify-between text-[8px] font-mono-tech font-bold text-[#0f380f]">
+            <span>{isOver ? 'WARN!' : 'LVL 99'}</span>
+            <span>{Math.round((ratio || 0) * 100)}%</span>
+          </div>
+
+          {/* Animated 8-Bit Pixel Sprite & Battery Cells */}
+          <div className="relative z-10 flex items-center justify-between gap-1">
+            <motion.svg
+              width="26"
+              height="26"
+              viewBox="0 0 12 12"
+              animate={pulse ? { y: [-5, 0, -3, 0], scale: [1, 1.15, 1] } : { y: [0, -2, 0] }}
+              transition={{ duration: pulse ? 0.55 : 1.6, repeat: Infinity }}
+            >
+              <rect x="4" y="1" width="4" height="2" fill="#0f380f" />
+              <rect x="2" y="3" width="8" height="2" fill="#0f380f" />
+              <rect x="1" y="5" width="10" height="4" fill="#0f380f" />
+              <rect x="3" y="6" width="2" height="2" fill="#9bbc0f" />
+              <rect x="7" y="6" width="2" height="2" fill="#9bbc0f" />
+              <rect x="2" y="9" width="3" height="2" fill="#0f380f" />
+              <rect x="7" y="9" width="3" height="2" fill="#0f380f" />
+            </motion.svg>
+
+            <div className="flex gap-[2px]">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-5 w-1.5"
+                  style={{
+                    background: i < bars ? '#0f380f' : 'rgba(15, 56, 15, 0.22)'
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10 text-[7px] font-mono-tech font-bold text-[#0f380f]">
+            PRESS A TO PULSE
+          </div>
+        </div>
+      </div>
+
+      {/* Physical Tactile Mini Game Boy D-Pad & Glossy Magenta A / B Buttons */}
+      <div className="flex w-[136px] items-center justify-between px-1 pt-0.5">
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.9, rotate: -6 }}
+          onClick={() => {
+            androidBridge.haptic('tick');
+            setPulse((p) => !p);
+          }}
+          aria-label="GameBoy D-Pad"
+          className="relative h-8 w-8 flex items-center justify-center cursor-pointer"
+        >
+          <div className="absolute h-2.5 w-7 rounded-[2px] bg-[#27272a] border border-black shadow-[0_2px_0_#000]" />
+          <div className="absolute h-7 w-2.5 rounded-[2px] bg-[#27272a] border border-black shadow-[0_2px_0_#000]" />
+          <div className="relative z-10 h-2 w-2 rounded-full bg-[#18181b]" />
+        </motion.button>
+
+        <div className="flex items-center gap-2 -rotate-12">
+          {['B', 'A'].map((lbl, idx) => (
+            <motion.button
+              key={lbl}
+              type="button"
+              whileTap={{ y: 2.5, boxShadow: '0 0.5px 0 #831843' }}
+              onClick={() => {
+                androidBridge.haptic('confirm');
+                setPulse((p) => !p);
+              }}
+              className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-bold text-white cursor-pointer"
+              style={{
+                marginTop: idx === 0 ? '4px' : '-4px',
+                background: 'radial-gradient(circle at 32% 25%, #f9a8d4, #ec4899 55%, #be185d 100%)',
+                border: '1px solid #fdf2f8',
+                boxShadow: '0 3px 0 #831843, 0 4px 8px rgba(0,0,0,0.45)'
+              }}
+            >
+              {lbl}
+            </motion.button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 1984 Macintosh // Atari ST Sunken 1-Bit CRT & Physical Alps Key (BEIGE Hardware theme)
+ */
+const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
+  const [ping, setPing] = useState(false);
+
+  useEffect(() => {
+    if (impulseKey > 0) {
+      setPing(true);
+      const t = setTimeout(() => setPing(false), 900);
+      return () => clearTimeout(t);
+    }
+  }, [impulseKey]);
+
+  return (
+    <div className="flex flex-col items-center gap-1.5 shrink-0 select-none">
+      {/* Recessed Molded ABS CRT Bezel */}
+      <div
+        className="w-[132px] rounded-[4px] bg-[#d6d0c6] p-1.5"
+        style={{
+          border: '2px solid #1a1a1a',
+          boxShadow: 'inset 2px 2px 0 #7a756e, inset -2px -2px 0 #ffffff'
+        }}
+      >
+        <div
+          className="relative h-[82px] w-full rounded-[2px] bg-[#f8fafc] p-2 flex flex-col justify-between overflow-hidden"
+          style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 2px 2px 6px rgba(0,0,0,0.22)' }}
+        >
+          <div className="flex items-center justify-between border-b border-[#1a1a1a] pb-0.5 text-[8px] font-mono-tech font-bold text-[#1a1a1a]">
+            <span>MAC_CAL.SYS</span>
+            <span>{Math.round((ratio || 0) * 100)}%</span>
+          </div>
+
+          {/* 1-Bit Animated Happy Mac Pixel & Rotating Atari Checker Ball */}
+          <div className="flex items-center justify-around py-1">
+            <motion.svg
+              width="28"
+              height="28"
+              viewBox="0 0 16 16"
+              animate={ping ? { y: [-3, 0, -2, 0] } : { scale: [1, 1.04, 1] }}
+              transition={{ duration: 1.4, repeat: Infinity }}
+            >
+              <rect x="2" y="1" width="12" height="14" rx="1" fill="#e2ddd5" stroke="#1a1a1a" strokeWidth="1.4" />
+              <rect x="4" y="3" width="8" height="6" fill="#ffffff" stroke="#1a1a1a" strokeWidth="1" />
+              <rect x="5" y="4.5" width="1.5" height="2" fill="#1a1a1a" />
+              <rect x="9.5" y="4.5" width="1.5" height="2" fill="#1a1a1a" />
+              <path d="M 6 7.5 H 10" stroke="#1a1a1a" strokeWidth="1" />
+              <rect x="5" y="11" width="6" height="1" fill="#0044aa" />
+            </motion.svg>
+
+            <motion.svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              animate={{ rotate: 360 }}
+              transition={{ duration: ping ? 1.2 : 6, repeat: Infinity, ease: 'linear' }}
+            >
+              <circle cx="12" cy="12" r="10" fill={isOver ? '#dc2626' : '#0044aa'} stroke="#1a1a1a" strokeWidth="1.5" />
+              <path d="M 12 2 V 22 M 2 12 H 22 M 5 5 L 19 19 M 19 5 L 5 19" stroke="#ffffff" strokeWidth="1.4" />
+            </motion.svg>
+          </div>
+
+          <div className="text-[7px] font-mono-tech font-bold text-[#0044aa]">
+            {isOver ? 'DISK FULL [!]' : 'DRIVE OK · 80S'}
+          </div>
+        </div>
+      </div>
+
+      {/* Real 3D Alps Physical Keyboard Keycap */}
+      <motion.button
+        type="button"
+        whileTap={{ y: 2, boxShadow: 'inset 1px 1px 0 #fff, 1px 1px 0 #1a1a1a' }}
+        onClick={() => {
+          androidBridge.haptic('tick');
+          setPing((p) => !p);
+        }}
+        className="w-[132px] rounded-[2px] bg-[#e2ddd5] py-1 text-[8px] font-mono-tech font-bold tracking-wider text-[#1a1a1a] cursor-pointer"
+        style={{
+          border: '2px solid #1a1a1a',
+          boxShadow: 'inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #7a756e, 2.5px 2.5px 0 #1a1a1a'
+        }}
+      >
+        [ ⌘ PING CRT ]
+      </motion.button>
+    </div>
+  );
+};
+
+/**
+ * Phosphor Green CRT Oscilloscope Radar Gauge (GREEN Terminal Hardware theme)
+ */
+const PhosphorScopeHero = ({ ratio, isOver, impulseKey }) => {
+  const [scanBoost, setScanBoost] = useState(false);
+
+  useEffect(() => {
+    if (impulseKey > 0) {
+      setScanBoost(true);
+      const t = setTimeout(() => setScanBoost(false), 1000);
+      return () => clearTimeout(t);
+    }
+  }, [impulseKey]);
+
+  const phosphor = isOver ? '#ff3344' : '#00ff66';
+
+  return (
+    <motion.div
+      onClick={() => {
+        androidBridge.haptic('tick');
+        setScanBoost((v) => !v);
+      }}
+      whileTap={{ scale: 0.94 }}
+      className="relative flex h-[126px] w-[126px] shrink-0 items-center justify-center rounded-full cursor-pointer select-none"
+      style={{
+        background: 'radial-gradient(circle at 38% 32%, #072212, #020804 78%)',
+        border: `2.5px solid ${phosphor}`,
+        boxShadow: `0 0 22px ${isOver ? 'rgba(255,51,68,0.35)' : 'rgba(0,255,102,0.28)'}, inset 0 0 18px rgba(0,255,102,0.18)`
+      }}
+    >
+      {/* Radar Reticle & Sweeping Phosphor Beam */}
+      <svg viewBox="0 0 120 120" className="h-full w-full p-1">
+        <circle cx="60" cy="60" r="48" fill="none" stroke={phosphor} strokeOpacity="0.22" strokeWidth="1" />
+        <circle cx="60" cy="60" r="30" fill="none" stroke={phosphor} strokeOpacity="0.22" strokeWidth="1" />
+        <line x1="60" y1="8" x2="60" y2="112" stroke={phosphor} strokeOpacity="0.18" strokeWidth="1" />
+        <line x1="8" y1="60" x2="112" y2="60" stroke={phosphor} strokeOpacity="0.18" strokeWidth="1" />
+
+        {/* Live Animated Oscilloscope Sine Wave */}
+        <motion.path
+          initial={{ d: 'M 14 60 Q 30 42, 45 60 T 75 60 T 106 60' }}
+          fill="none"
+          stroke={phosphor}
+          strokeWidth="2"
+          animate={{
+            d: scanBoost
+              ? 'M 14 60 Q 30 22, 45 60 T 75 60 T 106 60'
+              : ['M 14 60 Q 30 42, 45 60 T 75 60 T 106 60', 'M 14 60 Q 30 78, 45 60 T 75 60 T 106 60', 'M 14 60 Q 30 42, 45 60 T 75 60 T 106 60']
+          }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        />
+
+        {/* Rotating CRT Phosphor Beam Anchored Directly at (60, 60) */}
+        <motion.g
+          style={{ transformOrigin: '60px 60px' }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: scanBoost ? 1.2 : 3.6, repeat: Infinity, ease: 'linear' }}
+        >
+          <line
+            x1="60"
+            y1="60"
+            x2="60"
+            y2="14"
+            stroke={phosphor}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <polygon points="60,60 44,18 60,14" fill={phosphor} fillOpacity="0.14" />
+        </motion.g>
+        <circle cx="60" cy="60" r="4" fill={phosphor} />
+      </svg>
+
+      <span className="pointer-events-none absolute bottom-3 font-mono-tech text-[8px] font-bold tracking-widest" style={{ color: phosphor }}>
+        {Math.round((ratio || 0) * 100)}% CRT
+      </span>
+    </motion.div>
+  );
+};
+
 export const FerrofluidOrb3D = (props) => {
   const theme = useThemeMode();
-  return theme === 'SNOOPY' ? <SnoopyDoghouseHero {...props} /> : <FerrofluidOrb3DCanvas {...props} />;
+  if (theme === 'SNOOPY') return <SnoopyDoghouseHero {...props} />;
+  if (theme === 'PURPLE') return <GameBoyLcdHero {...props} />;
+  if (theme === 'BEIGE') return <MacintoshCrtHero {...props} />;
+  if (theme === 'GREEN') return <PhosphorScopeHero {...props} />;
+  return <FerrofluidOrb3DCanvas {...props} />;
 };
 
 /**
@@ -978,9 +1537,129 @@ const PeanutsSupperBar = ({ ratio, isOver, impulseKey }) => {
   );
 };
 
+/**
+ * Translucent Atomic Purple PCB Trace & Illuminated Battery Segment Bar (PURPLE)
+ */
+const GameBoyCartridgeBar = ({ ratio, isOver }) => {
+  const pct = Math.min(100, Math.max(6, Math.round((ratio || 0) * 100)));
+
+  return (
+    <div className="relative mt-3 h-7 w-full flex items-center select-none">
+      <div
+        className="relative h-4 w-full rounded-full overflow-hidden p-0.5"
+        style={{
+          background: 'rgba(26, 12, 54, 0.72)',
+          border: '1.8px solid rgba(244, 211, 238, 0.55)',
+          boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.65)'
+        }}
+      >
+        <motion.div
+          animate={{ width: `${pct}%` }}
+          transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+          className="h-full rounded-full"
+          style={{
+            background: isOver
+              ? 'linear-gradient(90deg, #fb7185, #e11d48)'
+              : 'linear-gradient(90deg, #10b981 0%, #fbbf24 55%, #ec4899 100%)',
+            boxShadow: '0 0 12px rgba(236, 72, 153, 0.65)'
+          }}
+        />
+      </div>
+      {/* Angled Rubber SELECT Puck */}
+      <motion.div
+        animate={{ left: `calc(${Math.min(94, Math.max(4, pct))}% - 10px)` }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+        className="pointer-events-none absolute top-1/2 -translate-y-1/2 h-3.5 w-6 -rotate-12 rounded-full bg-[#3f3f46]"
+        style={{ border: '1.5px solid #f4d3ee', boxShadow: '0 2px 6px rgba(0,0,0,0.65)' }}
+      />
+    </div>
+  );
+};
+
+/**
+ * 1984 1-Bit Macintosh Dithered Checkerboard Scrollbar Track (BEIGE)
+ */
+const MacintoshScrollbarBar = ({ ratio, isOver }) => {
+  const pct = Math.min(100, Math.max(6, Math.round((ratio || 0) * 100)));
+  const uid = useId().replace(/:/g, '');
+
+  return (
+    <div className="relative mt-3 flex h-6 w-full items-center gap-1 select-none">
+      <div
+        className="flex h-5 w-5 items-center justify-center text-[10px] font-bold bg-[#e2ddd5] text-[#1a1a1a]"
+        style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+      >
+        ◀
+      </div>
+      <div
+        className="relative h-5 flex-1 overflow-hidden bg-[#ffffff]"
+        style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 1.5px 1.5px 0 #8a847b' }}
+      >
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-20">
+          <defs>
+            <pattern id={`mac-dither-${uid}`} width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="2" height="2" fill="#1a1a1a" />
+              <rect x="2" y="2" width="2" height="2" fill="#1a1a1a" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#mac-dither-${uid})`} />
+        </svg>
+        <motion.div
+          animate={{ width: `${pct}%` }}
+          transition={{ type: 'spring', stiffness: 210, damping: 22 }}
+          className="relative h-full"
+          style={{
+            background: isOver ? '#c2410c' : '#0044aa',
+            borderRight: '2px solid #1a1a1a'
+          }}
+        />
+      </div>
+      <div
+        className="flex h-5 w-5 items-center justify-center text-[10px] font-bold bg-[#e2ddd5] text-[#1a1a1a]"
+        style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+      >
+        ▶
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Original CaloriEngine 20-Block Segmented Glowing Phosphor LED Meter (GREEN CRT)
+ */
+const PhosphorLedBar = ({ ratio, isOver }) => {
+  const blocks = 20;
+  const filled = Math.min(blocks, Math.max(1, Math.round((ratio || 0) * blocks)));
+  const activeColor = isOver ? '#ff3344' : '#00ff66';
+
+  return (
+    <div className="mt-3 flex h-4 w-full gap-[3px] rounded-[4px] bg-[#020704] p-1" style={{ border: '1px solid #1b4d31' }}>
+      {Array.from({ length: blocks }).map((_, i) => {
+        const lit = i < filled;
+        return (
+          <motion.div
+            key={i}
+            animate={lit ? { opacity: [0.82, 1, 0.82] } : { opacity: 0.25 }}
+            transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.05 }}
+            className="flex-1 rounded-[1px]"
+            style={{
+              background: lit ? activeColor : '#0f2b1b',
+              boxShadow: lit ? `0 0 8px ${activeColor}` : 'none'
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
 export const FerrofluidCapillaryBar = (props) => {
   const theme = useThemeMode();
-  return theme === 'SNOOPY' ? <PeanutsSupperBar {...props} /> : <FerrofluidCapillaryBarCanvas {...props} />;
+  if (theme === 'SNOOPY') return <PeanutsSupperBar {...props} />;
+  if (theme === 'PURPLE') return <GameBoyCartridgeBar {...props} />;
+  if (theme === 'BEIGE') return <MacintoshScrollbarBar {...props} />;
+  if (theme === 'GREEN') return <PhosphorLedBar {...props} />;
+  return <FerrofluidCapillaryBarCanvas {...props} />;
 };
 
 /**
@@ -1163,9 +1842,56 @@ const PeanutsMacroBadge = ({ color }) => {
   );
 };
 
+/**
+ * Hardware Status Indicator Lamps & Beveled Caps (for PURPLE SMD, BEIGE Alps Key, GREEN CRT Jewel)
+ */
+const HardwarePilotBadge = ({ color, theme }) => {
+  const [lit, setLit] = useState(false);
+
+  if (theme === 'BEIGE') {
+    return (
+      <motion.div
+        whileTap={{ y: 1.5 }}
+        onClick={() => setLit((v) => !v)}
+        className="flex h-6 w-6 items-center justify-center rounded-[2px] bg-[#d6d0c6] cursor-pointer"
+        style={{
+          border: '1.5px solid #1a1a1a',
+          boxShadow: 'inset 1px 1px 0 #ffffff, inset -1px -1px 0 #7a756e'
+        }}
+      >
+        <span className="h-2.5 w-2.5 rounded-[1px]" style={{ background: color }} />
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      onClick={() => setLit((v) => !v)}
+      animate={{ scale: lit ? 1.18 : 1 }}
+      className="flex h-6 w-6 items-center justify-center rounded-full cursor-pointer"
+      style={{
+        background: theme === 'PURPLE' ? 'rgba(26, 12, 54, 0.72)' : '#021208',
+        border: theme === 'PURPLE' ? '1.5px solid rgba(244, 211, 238, 0.6)' : '1.5px solid #1f5c3a'
+      }}
+    >
+      <span
+        className="h-2.5 w-2.5 rounded-full"
+        style={{
+          background: color,
+          boxShadow: `0 0 8px ${color}`
+        }}
+      />
+    </motion.div>
+  );
+};
+
 export const MicroFerroBead = (props) => {
   const theme = useThemeMode();
-  return theme === 'SNOOPY' ? <PeanutsMacroBadge {...props} /> : <MicroFerroBeadGoo {...props} />;
+  if (theme === 'SNOOPY') return <PeanutsMacroBadge {...props} />;
+  if (theme === 'PURPLE' || theme === 'BEIGE' || theme === 'GREEN') {
+    return <HardwarePilotBadge {...props} theme={theme} />;
+  }
+  return <MicroFerroBeadGoo {...props} />;
 };
 
 /**
@@ -1329,9 +2055,220 @@ const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
   );
 };
 
+/**
+ * Translucent Atomic Purple Game Boy Bottom Hardware Controller Bar (PURPLE)
+ */
+const AtomicPurpleDockNav = ({ tabs, activePage, onSelect }) => {
+  const barRef = useRef(null);
+  const activeIdx = Math.max(0, tabs.findIndex((t) => t.id === activePage));
+  const thumbX = useSpring((activeIdx / Math.max(tabs.length, 1)) * 100, { stiffness: 400, damping: 28 });
+
+  useEffect(() => {
+    thumbX.set((activeIdx / Math.max(tabs.length, 1)) * 100);
+  }, [activeIdx, tabs.length, thumbX]);
+
+  const handlePointer = (clientX, commit = false) => {
+    const el = barRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const rel = Math.max(0.02, Math.min(0.98, (clientX - rect.left) / Math.max(rect.width, 1)));
+    const idx = Math.min(tabs.length - 1, Math.max(0, Math.floor(rel * tabs.length)));
+    if (commit) {
+      thumbX.set((idx / tabs.length) * 100);
+      androidBridge.haptic('confirm');
+    } else {
+      thumbX.set(Math.max(0, Math.min((tabs.length - 1) / tabs.length, rel - 0.5 / tabs.length)) * 100);
+    }
+    const t = tabs[idx];
+    if (t && t.id !== activePage) {
+      androidBridge.haptic('tick');
+      onSelect(t.id);
+    }
+  };
+
+  return (
+    <nav
+      className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
+      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+    >
+      <div
+        ref={barRef}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          handlePointer(e.clientX, false);
+        }}
+        onPointerMove={(e) => {
+          if (e.buttons > 0) handlePointer(e.clientX, false);
+        }}
+        onPointerUp={(e) => handlePointer(e.clientX, true)}
+        className="relative h-[54px] w-full rounded-[16px] overflow-visible cursor-grab active:cursor-grabbing touch-none"
+        style={{
+          background: 'linear-gradient(165deg, rgba(109, 40, 217, 0.52) 0%, rgba(46, 16, 101, 0.72) 100%)',
+          backdropFilter: 'blur(6px) saturate(165%)',
+          WebkitBackdropFilter: 'blur(6px) saturate(165%)',
+          border: '2px solid rgba(244, 211, 238, 0.65)',
+          boxShadow: '0 14px 30px rgba(7, 3, 20, 0.72), inset 0 2px 0 rgba(244, 211, 238, 0.5)'
+        }}
+      >
+        {/* Exposed Gold Copper PCB Traces Visible Inside Translucent Dock */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-45" preserveAspectRatio="none" viewBox="0 0 360 54">
+          <path d="M 16 14 H 110 L 130 34 H 250 L 270 16 H 344" fill="none" stroke="#fbbf24" strokeWidth="1.5" />
+          <circle cx="16" cy="14" r="3" fill="#fbbf24" />
+          <circle cx="344" cy="16" r="3" fill="#fbbf24" />
+          <circle cx="12" cy="42" r="2.5" fill="#94a3b8" />
+          <circle cx="348" cy="42" r="2.5" fill="#94a3b8" />
+        </svg>
+
+        {/* Convex Berry A/B Pill Thumb */}
+        <motion.div
+          style={{ left: useTransform(thumbX, (v) => `${v}%`), width: `${100 / tabs.length}%` }}
+          className="pointer-events-none absolute top-1 bottom-1 px-1"
+        >
+          <div
+            className="h-full w-full rounded-[11px]"
+            style={{
+              background: 'linear-gradient(180deg, #f472b6 0%, #db2777 65%, #be185d 100%)',
+              border: '1.5px solid #fdf2f8',
+              boxShadow: '0 3px 0 #831843, inset 0 1.5px 1px rgba(255,255,255,0.65)'
+            }}
+          />
+        </motion.div>
+
+        <div className="pointer-events-none relative z-10 grid h-full grid-cols-3">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activePage === tab.id;
+            return (
+              <div
+                key={tab.id}
+                className="flex items-center justify-center gap-1.5 text-xs font-mono-tech font-bold uppercase tracking-wider"
+                style={{ color: active ? '#ffffff' : 'rgba(244, 211, 238, 0.85)' }}
+              >
+                <Icon className="h-3.5 w-3.5" style={{ color: active ? '#fef08a' : undefined }} />
+                <span>{tab.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+/**
+ * 1984 Beige Macintosh // Atari ST Mechanical Keycap Console Dock (BEIGE)
+ */
+const BeigeMacDockNav = ({ tabs, activePage, onSelect }) => (
+  <nav
+    className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
+    style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+  >
+    <div
+      className="grid grid-cols-3 gap-1.5 rounded-[4px] bg-[#cfc9bf] p-1.5"
+      style={{
+        border: '2px solid #1a1a1a',
+        boxShadow: 'inset 2px 2px 0 #ffffff, inset -2px -2px 0 #7a756e, 4px 4px 0 #1a1a1a'
+      }}
+    >
+      {tabs.map((tab) => {
+        const Icon = tab.icon;
+        const active = activePage === tab.id;
+        return (
+          <motion.button
+            key={tab.id}
+            type="button"
+            whileTap={{ y: 2 }}
+            onClick={() => {
+              androidBridge.haptic('tick');
+              onSelect(tab.id);
+            }}
+            className="flex h-10 items-center justify-center gap-1.5 rounded-[2px] text-[11px] font-mono-tech font-bold uppercase cursor-pointer"
+            style={
+              active
+                ? {
+                    background: '#0044aa',
+                    color: '#ffffff',
+                    border: '2px solid #1a1a1a',
+                    boxShadow: 'inset 1.5px 1.5px 0 rgba(0,0,0,0.45)',
+                    transform: 'translateY(1px)'
+                  }
+                : {
+                    background: '#e2ddd5',
+                    color: '#1a1a1a',
+                    border: '2px solid #1a1a1a',
+                    boxShadow: 'inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #7a756e, 1.5px 1.5px 0 #1a1a1a'
+                  }
+            }
+          >
+            <Icon className="h-3.5 w-3.5" />
+            <span>{tab.label}</span>
+          </motion.button>
+        );
+      })}
+    </div>
+  </nav>
+);
+
+/**
+ * Illuminated Phosphor Green CRT Console Keycap Deck (GREEN)
+ */
+const PhosphorCrtDockNav = ({ tabs, activePage, onSelect }) => (
+  <nav
+    className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
+    style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+  >
+    <div
+      className="grid grid-cols-3 gap-1.5 rounded-[8px] bg-[#041109] p-1.5"
+      style={{
+        border: '1.5px solid #1f5c3a',
+        boxShadow: '0 14px 32px rgba(0,0,0,0.88), inset 0 1px 0 rgba(0,255,102,0.35)'
+      }}
+    >
+      {tabs.map((tab, i) => {
+        const Icon = tab.icon;
+        const active = activePage === tab.id;
+        return (
+          <motion.button
+            key={tab.id}
+            type="button"
+            whileTap={{ y: 2 }}
+            onClick={() => {
+              androidBridge.haptic('tick');
+              onSelect(tab.id);
+            }}
+            className="flex h-10 items-center justify-center gap-1.5 rounded-[4px] text-[11px] font-mono-tech font-bold uppercase cursor-pointer"
+            style={
+              active
+                ? {
+                    background: '#00ff66',
+                    color: '#031208',
+                    border: '1.5px solid #a7f3d0',
+                    boxShadow: '0 0 16px rgba(0, 255, 102, 0.55)'
+                  }
+                : {
+                    background: '#081f12',
+                    color: '#6ee7b7',
+                    border: '1px solid #1b4d31',
+                    boxShadow: 'inset 0 1px 0 rgba(0,255,102,0.18), 0 2px 0 #020804'
+                  }
+            }
+          >
+            <Icon className="h-3.5 w-3.5" />
+            <span>{`F${i + 1} ${tab.label}`}</span>
+          </motion.button>
+        );
+      })}
+    </div>
+  </nav>
+);
+
 export const FerrofluidTestTubeNav = (props) => {
   const theme = useThemeMode();
-  return theme === 'SNOOPY' ? <PeanutsComicStripNav {...props} /> : <FerrofluidTestTubeNavCanvas {...props} />;
+  if (theme === 'SNOOPY') return <PeanutsComicStripNav {...props} />;
+  if (theme === 'PURPLE') return <AtomicPurpleDockNav {...props} />;
+  if (theme === 'BEIGE') return <BeigeMacDockNav {...props} />;
+  if (theme === 'GREEN') return <PhosphorCrtDockNav {...props} />;
+  return <FerrofluidTestTubeNavCanvas {...props} />;
 };
 
 /**
@@ -1693,8 +2630,9 @@ const FerrofluidTestTubeNavCanvas = ({ tabs, activePage, onSelect }) => {
 
 export const FerrofluidButton = (props) => {
   const theme = useThemeMode();
+  const { children, onClick, type = 'button', className = '', ariaLabel } = props;
+
   if (theme === 'SNOOPY') {
-    const { children, onClick, type = 'button', className = '', ariaLabel } = props;
     return (
       <motion.button
         type={type}
@@ -1714,6 +2652,73 @@ export const FerrofluidButton = (props) => {
       </motion.button>
     );
   }
+
+  if (theme === 'PURPLE') {
+    return (
+      <motion.button
+        type={type}
+        aria-label={ariaLabel}
+        whileTap={{ y: 3, boxShadow: '0 1px 0 #831843' }}
+        onClick={(e) => {
+          androidBridge.haptic('confirm');
+          onClick?.(e);
+        }}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-mono-tech font-bold tracking-wider uppercase text-white cursor-pointer select-none ${className}`}
+        style={{
+          background: 'linear-gradient(180deg, #f472b6 0%, #ec4899 58%, #be185d 100%)',
+          border: '1.5px solid #fdf2f8',
+          boxShadow: '0 4px 0 #831843, 0 8px 14px rgba(0,0,0,0.45), inset 0 1.5px 1px rgba(255,255,255,0.65)'
+        }}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+
+  if (theme === 'BEIGE') {
+    return (
+      <motion.button
+        type={type}
+        aria-label={ariaLabel}
+        whileTap={{ y: 2.5, boxShadow: 'inset 1.5px 1.5px 0 #ffffff, 0px 0px 0 #1a1a1a' }}
+        onClick={(e) => {
+          androidBridge.haptic('confirm');
+          onClick?.(e);
+        }}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-[3px] px-4 py-2 text-xs font-mono-tech font-bold tracking-wider uppercase text-white cursor-pointer select-none ${className}`}
+        style={{
+          background: '#0044aa',
+          border: '2px solid #1a1a1a',
+          boxShadow: 'inset 1.5px 1.5px 0 rgba(255,255,255,0.45), inset -1.5px -1.5px 0 #002a6e, 2.5px 2.5px 0 #1a1a1a'
+        }}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+
+  if (theme === 'GREEN') {
+    return (
+      <motion.button
+        type={type}
+        aria-label={ariaLabel}
+        whileTap={{ y: 2.5, boxShadow: '0 0 18px rgba(0, 255, 102, 0.7)' }}
+        onClick={(e) => {
+          androidBridge.haptic('confirm');
+          onClick?.(e);
+        }}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-[6px] px-4 py-2 text-xs font-mono-tech font-bold tracking-wider uppercase text-[#031208] cursor-pointer select-none ${className}`}
+        style={{
+          background: 'linear-gradient(180deg, #4ade80 0%, #00ff66 100%)',
+          border: '1.5px solid #a7f3d0',
+          boxShadow: '0 3.5px 0 #065f46, 0 0 14px rgba(0, 255, 102, 0.45)'
+        }}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+
   return <FerrofluidButtonMagnet {...props} />;
 };
 
@@ -1896,6 +2901,9 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
 
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isPurple = theme === 'PURPLE';
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
 
   return (
     <div className="flex flex-col gap-2 select-none">
@@ -1923,19 +2931,33 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
         className="relative h-6 w-full flex items-center cursor-pointer touch-none"
       >
         <div
-          className="h-2.5 w-full rounded-full overflow-hidden"
+          className={`w-full overflow-hidden ${isBeige ? 'h-3 rounded-[2px]' : 'h-2.5 rounded-full'}`}
           style={{
             background: 'var(--pill-bg)',
-            border: isSnoopy ? '1.5px solid #18181b' : undefined
+            border: isSnoopy
+              ? '1.5px solid #18181b'
+              : isPurple
+              ? '1.5px solid rgba(244, 211, 238, 0.5)'
+              : isBeige
+              ? '2px solid #1a1a1a'
+              : isGreen
+              ? '1px solid #1b4d31'
+              : undefined
           }}
         >
           <motion.div
             animate={{ width: `${pct}%` }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="h-full rounded-full"
+            className="h-full"
             style={{
               background: isSnoopy
                 ? '#facc15'
+                : isPurple
+                ? 'linear-gradient(90deg, #10b981, #ec4899)'
+                : isBeige
+                ? '#0044aa'
+                : isGreen
+                ? '#00ff66'
                 : 'linear-gradient(90deg, var(--accent), var(--secondary))'
             }}
           />
@@ -1944,10 +2966,12 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
         <motion.div
           animate={{
             left: `calc(${pct}% - 11px)`,
-            scale: dragging ? 1.28 : 1
+            scale: dragging ? 1.2 : 1
           }}
           transition={{ type: 'spring', stiffness: 450, damping: 24 }}
-          className="pointer-events-none absolute h-[22px] w-[22px] rounded-full flex items-center justify-center"
+          className={`pointer-events-none absolute h-[22px] w-[22px] flex items-center justify-center ${
+            isBeige ? 'rounded-[2px]' : 'rounded-full'
+          }`}
           style={
             isSnoopy
               ? {
@@ -1955,13 +2979,34 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
                   border: '2px solid #18181b',
                   boxShadow: '2px 2px 0 #18181b'
                 }
+              : isPurple
+              ? {
+                  background: 'radial-gradient(circle at 30% 28%, #f9a8d4, #db2777)',
+                  border: '1.5px solid #fdf2f8',
+                  boxShadow: '0 3px 0 #831843'
+                }
+              : isBeige
+              ? {
+                  background: '#e2ddd5',
+                  border: '2px solid #1a1a1a',
+                  boxShadow: 'inset 1.5px 1.5px 0 #fff, inset -1.5px -1.5px 0 #7a756e, 1.5px 1.5px 0 #1a1a1a'
+                }
+              : isGreen
+              ? {
+                  background: '#00ff66',
+                  border: '1.5px solid #a7f3d0',
+                  boxShadow: '0 0 12px rgba(0,255,102,0.75)'
+                }
               : {
                   background: 'radial-gradient(circle at 32% 28%, var(--ferro-rim), var(--ferro-core) 70%)',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.4)'
                 }
           }
         >
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: isSnoopy ? '#fffdf5' : 'var(--accent)' }} />
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: isSnoopy || isPurple ? '#fffdf5' : isBeige ? '#1a1a1a' : isGreen ? '#031208' : 'var(--accent)' }}
+          />
         </motion.div>
       </div>
     </div>
@@ -1974,14 +3019,25 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
 export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-toggle' }) => {
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isPurple = theme === 'PURPLE';
+  const isBeige = theme === 'BEIGE';
+  const isGreen = theme === 'GREEN';
 
   return (
     <div
-      className="relative grid rounded-full p-1"
+      className={`relative grid p-1 ${isBeige ? 'rounded-[4px]' : 'rounded-full'}`}
       style={{
         gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
         background: 'var(--pill-bg)',
-        border: isSnoopy ? '2px solid #18181b' : undefined
+        border: isSnoopy
+          ? '2px solid #18181b'
+          : isPurple
+          ? '1.5px solid rgba(244, 211, 238, 0.5)'
+          : isBeige
+          ? '2px solid #1a1a1a'
+          : isGreen
+          ? '1px solid #1b4d31'
+          : undefined
       }}
     >
       {options.map((opt) => {
@@ -1994,22 +3050,39 @@ export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-t
               androidBridge.haptic('tick');
               onChange(opt.value);
             }}
-            className="relative py-1.5 text-xs font-semibold tracking-tight"
+            className="relative py-1.5 text-xs font-mono-tech font-bold tracking-tight"
             style={{
-              color: active ? (isSnoopy ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)'
+              color: active ? (isSnoopy ? '#18181b' : isGreen ? '#031208' : '#f8fafc') : 'var(--ink-secondary)'
             }}
           >
             {active && (
               <motion.div
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                className="absolute inset-0 rounded-full"
+                className={`absolute inset-0 ${isBeige ? 'rounded-[2px]' : 'rounded-full'}`}
                 style={
                   isSnoopy
                     ? {
                         background: '#facc15',
                         border: '2px solid #18181b',
                         boxShadow: '1.5px 1.5px 0 #18181b'
+                      }
+                    : isPurple
+                    ? {
+                        background: 'linear-gradient(180deg, #f472b6, #db2777)',
+                        border: '1.5px solid #fdf2f8',
+                        boxShadow: '0 2px 0 #831843'
+                      }
+                    : isBeige
+                    ? {
+                        background: '#0044aa',
+                        border: '1.5px solid #1a1a1a',
+                        boxShadow: 'inset 1px 1px 0 rgba(255,255,255,0.35)'
+                      }
+                    : isGreen
+                    ? {
+                        background: '#00ff66',
+                        boxShadow: '0 0 10px rgba(0,255,102,0.5)'
                       }
                     : {
                         background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)',
