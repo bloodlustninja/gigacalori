@@ -1076,9 +1076,310 @@ const GameBoyLcdHero = ({ ratio, isOver, impulseKey }) => {
 };
 
 /**
+ * Full-Width Game Boy Color Smoked Lens Screen + Lower Physical Control Deck (PURPLE Hero Layout)
+ */
+export const GameBoyScreenDeck = ({
+  remaining,
+  consumed,
+  burned,
+  target,
+  goal,
+  ratio,
+  isOver,
+  impulseKey,
+  multiplier,
+  onCycleMultiplier,
+  onToggleBurn,
+  onVoiceLog,
+  onPrimarySubmit
+}) => {
+  const [pulse, setPulse] = useState(false);
+
+  useEffect(() => {
+    if (impulseKey > 0) {
+      setPulse(true);
+      const t = setTimeout(() => setPulse(false), 950);
+      return () => clearTimeout(t);
+    }
+  }, [impulseKey]);
+
+  const bars = Math.min(12, Math.max(1, Math.round((ratio || 0) * 12)));
+
+  return (
+    <div className="flex flex-col gap-2.5">
+      {/* Dark Acrylic GBC Screen Lens Frame */}
+      <div
+        className="relative rounded-[14px] rounded-br-[34px] bg-[#161326] p-3 pb-2.5"
+        style={{
+          border: '2px solid rgba(244, 211, 238, 0.5)',
+          boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.85), 0 10px 24px rgba(7,3,20,0.65)'
+        }}
+      >
+        <div className="flex items-stretch gap-2.5">
+          {/* Left Bezel Battery LED Pillar */}
+          <div className="flex flex-col items-center justify-center gap-1 pr-0.5 select-none">
+            <motion.span
+              animate={{ opacity: [1, 0.35, 1] }}
+              transition={{ duration: 1.4, repeat: Infinity }}
+              className="h-2.5 w-2.5 rounded-full bg-[#f43f5e]"
+              style={{ boxShadow: '0 0 10px #f43f5e' }}
+            />
+            <span className="text-[7px] font-mono-tech font-bold tracking-wider text-slate-300">BATT</span>
+          </div>
+
+          {/* Wide Pea-Green Reflective Dot-Matrix Color LCD */}
+          <div
+            className="relative flex-1 rounded-[5px] p-2.5 overflow-hidden"
+            style={{
+              background: 'linear-gradient(155deg, #a6c912 0%, #8bac0f 100%)',
+              boxShadow: 'inset 2.5px 2.5px 6px rgba(15, 56, 15, 0.52)',
+              border: '2px solid #0f380f'
+            }}
+          >
+            {/* Subpixel Dot Grid */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-22"
+              style={{
+                backgroundImage:
+                  'linear-gradient(rgba(15,56,15,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(15,56,15,0.45) 1px, transparent 1px)',
+                backgroundSize: '4px 4px'
+              }}
+            />
+
+            <div className="relative z-10 flex items-center justify-between border-b border-[#0f380f]/30 pb-1 text-[9px] font-mono-tech font-bold text-[#0f380f]">
+              <span>DMG-CAL // {goal}</span>
+              <span>LOAD {Math.round((ratio || 0) * 100)}%</span>
+            </div>
+
+            <div className="relative z-10 mt-1.5 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[9px] font-mono-tech font-bold uppercase tracking-wider text-[#0f380f]/80">
+                  {isOver ? 'WARN: OVER BUDGET' : 'REMAINING HP'}
+                </div>
+                <div className="flex items-baseline gap-1 text-[#0f380f]">
+                  <AnimatedNumber value={Math.abs(remaining)} className="text-[38px] font-extrabold leading-none tracking-[-0.04em]" />
+                  <span className="text-xs font-mono-tech font-bold">{isOver ? 'OVER' : 'KCAL'}</span>
+                </div>
+              </div>
+
+              {/* Animated 8-Bit Invader Sprite on Right of LCD */}
+              <motion.svg
+                width="38"
+                height="38"
+                viewBox="0 0 12 12"
+                animate={pulse ? { y: [-6, 0, -4, 0], scale: [1, 1.14, 1] } : { y: [0, -2.5, 0] }}
+                transition={{ duration: pulse ? 0.5 : 1.7, repeat: Infinity }}
+              >
+                <rect x="4" y="1" width="4" height="2" fill="#0f380f" />
+                <rect x="2" y="3" width="8" height="2" fill="#0f380f" />
+                <rect x="1" y="5" width="10" height="4" fill="#0f380f" />
+                <rect x="3" y="6" width="2" height="2" fill="#a6c912" />
+                <rect x="7" y="6" width="2" height="2" fill="#a6c912" />
+                <rect x="2" y="9" width="3" height="2" fill="#0f380f" />
+                <rect x="7" y="9" width="3" height="2" fill="#0f380f" />
+              </motion.svg>
+            </div>
+
+            {/* Pixelated Cartridge Fuel Cells Inside LCD */}
+            <div className="relative z-10 mt-2 flex items-center gap-1">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="h-2.5 flex-1 rounded-[1px]"
+                  style={{
+                    background: i < bars ? '#0f380f' : 'rgba(15, 56, 15, 0.22)'
+                  }}
+                />
+              ))}
+            </div>
+
+            <div className="relative z-10 mt-1.5 flex items-center justify-between text-[9px] font-mono-tech font-bold text-[#0f380f]">
+              <span>IN:{consumed}</span>
+              <span>BRN:-{burned}</span>
+              <span>CAP:{target}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Lower Bezel Brand Label */}
+        <div className="mt-1.5 flex items-center justify-center gap-1.5 text-[9px] font-mono-tech font-extrabold tracking-[0.18em]">
+          <span className="text-slate-300">GIGACALORI</span>
+          <span className="text-[#f43f5e]">C</span>
+          <span className="text-[#a855f7]">O</span>
+          <span className="text-[#84cc16]">L</span>
+          <span className="text-[#eab308]">O</span>
+          <span className="text-[#38bdf8]">R</span>
+        </div>
+      </div>
+
+      {/* Tactile Handheld Console Control Cluster Underneath LCD */}
+      <div className="flex items-center justify-between px-2 py-1 select-none">
+        {/* Physical Cross D-Pad (Cycles Multipliers / Pulse) */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92, rotate: -5 }}
+          onClick={() => {
+            androidBridge.haptic('tick');
+            setPulse((p) => !p);
+            onCycleMultiplier?.();
+          }}
+          aria-label="Cycle Multiplier D-Pad"
+          className="relative h-14 w-14 flex items-center justify-center cursor-pointer"
+        >
+          <div className="absolute h-4 w-12 rounded-[3px] bg-[#27272a] border border-black shadow-[0_3px_0_#000]" />
+          <div className="absolute h-12 w-4 rounded-[3px] bg-[#27272a] border border-black shadow-[0_3px_0_#000]" />
+          <div className="relative z-10 h-3.5 w-3.5 rounded-full bg-[#18181b] border border-white/10" />
+          <span className="absolute -bottom-3.5 text-[8px] font-mono-tech font-bold uppercase text-purple-200">
+            ×{multiplier} PAD
+          </span>
+        </motion.button>
+
+        {/* Angled Rubber SELECT / START Switches */}
+        <div className="flex items-center gap-3 pt-4">
+          <button
+            type="button"
+            onClick={() => {
+              androidBridge.haptic('tick');
+              onToggleBurn?.();
+            }}
+            className="flex flex-col items-center gap-1 cursor-pointer active:translate-y-0.5"
+          >
+            <span className="block h-2.5 w-8 -rotate-12 rounded-full bg-[#3f3f46] border border-[#f4d3ee]/60 shadow-[0_2px_0_#090418]" />
+            <span className="text-[7.5px] font-mono-tech font-bold tracking-widest text-purple-200">BURN</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              androidBridge.haptic('tick');
+              onCycleMultiplier?.();
+            }}
+            className="flex flex-col items-center gap-1 cursor-pointer active:translate-y-0.5"
+          >
+            <span className="block h-2.5 w-8 -rotate-12 rounded-full bg-[#3f3f46] border border-[#f4d3ee]/60 shadow-[0_2px_0_#090418]" />
+            <span className="text-[7.5px] font-mono-tech font-bold tracking-widest text-purple-200">SCALE</span>
+          </button>
+        </div>
+
+        {/* Diagonal Convex Berry Magenta B (Voice) & A (Log / Pulse) Action Buttons */}
+        <div className="flex items-center gap-2.5 -rotate-12">
+          <motion.button
+            type="button"
+            whileTap={{ y: 3, boxShadow: '0 1px 0 #831843' }}
+            onClick={() => {
+              androidBridge.haptic('tick');
+              onVoiceLog?.();
+            }}
+            aria-label="B Voice Log"
+            className="mt-4 flex h-10 w-10 flex-col items-center justify-center rounded-full text-[11px] font-mono-tech font-extrabold text-white cursor-pointer"
+            style={{
+              background: 'radial-gradient(circle at 32% 25%, #f9a8d4, #ec4899 55%, #be185d 100%)',
+              border: '1.5px solid #fdf2f8',
+              boxShadow: '0 4px 0 #831843, 0 6px 12px rgba(0,0,0,0.45)'
+            }}
+          >
+            <span>B</span>
+            <span className="text-[6px] opacity-85">MIC</span>
+          </motion.button>
+
+          <motion.button
+            type="button"
+            whileTap={{ y: 3, boxShadow: '0 1px 0 #831843' }}
+            onClick={() => {
+              androidBridge.haptic('confirm');
+              setPulse((p) => !p);
+              onPrimarySubmit?.();
+            }}
+            aria-label="A Log Entry"
+            className="-mt-2 flex h-10 w-10 flex-col items-center justify-center rounded-full text-[11px] font-mono-tech font-extrabold text-white cursor-pointer"
+            style={{
+              background: 'radial-gradient(circle at 32% 25%, #f9a8d4, #ec4899 55%, #be185d 100%)',
+              border: '1.5px solid #fdf2f8',
+              boxShadow: '0 4px 0 #831843, 0 6px 12px rgba(0,0,0,0.45)'
+            }}
+          >
+            <span>A</span>
+            <span className="text-[6px] opacity-85">LOG</span>
+          </motion.button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 1984 Classic Macintosh Pinstripe Finder Window Chrome & Vertical Scrollbar Track (BEIGE)
+ */
+export const MacWindowHeader = ({ title, rightLabel }) => (
+  <div
+    className="flex items-center gap-2 bg-[#e2ddd5] px-2 py-1"
+    style={{ borderBottom: '2px solid #1a1a1a' }}
+  >
+    {/* Iconic Close Square */}
+    <span
+      className="h-3 w-3 shrink-0 bg-[#e2ddd5]"
+      style={{ border: '1.5px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+    />
+    <div className="mac-pinstripes h-3 flex-1" />
+    <span className="shrink-0 bg-[#e2ddd5] px-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-wide text-[#1a1a1a]">
+      {title}
+    </span>
+    <div className="mac-pinstripes h-3 flex-1" />
+    {rightLabel && (
+      <span className="shrink-0 bg-[#0044aa] px-1.5 py-0.5 font-mono-tech text-[9px] font-bold uppercase text-white">
+        {rightLabel}
+      </span>
+    )}
+  </div>
+);
+
+export const MacVerticalScrollbar = ({ ratio, isOver }) => {
+  const pct = Math.min(100, Math.max(8, Math.round((ratio || 0) * 100)));
+  const uid = useId().replace(/:/g, '');
+  return (
+    <div
+      className="flex w-5 shrink-0 flex-col items-center justify-between bg-[#ffffff]"
+      style={{ borderLeft: '2px solid #1a1a1a' }}
+    >
+      <div
+        className="flex h-5 w-full items-center justify-center bg-[#e2ddd5] text-[8px] font-bold text-[#1a1a1a]"
+        style={{ borderBottom: '2px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+      >
+        ▲
+      </div>
+      <div className="relative flex-1 w-full overflow-hidden">
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-25">
+          <defs>
+            <pattern id={`mac-vscroll-${uid}`} width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="2" height="2" fill="#1a1a1a" />
+              <rect x="2" y="2" width="2" height="2" fill="#1a1a1a" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#mac-vscroll-${uid})`} />
+        </svg>
+        <motion.div
+          animate={{ height: `${pct}%` }}
+          transition={{ type: 'spring', stiffness: 200, damping: 22 }}
+          className="relative w-full"
+          style={{
+            background: isOver ? '#c2410c' : '#0044aa',
+            borderBottom: '2px solid #1a1a1a'
+          }}
+        />
+      </div>
+      <div
+        className="flex h-5 w-full items-center justify-center bg-[#e2ddd5] text-[8px] font-bold text-[#1a1a1a]"
+        style={{ borderTop: '2px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+      >
+        ▼
+      </div>
+    </div>
+  );
+};
+
+/**
  * 1984 Macintosh // Atari ST Sunken 1-Bit CRT & Physical Alps Key (BEIGE Hardware theme)
  */
-const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
+export const MacintoshCrtHero = ({ ratio, isOver, impulseKey, compact = false }) => {
   const [ping, setPing] = useState(false);
 
   useEffect(() => {
@@ -1093,14 +1394,14 @@ const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
     <div className="flex flex-col items-center gap-1.5 shrink-0 select-none">
       {/* Recessed Molded ABS CRT Bezel */}
       <div
-        className="w-[132px] rounded-[4px] bg-[#d6d0c6] p-1.5"
+        className={`${compact ? 'w-[116px]' : 'w-[132px]'} rounded-[4px] bg-[#d6d0c6] p-1.5`}
         style={{
           border: '2px solid #1a1a1a',
           boxShadow: 'inset 2px 2px 0 #7a756e, inset -2px -2px 0 #ffffff'
         }}
       >
         <div
-          className="relative h-[82px] w-full rounded-[2px] bg-[#f8fafc] p-2 flex flex-col justify-between overflow-hidden"
+          className={`relative ${compact ? 'h-[74px]' : 'h-[82px]'} w-full rounded-[2px] bg-[#f8fafc] p-2 flex flex-col justify-between overflow-hidden`}
           style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 2px 2px 6px rgba(0,0,0,0.22)' }}
         >
           <div className="flex items-center justify-between border-b border-[#1a1a1a] pb-0.5 text-[8px] font-mono-tech font-bold text-[#1a1a1a]">
@@ -1111,8 +1412,8 @@ const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
           {/* 1-Bit Animated Happy Mac Pixel & Rotating Atari Checker Ball */}
           <div className="flex items-center justify-around py-1">
             <motion.svg
-              width="28"
-              height="28"
+              width="26"
+              height="26"
               viewBox="0 0 16 16"
               animate={ping ? { y: [-3, 0, -2, 0] } : { scale: [1, 1.04, 1] }}
               transition={{ duration: 1.4, repeat: Infinity }}
@@ -1126,8 +1427,8 @@ const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
             </motion.svg>
 
             <motion.svg
-              width="26"
-              height="26"
+              width="24"
+              height="24"
               viewBox="0 0 24 24"
               animate={{ rotate: 360 }}
               transition={{ duration: ping ? 1.2 : 6, repeat: Infinity, ease: 'linear' }}
@@ -1151,7 +1452,7 @@ const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
           androidBridge.haptic('tick');
           setPing((p) => !p);
         }}
-        className="w-[132px] rounded-[2px] bg-[#e2ddd5] py-1 text-[8px] font-mono-tech font-bold tracking-wider text-[#1a1a1a] cursor-pointer"
+        className={`${compact ? 'w-[116px]' : 'w-[132px]'} rounded-[2px] bg-[#e2ddd5] py-1 text-[8px] font-mono-tech font-bold tracking-wider text-[#1a1a1a] cursor-pointer`}
         style={{
           border: '2px solid #1a1a1a',
           boxShadow: 'inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #7a756e, 2.5px 2.5px 0 #1a1a1a'
@@ -1166,7 +1467,7 @@ const MacintoshCrtHero = ({ ratio, isOver, impulseKey }) => {
 /**
  * Phosphor Green CRT Oscilloscope Radar Gauge (GREEN Terminal Hardware theme)
  */
-const PhosphorScopeHero = ({ ratio, isOver, impulseKey }) => {
+export const PhosphorScopeHero = ({ ratio, isOver, impulseKey }) => {
   const [scanBoost, setScanBoost] = useState(false);
 
   useEffect(() => {
@@ -2056,7 +2357,66 @@ const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
 };
 
 /**
- * Translucent Atomic Purple Game Boy Bottom Hardware Controller Bar (PURPLE)
+ * 3-Channel Vertical Phosphor VU LED Spectrum Analyzer (GREEN Hardware Macros)
+ */
+export const PhosphorVuAnalyzer = ({ macroCards }) => (
+  <div className="liquid-glass p-3.5">
+    <div className="mb-2.5 flex items-center justify-between border-b border-[#1b4d31] pb-1.5 text-[10px] font-mono-tech font-bold uppercase tracking-widest" style={{ color: '#00ff66' }}>
+      <span>VU_MATRIX // 3-CH ANALYZER</span>
+      <span style={{ color: '#4ade80' }}>PEAK_HOLD: ON</span>
+    </div>
+    <div className="grid grid-cols-3 gap-3">
+      {macroCards.map((m, idx) => {
+        const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
+        const segments = 10;
+        const litCount = Math.max(1, Math.round((pct / 100) * segments));
+        const chColor = idx === 0 ? '#00ff66' : idx === 1 ? '#00d4ff' : '#ffb000';
+        return (
+          <div
+            key={m.label}
+            className="flex items-stretch gap-2.5 rounded-[5px] bg-[#020804] p-2"
+            style={{ border: '1px solid #1b4d31' }}
+          >
+            {/* Vertical Glowing LED Tower */}
+            <div className="flex w-3.5 flex-col-reverse gap-[2px] py-0.5">
+              {Array.from({ length: segments }).map((_, sIdx) => {
+                const on = sIdx < litCount;
+                return (
+                  <div
+                    key={sIdx}
+                    className="h-1.5 w-full rounded-[1px]"
+                    style={{
+                      background: on ? chColor : '#0a2214',
+                      boxShadow: on ? `0 0 6px ${chColor}` : 'none'
+                    }}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex min-w-0 flex-1 flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] font-mono-tech font-bold uppercase" style={{ color: chColor }}>
+                  CH{idx + 1}
+                </span>
+                <span className="text-[9px] font-mono-tech font-bold text-[#86efac]">{pct}%</span>
+              </div>
+              <div className="text-lg font-extrabold leading-none tabular text-[#d9ffe8]">
+                <AnimatedNumber value={m.grams} suffix="g" />
+              </div>
+              <div className="text-[8.5px] font-mono-tech font-bold uppercase text-[#4ade80]/85 whitespace-nowrap">
+                {m.label.slice(0, 4)} /{m.goal}g
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
+
+/**
+ * Translucent Atomic Purple Game Boy Bottom Handheld Console Chin Dock (PURPLE)
  */
 const AtomicPurpleDockNav = ({ tabs, activePage, onSelect }) => {
   const barRef = useRef(null);
@@ -2088,67 +2448,82 @@ const AtomicPurpleDockNav = ({ tabs, activePage, onSelect }) => {
 
   return (
     <nav
-      className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
-      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+      className="fixed bottom-0 inset-x-0 z-30 mx-auto max-w-md select-none"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div
-        ref={barRef}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          handlePointer(e.clientX, false);
-        }}
-        onPointerMove={(e) => {
-          if (e.buttons > 0) handlePointer(e.clientX, false);
-        }}
-        onPointerUp={(e) => handlePointer(e.clientX, true)}
-        className="relative h-[54px] w-full rounded-[16px] overflow-visible cursor-grab active:cursor-grabbing touch-none"
+        className="relative rounded-t-[20px] px-3 pt-2 pb-2.5"
         style={{
-          background: 'linear-gradient(165deg, rgba(109, 40, 217, 0.52) 0%, rgba(46, 16, 101, 0.72) 100%)',
-          backdropFilter: 'blur(6px) saturate(165%)',
-          WebkitBackdropFilter: 'blur(6px) saturate(165%)',
-          border: '2px solid rgba(244, 211, 238, 0.65)',
-          boxShadow: '0 14px 30px rgba(7, 3, 20, 0.72), inset 0 2px 0 rgba(244, 211, 238, 0.5)'
+          background: 'linear-gradient(180deg, rgba(88, 28, 135, 0.78) 0%, rgba(30, 11, 68, 0.94) 100%)',
+          backdropFilter: 'blur(10px) saturate(165%)',
+          WebkitBackdropFilter: 'blur(10px) saturate(165%)',
+          borderTop: '2px solid rgba(244, 211, 238, 0.65)',
+          borderLeft: '2px solid rgba(244, 211, 238, 0.4)',
+          borderRight: '2px solid rgba(244, 211, 238, 0.4)',
+          boxShadow: '0 -12px 30px rgba(7, 3, 20, 0.75), inset 0 2px 0 rgba(244, 211, 238, 0.4)'
         }}
       >
-        {/* Exposed Gold Copper PCB Traces Visible Inside Translucent Dock */}
-        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-45" preserveAspectRatio="none" viewBox="0 0 360 54">
-          <path d="M 16 14 H 110 L 130 34 H 250 L 270 16 H 344" fill="none" stroke="#fbbf24" strokeWidth="1.5" />
-          <circle cx="16" cy="14" r="3" fill="#fbbf24" />
-          <circle cx="344" cy="16" r="3" fill="#fbbf24" />
-          <circle cx="12" cy="42" r="2.5" fill="#94a3b8" />
-          <circle cx="348" cy="42" r="2.5" fill="#94a3b8" />
-        </svg>
+        <div className="mb-1 flex items-center justify-between px-1 text-[8px] font-mono-tech font-bold uppercase tracking-widest text-purple-200/75">
+          <span>CARTRIDGE BUS // 32-PIN</span>
+          <span className="flex gap-1 opacity-70">
+            <span className="h-1 w-1 rounded-full bg-black" />
+            <span className="h-1 w-1 rounded-full bg-black" />
+            <span className="h-1 w-1 rounded-full bg-black" />
+            <span className="h-1 w-1 rounded-full bg-black" />
+          </span>
+        </div>
 
-        {/* Convex Berry A/B Pill Thumb */}
-        <motion.div
-          style={{ left: useTransform(thumbX, (v) => `${v}%`), width: `${100 / tabs.length}%` }}
-          className="pointer-events-none absolute top-1 bottom-1 px-1"
+        <div
+          ref={barRef}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            handlePointer(e.clientX, false);
+          }}
+          onPointerMove={(e) => {
+            if (e.buttons > 0) handlePointer(e.clientX, false);
+          }}
+          onPointerUp={(e) => handlePointer(e.clientX, true)}
+          className="relative h-[44px] w-full rounded-[12px] overflow-visible cursor-grab active:cursor-grabbing touch-none"
+          style={{
+            background: 'rgba(18, 7, 42, 0.68)',
+            border: '1.5px solid rgba(244, 211, 238, 0.45)'
+          }}
         >
-          <div
-            className="h-full w-full rounded-[11px]"
-            style={{
-              background: 'linear-gradient(180deg, #f472b6 0%, #db2777 65%, #be185d 100%)',
-              border: '1.5px solid #fdf2f8',
-              boxShadow: '0 3px 0 #831843, inset 0 1.5px 1px rgba(255,255,255,0.65)'
-            }}
-          />
-        </motion.div>
+          {/* Gold Cartridge Traces Behind Selector */}
+          <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-40" preserveAspectRatio="none" viewBox="0 0 360 44">
+            <path d="M 14 12 H 112 L 132 30 H 248 L 268 14 H 346" fill="none" stroke="#fbbf24" strokeWidth="1.5" />
+          </svg>
 
-        <div className="pointer-events-none relative z-10 grid h-full grid-cols-3">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const active = activePage === tab.id;
-            return (
-              <div
-                key={tab.id}
-                className="flex items-center justify-center gap-1.5 text-xs font-mono-tech font-bold uppercase tracking-wider"
-                style={{ color: active ? '#ffffff' : 'rgba(244, 211, 238, 0.85)' }}
-              >
-                <Icon className="h-3.5 w-3.5" style={{ color: active ? '#fef08a' : undefined }} />
-                <span>{tab.label}</span>
-              </div>
-            );
-          })}
+          <motion.div
+            style={{ left: useTransform(thumbX, (v) => `${v}%`), width: `${100 / tabs.length}%` }}
+            className="pointer-events-none absolute top-1 bottom-1 px-1"
+          >
+            <div
+              className="h-full w-full rounded-[8px]"
+              style={{
+                background: 'linear-gradient(180deg, #f472b6 0%, #db2777 65%, #be185d 100%)',
+                border: '1.5px solid #fdf2f8',
+                boxShadow: '0 2.5px 0 #831843, inset 0 1px 1px rgba(255,255,255,0.65)'
+              }}
+            />
+          </motion.div>
+
+          <div className="pointer-events-none relative z-10 grid h-full grid-cols-3">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const active = activePage === tab.id;
+              return (
+                <div
+                  key={tab.id}
+                  className="flex items-center justify-center gap-1.5 text-xs font-mono-tech font-bold uppercase tracking-wider"
+                  style={{ color: active ? '#ffffff' : 'rgba(244, 211, 238, 0.85)' }}
+                >
+                  <Icon className="h-3.5 w-3.5" style={{ color: active ? '#fef08a' : undefined }} />
+                  <span>{tab.label}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </nav>
@@ -2156,108 +2531,127 @@ const AtomicPurpleDockNav = ({ tabs, activePage, onSelect }) => {
 };
 
 /**
- * 1984 Beige Macintosh // Atari ST Mechanical Keycap Console Dock (BEIGE)
+ * 1984 Flush-Bottom Beige Macintosh // Atari ST System Taskbar (BEIGE)
  */
 const BeigeMacDockNav = ({ tabs, activePage, onSelect }) => (
   <nav
-    className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
-    style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+    className="fixed bottom-0 inset-x-0 z-30 mx-auto max-w-md select-none"
+    style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
   >
     <div
-      className="grid grid-cols-3 gap-1.5 rounded-[4px] bg-[#cfc9bf] p-1.5"
+      className="flex items-center gap-2 bg-[#cfc9bf] px-3 py-2"
       style={{
-        border: '2px solid #1a1a1a',
-        boxShadow: 'inset 2px 2px 0 #ffffff, inset -2px -2px 0 #7a756e, 4px 4px 0 #1a1a1a'
+        borderTop: '2.5px solid #1a1a1a',
+        borderLeft: '2px solid #1a1a1a',
+        borderRight: '2px solid #1a1a1a',
+        boxShadow: 'inset 0 2px 0 #ffffff, 0 -4px 14px rgba(0,0,0,0.2)'
       }}
     >
-      {tabs.map((tab) => {
-        const Icon = tab.icon;
-        const active = activePage === tab.id;
-        return (
-          <motion.button
-            key={tab.id}
-            type="button"
-            whileTap={{ y: 2 }}
-            onClick={() => {
-              androidBridge.haptic('tick');
-              onSelect(tab.id);
-            }}
-            className="flex h-10 items-center justify-center gap-1.5 rounded-[2px] text-[11px] font-mono-tech font-bold uppercase cursor-pointer"
-            style={
-              active
-                ? {
-                    background: '#0044aa',
-                    color: '#ffffff',
-                    border: '2px solid #1a1a1a',
-                    boxShadow: 'inset 1.5px 1.5px 0 rgba(0,0,0,0.45)',
-                    transform: 'translateY(1px)'
-                  }
-                : {
-                    background: '#e2ddd5',
-                    color: '#1a1a1a',
-                    border: '2px solid #1a1a1a',
-                    boxShadow: 'inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #7a756e, 1.5px 1.5px 0 #1a1a1a'
-                  }
-            }
-          >
-            <Icon className="h-3.5 w-3.5" />
-            <span>{tab.label}</span>
-          </motion.button>
-        );
-      })}
+      <div className="grid flex-1 grid-cols-3 gap-1.5">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const active = activePage === tab.id;
+          return (
+            <motion.button
+              key={tab.id}
+              type="button"
+              whileTap={{ y: 1.5 }}
+              onClick={() => {
+                androidBridge.haptic('tick');
+                onSelect(tab.id);
+              }}
+              className="flex h-9 items-center justify-center gap-1.5 rounded-[2px] text-[11px] font-mono-tech font-bold uppercase cursor-pointer"
+              style={
+                active
+                  ? {
+                      background: '#0044aa',
+                      color: '#ffffff',
+                      border: '2px solid #1a1a1a',
+                      boxShadow: 'inset 1.5px 1.5px 0 rgba(0,0,0,0.45)',
+                      transform: 'translateY(1px)'
+                    }
+                  : {
+                      background: '#e2ddd5',
+                      color: '#1a1a1a',
+                      border: '2px solid #1a1a1a',
+                      boxShadow: 'inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #7a756e, 1.5px 1.5px 0 #1a1a1a'
+                    }
+              }
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{tab.label}</span>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {/* Mini 3.5" Floppy Drive Indicator */}
+      <div
+        className="flex h-9 shrink-0 flex-col items-center justify-center rounded-[2px] bg-[#e2ddd5] px-2"
+        style={{ border: '2px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+      >
+        <div className="h-1 w-6 rounded-full bg-[#1a1a1a]" />
+        <span className="mt-1 font-mono-tech text-[7px] font-bold text-[#1a1a1a]">3.5&quot;</span>
+      </div>
     </div>
   </nav>
 );
 
 /**
- * Illuminated Phosphor Green CRT Console Keycap Deck (GREEN)
+ * Flush Rack-Mount Phosphor Green CRT Console Key Deck (GREEN)
  */
 const PhosphorCrtDockNav = ({ tabs, activePage, onSelect }) => (
   <nav
-    className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
-    style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+    className="fixed bottom-0 inset-x-0 z-30 mx-auto max-w-md select-none"
+    style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
   >
     <div
-      className="grid grid-cols-3 gap-1.5 rounded-[8px] bg-[#041109] p-1.5"
+      className="flex items-center gap-2 rounded-t-[8px] bg-[#041109] px-2.5 py-2"
       style={{
-        border: '1.5px solid #1f5c3a',
-        boxShadow: '0 14px 32px rgba(0,0,0,0.88), inset 0 1px 0 rgba(0,255,102,0.35)'
+        borderTop: '2px solid #1f5c3a',
+        borderLeft: '1.5px solid #1f5c3a',
+        borderRight: '1.5px solid #1f5c3a',
+        boxShadow: '0 -10px 28px rgba(0,0,0,0.92), inset 0 1px 0 rgba(0,255,102,0.35)'
       }}
     >
-      {tabs.map((tab, i) => {
-        const Icon = tab.icon;
-        const active = activePage === tab.id;
-        return (
-          <motion.button
-            key={tab.id}
-            type="button"
-            whileTap={{ y: 2 }}
-            onClick={() => {
-              androidBridge.haptic('tick');
-              onSelect(tab.id);
-            }}
-            className="flex h-10 items-center justify-center gap-1.5 rounded-[4px] text-[11px] font-mono-tech font-bold uppercase cursor-pointer"
-            style={
-              active
-                ? {
-                    background: '#00ff66',
-                    color: '#031208',
-                    border: '1.5px solid #a7f3d0',
-                    boxShadow: '0 0 16px rgba(0, 255, 102, 0.55)'
-                  }
-                : {
-                    background: '#081f12',
-                    color: '#6ee7b7',
-                    border: '1px solid #1b4d31',
-                    boxShadow: 'inset 0 1px 0 rgba(0,255,102,0.18), 0 2px 0 #020804'
-                  }
-            }
-          >
-            <Icon className="h-3.5 w-3.5" />
-            <span>{`F${i + 1} ${tab.label}`}</span>
-          </motion.button>
-        );
-      })}
+      <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#1f5c3a] bg-[#0a2917]" />
+      <div className="grid flex-1 grid-cols-3 gap-1.5">
+        {tabs.map((tab, i) => {
+          const Icon = tab.icon;
+          const active = activePage === tab.id;
+          return (
+            <motion.button
+              key={tab.id}
+              type="button"
+              whileTap={{ y: 1.5 }}
+              onClick={() => {
+                androidBridge.haptic('tick');
+                onSelect(tab.id);
+              }}
+              className="flex h-9 items-center justify-center gap-1 rounded-[4px] text-[10px] font-mono-tech font-bold uppercase cursor-pointer"
+              style={
+                active
+                  ? {
+                      background: '#00ff66',
+                      color: '#031208',
+                      border: '1.5px solid #a7f3d0',
+                      boxShadow: '0 0 14px rgba(0, 255, 102, 0.55)'
+                    }
+                  : {
+                      background: '#081f12',
+                      color: '#6ee7b7',
+                      border: '1px solid #1b4d31',
+                      boxShadow: 'inset 0 1px 0 rgba(0,255,102,0.18), 0 2px 0 #020804'
+                    }
+              }
+            >
+              <Icon className="h-3 w-3" />
+              <span>{`F${i + 1} ${tab.label}`}</span>
+            </motion.button>
+          );
+        })}
+      </div>
+      <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#1f5c3a] bg-[#0a2917]" />
     </div>
   </nav>
 );

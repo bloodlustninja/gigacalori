@@ -24,6 +24,7 @@ import {
   DraggableGlassModule,
   FerrofluidButton,
   FluidSheet,
+  MacWindowHeader,
   PEANUTS_ASSETS,
   useThemeMode
 } from './FerrofluidPrimitives';
@@ -121,7 +122,22 @@ export const ForgeView = React.forwardRef(({
       className="flex flex-col gap-3.5 pb-32"
     >
       {/* Draggable Split Stage */}
-      <DraggableGlassModule className="p-5 flex flex-col gap-3.5">
+      <DraggableGlassModule className={isBeige || isGreen || isPurple ? 'overflow-hidden p-0' : 'p-5 flex flex-col gap-3.5'}>
+        {isBeige && <MacWindowHeader title={`FORGE // ${activeSplit}`} rightLabel={`${DAY_LABELS[selectedDayIdx]} · ${progressPct}%`} />}
+        {isGreen && (
+          <div className="flex items-center justify-between bg-[#041f0f] px-3.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase tracking-widest text-[#00ff66] border-b border-[#1f5c3a]">
+            <span>SYS_SCHED // {activeSplit}</span>
+            <span>{DAY_LABELS[selectedDayIdx]} · {progressPct}%</span>
+          </div>
+        )}
+        {isPurple && (
+          <div className="flex items-center justify-between bg-[#f4d3ee] px-3.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase tracking-widest text-[#1e1b4b] border-b-2 border-[#ec4899]">
+            <span>GBC_QUEST // {activeSplit}</span>
+            <span>{DAY_LABELS[selectedDayIdx]} · {progressPct}%</span>
+          </div>
+        )}
+
+        <div className={`${isBeige || isGreen || isPurple ? 'p-4 flex flex-col gap-3' : 'flex flex-col gap-3.5'}`}>
         <div className="flex items-center justify-between gap-2">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-secondary)' }}>
@@ -242,6 +258,7 @@ export const ForgeView = React.forwardRef(({
         <div className="text-[11px] text-center" style={{ color: 'var(--ink-tertiary)' }}>
           Tap selected day again to customize split
         </div>
+        </div>
       </DraggableGlassModule>
 
       {/* Checklist */}
@@ -313,42 +330,56 @@ export const ForgeView = React.forwardRef(({
                     aria-label={`Toggle ${ex.name}`}
                     className="relative flex h-8 w-8 shrink-0 items-center justify-center"
                   >
-                    <svg viewBox="0 0 36 36" className="h-full w-full overflow-visible">
-                      <motion.path
-                        fill={
-                          checked
-                            ? isSnoopy
-                              ? '#facc15'
-                              : isPurple
-                              ? '#ec4899'
-                              : isBeige
-                              ? '#0044aa'
-                              : isGreen
-                              ? '#00ff66'
-                              : 'var(--ferro-core)'
-                            : 'var(--pill-bg)'
-                        }
-                        stroke={
-                          isSnoopy
-                            ? '#18181b'
-                            : isBeige
-                            ? '#1a1a1a'
-                            : checked
-                            ? 'var(--accent)'
-                            : 'var(--ink-tertiary)'
-                        }
-                        strokeWidth={isSnoopy || isBeige ? '2.2' : '1.4'}
-                        initial={false}
-                        d="M18,5 C25,5 31,11 31,18 C31,25 25,31 18,31 C11,31 5,25 5,18 C5,11 11,5 18,5 Z"
-                        animate={{
-                          d: checked
-                            ? 'M18,2 L22,8 L29,6 L27,13 L34,18 L27,23 L29,30 L22,28 L18,34 L14,28 L7,30 L9,23 L2,18 L9,13 L7,6 L14,8 Z'
-                            : 'M18,5 C25,5 31,11 31,18 C31,25 25,31 18,31 C11,31 5,25 5,18 C5,11 11,5 18,5 Z'
+                    {isBeige ? (
+                      <div
+                        className="flex h-6 w-6 items-center justify-center rounded-[2px]"
+                        style={{
+                          background: checked ? '#0044aa' : '#ffffff',
+                          border: '2px solid #1a1a1a',
+                          boxShadow: checked ? 'inset 1px 1px 0 rgba(0,0,0,0.4)' : 'inset 1.5px 1.5px 0 #8a847b'
                         }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                      />
-                    </svg>
-                    {checked && <Check className="absolute h-3.5 w-3.5 stroke-[3]" style={{ color: isSnoopy ? '#18181b' : 'var(--accent)' }} />}
+                      >
+                        {checked && <Check className="h-4 w-4 stroke-[3] text-white" />}
+                      </div>
+                    ) : isGreen ? (
+                      <div
+                        className="flex h-6 w-6 items-center justify-center rounded-[4px]"
+                        style={{
+                          background: checked ? '#00ff66' : '#020804',
+                          border: '1.5px solid #1f5c3a',
+                          boxShadow: checked ? '0 0 10px rgba(0,255,102,0.5)' : 'none'
+                        }}
+                      >
+                        {checked && <Check className="h-4 w-4 stroke-[3] text-[#031208]" />}
+                      </div>
+                    ) : (
+                      <>
+                        <svg viewBox="0 0 36 36" className="h-full w-full overflow-visible">
+                          <motion.path
+                            fill={
+                              checked
+                                ? isSnoopy
+                                  ? '#facc15'
+                                  : isPurple
+                                  ? '#ec4899'
+                                  : 'var(--ferro-core)'
+                                : 'var(--pill-bg)'
+                            }
+                            stroke={isSnoopy ? '#18181b' : checked ? 'var(--accent)' : 'var(--ink-tertiary)'}
+                            strokeWidth={isSnoopy ? '2.2' : '1.4'}
+                            initial={false}
+                            d="M18,5 C25,5 31,11 31,18 C31,25 25,31 18,31 C11,31 5,25 5,18 C5,11 11,5 18,5 Z"
+                            animate={{
+                              d: checked
+                                ? 'M18,2 L22,8 L29,6 L27,13 L34,18 L27,23 L29,30 L22,28 L18,34 L14,28 L7,30 L9,23 L2,18 L9,13 L7,6 L14,8 Z'
+                                : 'M18,5 C25,5 31,11 31,18 C31,25 25,31 18,31 C11,31 5,25 5,18 C5,11 11,5 18,5 Z'
+                            }}
+                            transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+                          />
+                        </svg>
+                        {checked && <Check className="absolute h-3.5 w-3.5 stroke-[3]" style={{ color: isSnoopy ? '#18181b' : '#ffffff' }} />}
+                      </>
+                    )}
                   </motion.button>
 
                   <div className="min-w-0 flex-1">

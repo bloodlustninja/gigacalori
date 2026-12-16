@@ -8,6 +8,7 @@ import {
   FerrofluidSlider,
   FerrofluidToggle,
   FluidSheet,
+  MacWindowHeader,
   PEANUTS_ASSETS,
   useThemeMode
 } from './FerrofluidPrimitives';
@@ -43,6 +44,7 @@ export const PulseView = React.forwardRef(({
 }, ref) => {
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isPurple = theme === 'PURPLE';
   const isBeige = theme === 'BEIGE';
   const isGreen = theme === 'GREEN';
   const [sparkRange, setSparkRange] = useState('7D');
@@ -147,8 +149,23 @@ export const PulseView = React.forwardRef(({
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col gap-3.5 pb-32"
     >
-      {/* Draggable Liquid Glass Trend Card */}
-      <DraggableGlassModule className="p-5 flex flex-col gap-3.5">
+      {/* Draggable Telemetry Chart Stage */}
+      <DraggableGlassModule className={isBeige || isGreen || isPurple ? 'overflow-hidden p-0' : 'p-5 flex flex-col gap-3.5'}>
+        {isBeige && <MacWindowHeader title="GRAPHING.SYS" rightLabel={sparkRange} />}
+        {isGreen && (
+          <div className="flex items-center justify-between bg-[#041f0f] px-3.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase tracking-widest text-[#00ff66] border-b border-[#1f5c3a]">
+            <span>OSC_TREND // P31</span>
+            <span>RANGE: {sparkRange}</span>
+          </div>
+        )}
+        {isPurple && (
+          <div className="flex items-center justify-between bg-[#f4d3ee] px-3.5 py-1.5 text-[10px] font-mono-tech font-bold uppercase tracking-widest text-[#1e1b4b] border-b-2 border-[#ec4899]">
+            <span>POKEDEX // TELEMETRY</span>
+            <span>{sparkRange} LOG</span>
+          </div>
+        )}
+
+        <div className={`${isBeige || isGreen || isPurple ? 'p-4 flex flex-col gap-3' : 'flex flex-col gap-3.5'}`}>
         <div className="flex items-center justify-between">
           <div>
             <span className="text-[11px] font-medium" style={{ color: 'var(--ink-secondary)' }}>
@@ -207,10 +224,36 @@ export const PulseView = React.forwardRef(({
           </div>
         )}
 
+        <div
+          className={
+            isPurple
+              ? 'rounded-[10px] bg-[#161326] p-2 border-2 border-[#f4d3ee]/45'
+              : isBeige
+              ? 'rounded-[2px] bg-[#ffffff] p-2 border-2 border-[#1a1a1a]'
+              : isGreen
+              ? 'rounded-[4px] bg-[#020804] p-2 border border-[#1f5c3a]'
+              : ''
+          }
+          style={
+            isPurple
+              ? { boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.8)' }
+              : isBeige
+              ? { boxShadow: 'inset 2px 2px 0 #8a847b' }
+              : undefined
+          }
+        >
         <svg
           ref={svgRef}
           viewBox={`0 0 ${svgW} ${svgH}`}
-          className="w-full h-32 overflow-visible cursor-crosshair touch-none"
+          className={`w-full h-32 overflow-visible cursor-crosshair touch-none ${isPurple ? 'rounded-[3px] p-1' : ''}`}
+          style={
+            isPurple
+              ? {
+                  background: 'linear-gradient(155deg, #a6c912 0%, #8bac0f 100%)',
+                  border: '2px solid #0f380f'
+                }
+              : undefined
+          }
           onPointerMove={(e) => handleScrub(e.clientX)}
           onPointerDown={(e) => handleScrub(e.clientX)}
           onPointerLeave={() => setHoverIdx(null)}
@@ -229,13 +272,13 @@ export const PulseView = React.forwardRef(({
             </pattern>
           </defs>
 
-          <line x1="0" y1={targetY} x2={svgW} y2={targetY} stroke={isSnoopy || isBeige ? '#1a1a1a' : 'var(--ink-tertiary)'} strokeWidth={isSnoopy || isBeige ? '1.5' : '1'} strokeDasharray="4 4" />
-          <path d={areaPath} fill={isSnoopy ? 'url(#peanutsBenday)' : 'url(#glassCurveArea)'} />
+          <line x1="0" y1={targetY} x2={svgW} y2={targetY} stroke={isPurple ? '#0f380f' : isSnoopy || isBeige ? '#1a1a1a' : 'var(--ink-tertiary)'} strokeWidth={isSnoopy || isBeige || isPurple ? '1.5' : '1'} strokeDasharray="4 4" />
+          <path d={areaPath} fill={isPurple ? 'rgba(15, 56, 15, 0.16)' : isSnoopy ? 'url(#peanutsBenday)' : 'url(#glassCurveArea)'} />
           <motion.path
             d={linePath}
             fill="none"
-            stroke={isSnoopy || isBeige ? '#0044aa' : isGreen ? '#00ff66' : 'url(#glassCurveGrad)'}
-            strokeWidth={isSnoopy || isBeige ? '3.4' : '2.8'}
+            stroke={isPurple ? '#0f380f' : isSnoopy || isBeige ? '#0044aa' : isGreen ? '#00ff66' : 'url(#glassCurveGrad)'}
+            strokeWidth={isSnoopy || isBeige || isPurple ? '3.4' : '2.8'}
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
@@ -244,18 +287,19 @@ export const PulseView = React.forwardRef(({
 
           {activePoint && (
             <>
-              <line x1={activePoint.x} y1={0} x2={activePoint.x} y2={svgH} stroke="var(--accent)" strokeWidth="1" opacity="0.45" />
+              <line x1={activePoint.x} y1={0} x2={activePoint.x} y2={svgH} stroke={isPurple ? '#0f380f' : 'var(--accent)'} strokeWidth="1" opacity="0.55" />
               <circle
                 cx={activePoint.x}
                 cy={activePoint.y}
                 r="6"
-                fill={isSnoopy ? '#facc15' : 'var(--ferro-core)'}
-                stroke={isSnoopy ? '#18181b' : 'var(--accent)'}
+                fill={isPurple ? '#0f380f' : isSnoopy ? '#facc15' : 'var(--ferro-core)'}
+                stroke={isPurple ? '#a6c912' : isSnoopy ? '#18181b' : 'var(--accent)'}
                 strokeWidth="2.5"
               />
             </>
           )}
         </svg>
+        </div>
 
         <div className="flex items-center justify-between gap-1.5 pt-1">
           {sparkData.slice(-14).map((d) => {
@@ -289,10 +333,13 @@ export const PulseView = React.forwardRef(({
             ))}
           </div>
         )}
+        </div>
       </DraggableGlassModule>
 
       {/* Calibration */}
-      <DraggableGlassModule className="p-5 flex flex-col gap-3.5">
+      <DraggableGlassModule className={isBeige ? 'overflow-hidden p-0' : 'p-5 flex flex-col gap-3.5'}>
+        {isBeige && <MacWindowHeader title="CONTROL PANEL" rightLabel={`${target} KCAL`} />}
+        <div className={`${isBeige ? 'p-4 flex flex-col gap-3' : 'flex flex-col gap-3.5'}`}>
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--ink-secondary)' }}>
             <Sliders className="h-3.5 w-3.5" />
@@ -331,6 +378,7 @@ export const PulseView = React.forwardRef(({
             {calSaved ? 'Calibration Saved ✓' : 'Apply Calibration'}
           </FerrofluidButton>
         </form>
+        </div>
       </DraggableGlassModule>
 
       {/* Rolling Archive */}

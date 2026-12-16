@@ -411,74 +411,121 @@ export default function App() {
         { id: 'TELEMETRY', label: 'Pulse', icon: Activity }
       ];
 
+  const isGlass = theme === 'GLASS';
+
   return (
     <ThemeContext.Provider value={theme}>
       <MotionConfig reducedMotion="user">
         <div className="relative min-h-screen w-full overflow-x-hidden">
           <LiquidMeshBackdrop />
 
-          {/* Clean Spacious Theme-Reactive Header */}
-          <div className="relative z-10 mx-auto max-w-md px-4 pt-4">
+          {/* Theme-Authentic Top Chrome Architecture */}
+          {isBeige ? (
+            /* 1984 Classic Macintosh Global Top Menu Bar */
             <header
-              className={`mb-3.5 flex items-center justify-between ${
-                isSnoopy
-                  ? 'pb-2.5 border-b-2 border-[#1d1b18]'
-                  : isBeige
-                  ? 'pb-2.5 border-b-2 border-[#1a1a1a]'
-                  : isGreen
-                  ? 'pb-2 border-b border-[#1f5c3a]'
-                  : isPurple
-                  ? 'pb-2 border-b border-[#f4d3ee]/35'
-                  : ''
-              }`}
+              className="sticky top-0 z-30 mx-auto max-w-md bg-[#ffffff] text-[#1a1a1a] px-3 py-1.5 flex items-center justify-between"
+              style={{ borderBottom: '2px solid #1a1a1a', boxShadow: '0 2px 0 rgba(26,26,26,0.12)' }}
             >
-              <div>
-                <div
-                  className="flex items-center gap-1.5 text-[10px] font-mono-tech font-bold tracking-wider uppercase"
-                  style={{ color: 'var(--ink-secondary)' }}
-                >
-                  {(isPurple || isBeige || isGreen) && (
-                    <motion.span
-                      animate={{ opacity: [1, 0.35, 1] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                      className="h-2 w-2 rounded-full"
-                      style={{
-                        background: isPurple ? '#ec4899' : isBeige ? '#00a36c' : '#00ff66',
-                        boxShadow: `0 0 8px ${isPurple ? '#ec4899' : isBeige ? '#00a36c' : '#00ff66'}`
-                      }}
-                    />
-                  )}
-                  <span>
-                    {isSnoopy
-                      ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}`
-                      : isPurple
-                      ? `ATOMIC_GLASS · PCB_REV.2 · ${todayLabel}`
-                      : isBeige
-                      ? `SYS 6.0 · MAC_BEIGE · ${todayLabel}`
-                      : isGreen
-                      ? `CRT_TERM // PHOSPHOR · ${todayLabel}`
-                      : todayLabel}
-                  </span>
+              <div className="flex items-center gap-2 text-[11px] font-mono-tech font-bold min-w-0">
+                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] bg-[#0044aa]">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <rect x="1" y="1" width="8" height="8" fill="#ffffff" />
+                    <rect x="2.5" y="2.5" width="5" height="3.5" fill="#0044aa" />
+                    <rect x="4" y="7" width="2" height="1" fill="#1a1a1a" />
+                  </svg>
+                </span>
+                <h1 className="text-[12px] font-extrabold tracking-tight leading-none shrink-0">GigaCalori</h1>
+                <div className="flex items-center gap-0.5 border-l border-[#1a1a1a]/30 pl-1.5 min-w-0">
+                  {dockTabs.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => navigateTo(t.id)}
+                      className="px-1.5 py-0.5 text-[9.5px] rounded-[2px] uppercase cursor-pointer"
+                      style={page === t.id ? { background: '#0044aa', color: '#fff' } : { color: '#383632' }}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
                 </div>
-                <h1 className="text-[26px] font-extrabold tracking-tight leading-none mt-0.5">
-                  {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
-                </h1>
               </div>
 
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.9 }}
                 onClick={() => {
                   androidBridge.haptic('tick');
                   setShowThemeModal(true);
                 }}
                 aria-label="Switch Theme"
-                className="liquid-glass flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
+                className="flex h-6 items-center gap-1.5 rounded-[2px] bg-[#e2ddd5] px-2 text-[10px] font-mono-tech font-bold text-[#1a1a1a] cursor-pointer"
+                style={{ border: '1.5px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
               >
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
-                <span>{currentThemeObj.name.split(' ')[0]}</span>
-              </motion.button>
+                <span className="h-2 w-2 rounded-[1px]" style={{ background: currentThemeObj.accent }} />
+                <span>{currentThemeObj.name.split(' ')[0]} ▼</span>
+              </button>
             </header>
+          ) : (
+            <div className="relative z-10 mx-auto max-w-md px-4 pt-3.5">
+              <header
+                className={`mb-3 flex items-center justify-between ${
+                  isSnoopy
+                    ? 'pb-2.5 border-b-2 border-[#1d1b18]'
+                    : isGreen
+                    ? 'rounded-[6px] bg-[#041109]/90 px-3 py-2 border border-[#1f5c3a]'
+                    : isPurple
+                    ? 'rounded-[12px] bg-[#2e1065]/55 px-3 py-2 border border-[#f4d3ee]/40'
+                    : 'pb-1'
+                }`}
+              >
+                <div>
+                  <div
+                    className="flex items-center gap-1.5 text-[10px] font-mono-tech font-bold tracking-wider uppercase"
+                    style={{ color: 'var(--ink-secondary)' }}
+                  >
+                    {(isPurple || isGreen || isGlass) && (
+                      <motion.span
+                        animate={{ opacity: [1, 0.35, 1] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                        className="h-2 w-2 rounded-full"
+                        style={{
+                          background: isPurple ? '#ec4899' : isGreen ? '#00ff66' : '#ff2a4b',
+                          boxShadow: `0 0 8px ${isPurple ? '#ec4899' : isGreen ? '#00ff66' : '#ff2a4b'}`
+                        }}
+                      />
+                    )}
+                    <span>
+                      {isSnoopy
+                        ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}`
+                        : isPurple
+                        ? `DMG-COLOR · PCB_REV.2`
+                        : isGreen
+                        ? `TTY0 // P31 // ${todayLabel}`
+                        : `REC · NOTHING_OS · ${todayLabel}`}
+                    </span>
+                  </div>
+                  <h1 className="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">
+                    {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
+                  </h1>
+                </div>
+
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => {
+                    androidBridge.haptic('tick');
+                    setShowThemeModal(true);
+                  }}
+                  aria-label="Switch Theme"
+                  className="liquid-glass flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
+                  <span>{currentThemeObj.name.split(' ')[0]}</span>
+                </motion.button>
+              </header>
+            </div>
+          )}
+
+          <div className={`relative z-10 mx-auto max-w-md px-4 ${isBeige ? 'pt-3' : ''}`}>
 
           {/* Main View */}
           <AnimatePresence mode="popLayout" custom={direction}>

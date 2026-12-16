@@ -263,6 +263,25 @@
   border-radius: 3px !important;
 }
 
+.mac-pinstripes {
+  background-image: repeating-linear-gradient(
+    180deg,
+    #1a1a1a 0px,
+    #1a1a1a 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.mac-notepad-lines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 23px,
+    rgba(0, 68, 170, 0.14) 24px
+  );
+}
+
 /* 3. PHOSPHOR GREEN CRT // ORIGINAL HARDWARE DECK -> Recessed Smoked Glass + Phosphor Bloom */
 [data-theme="GREEN"] body {
   font-family: var(--font-mono);
