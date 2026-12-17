@@ -15,6 +15,43 @@ import charlieBrownImg from '../assets/peanuts/charlie_brown.png';
 import lucyImg from '../assets/peanuts/lucy.png';
 import linusImg from '../assets/peanuts/linus.png';
 import woodstockImg from '../assets/peanuts/woodstock.png';
+import {
+  DarkroomBackdrop,
+  PolaroidCameraHero,
+  DarkroomBeakers,
+  PolaroidFilmStripNav
+} from './themes/DarkroomPrimitives';
+import {
+  NixieBackdrop,
+  NixieValveHero,
+  NixieManifoldBars,
+  NixieBrassSwitchNav
+} from './themes/NixiePrimitives';
+import {
+  ReceiptBackdrop,
+  ReceiptSlipHero,
+  ReceiptMacroTable,
+  ReceiptSerratedTear,
+  ReceiptPunchDockNav
+} from './themes/ReceiptPrimitives';
+import {
+  GhibliWatercolorBackdrop,
+  GhibliJournalHero,
+  GhibliBotanicalMacros,
+  GhibliRibbonNav
+} from './themes/GhibliPrimitives';
+
+export {
+  PolaroidCameraHero,
+  DarkroomBeakers,
+  NixieValveHero,
+  NixieManifoldBars,
+  ReceiptSlipHero,
+  ReceiptMacroTable,
+  ReceiptSerratedTear,
+  GhibliJournalHero,
+  GhibliBotanicalMacros
+};
 
 export const PEANUTS_ASSETS = {
   snoopyDoghouseImg,
@@ -582,13 +619,15 @@ const PeanutsSkyBackdrop = () => (
   </div>
 );
 
-// Theme-Reactive Living Backdrop (Snoopy Sunday Sky vs Nothing Glass Mercury)
+// Theme-Reactive Living Backdrop Across All 6 Physical Worlds
 export const LiquidMeshBackdrop = () => {
   const theme = useThemeMode();
 
-  if (theme === 'SNOOPY') {
-    return <PeanutsSkyBackdrop />;
-  }
+  if (theme === 'SNOOPY') return <PeanutsSkyBackdrop />;
+  if (theme === 'POLAROID') return <DarkroomBackdrop />;
+  if (theme === 'NIXIE') return <NixieBackdrop />;
+  if (theme === 'RECEIPT') return <ReceiptBackdrop />;
+  if (theme === 'GHIBLI') return <GhibliWatercolorBackdrop />;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -1331,6 +1370,10 @@ const PeanutsComicStripNav = ({ tabs, activePage, onSelect }) => {
 export const FerrofluidTestTubeNav = (props) => {
   const theme = useThemeMode();
   if (theme === 'SNOOPY') return <PeanutsComicStripNav {...props} />;
+  if (theme === 'POLAROID') return <PolaroidFilmStripNav {...props} />;
+  if (theme === 'NIXIE') return <NixieBrassSwitchNav {...props} />;
+  if (theme === 'RECEIPT') return <ReceiptPunchDockNav {...props} />;
+  if (theme === 'GHIBLI') return <GhibliRibbonNav {...props} />;
   return <FerrofluidTestTubeNavCanvas {...props} />;
 };
 
@@ -1716,6 +1759,45 @@ export const FerrofluidButton = (props) => {
     );
   }
 
+  if (theme === 'POLAROID' || theme === 'NIXIE' || theme === 'RECEIPT' || theme === 'GHIBLI') {
+    const styles =
+      theme === 'POLAROID'
+        ? {
+            cls: 'rounded-[6px] font-mono-tech uppercase',
+            style: { background: '#dc2626', color: '#fff', border: '1.5px solid #fca5a5', boxShadow: '0 3px 0 #7f1d1d' }
+          }
+        : theme === 'NIXIE'
+        ? {
+            cls: 'rounded-[8px] font-mono-tech uppercase',
+            style: { background: 'linear-gradient(180deg, #fb923c, #ea580c)', color: '#1c0d04', border: '1.5px solid #fde68a', boxShadow: '0 3px 0 #7c2d12' }
+          }
+        : theme === 'RECEIPT'
+        ? {
+            cls: 'rounded-[3px] font-mono-tech uppercase',
+            style: { background: '#18181b', color: '#faf9f5', border: '1.5px solid #18181b' }
+          }
+        : {
+            cls: 'rounded-full',
+            style: { background: '#c96a42', color: '#faf6ec', border: '1.5px solid #3c362c', boxShadow: '2px 2px 0 #3c362c' }
+          };
+
+    return (
+      <motion.button
+        type={type}
+        aria-label={ariaLabel}
+        whileTap={{ y: 2 }}
+        onClick={(e) => {
+          androidBridge.haptic('confirm');
+          onClick?.(e);
+        }}
+        className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold tracking-wide cursor-pointer select-none ${styles.cls} ${className}`}
+        style={styles.style}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+
   return <FerrofluidButtonMagnet {...props} />;
 };
 
@@ -1898,6 +1980,8 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
 
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isReceipt = theme === 'RECEIPT';
+  const isGhibli = theme === 'GHIBLI';
 
   return (
     <div className="flex flex-col gap-2 select-none">
@@ -1925,10 +2009,10 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
         className="relative h-6 w-full flex items-center cursor-pointer touch-none"
       >
         <div
-          className="h-2.5 w-full overflow-hidden rounded-full"
+          className={`h-2.5 w-full overflow-hidden ${isReceipt ? 'rounded-[2px]' : 'rounded-full'}`}
           style={{
             background: 'var(--pill-bg)',
-            border: isSnoopy ? '1.5px solid #18181b' : undefined
+            border: isSnoopy || isReceipt || isGhibli ? '1.5px solid var(--ink)' : undefined
           }}
         >
           <motion.div
@@ -1936,7 +2020,11 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
             className="h-full"
             style={{
-              background: isSnoopy ? '#facc15' : 'linear-gradient(90deg, var(--accent), var(--secondary))'
+              background: isSnoopy
+                ? '#facc15'
+                : isReceipt
+                ? '#18181b'
+                : 'linear-gradient(90deg, var(--accent), var(--secondary))'
             }}
           />
         </div>
@@ -1947,13 +2035,21 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
             scale: dragging ? 1.2 : 1
           }}
           transition={{ type: 'spring', stiffness: 450, damping: 24 }}
-          className="pointer-events-none absolute flex h-[22px] w-[22px] items-center justify-center rounded-full"
+          className={`pointer-events-none absolute flex h-[22px] w-[22px] items-center justify-center ${
+            isReceipt ? 'rounded-[2px]' : 'rounded-full'
+          }`}
           style={
             isSnoopy
               ? {
                   background: '#e11d48',
                   border: '2px solid #18181b',
                   boxShadow: '2px 2px 0 #18181b'
+                }
+              : isReceipt || isGhibli
+              ? {
+                  background: 'var(--accent)',
+                  border: '2px solid var(--ink)',
+                  boxShadow: '1.5px 1.5px 0 var(--ink)'
                 }
               : {
                   background: 'radial-gradient(circle at 32% 28%, var(--ferro-rim), var(--ferro-core) 70%)',
@@ -1963,7 +2059,7 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
         >
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ background: isSnoopy ? '#fffdf5' : 'var(--accent)' }}
+            style={{ background: isSnoopy || isGhibli ? '#fffdf5' : 'var(--accent)' }}
           />
         </motion.div>
       </div>
@@ -1972,19 +2068,23 @@ export const FerrofluidSlider = ({ min, max, step = 1, value, onChange, label, u
 };
 
 /**
- * Crisp Liquid Glass Segmented Toggle (adapts into Peanuts Yellow Stamp in SNOOPY mode)
+ * Crisp Theme-Adaptive Segmented Toggle
  */
 export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-toggle' }) => {
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isReceipt = theme === 'RECEIPT';
+  const isGhibli = theme === 'GHIBLI';
+  const isNixie = theme === 'NIXIE';
+  const isPolaroid = theme === 'POLAROID';
 
   return (
     <div
-      className="relative grid rounded-full p-1"
+      className={`relative grid p-1 ${isReceipt ? 'rounded-[4px]' : 'rounded-full'}`}
       style={{
         gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
         background: 'var(--pill-bg)',
-        border: isSnoopy ? '2px solid #18181b' : undefined
+        border: isSnoopy || isReceipt || isGhibli ? '1.5px solid var(--ink)' : isNixie ? '1.5px solid #92400e' : undefined
       }}
     >
       {options.map((opt) => {
@@ -1999,14 +2099,14 @@ export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-t
             }}
             className="relative py-1.5 text-xs font-mono-tech font-bold tracking-tight"
             style={{
-              color: active ? (isSnoopy ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)'
+              color: active ? (isSnoopy || isNixie ? '#18181b' : '#faf9f5') : 'var(--ink-secondary)'
             }}
           >
             {active && (
               <motion.div
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                className="absolute inset-0 rounded-full"
+                className={`absolute inset-0 ${isReceipt ? 'rounded-[2px]' : 'rounded-full'}`}
                 style={
                   isSnoopy
                     ? {
@@ -2014,6 +2114,14 @@ export const FerrofluidToggle = ({ options, value, onChange, layoutId = 'ferro-t
                         border: '2px solid #18181b',
                         boxShadow: '1.5px 1.5px 0 #18181b'
                       }
+                    : isPolaroid
+                    ? { background: '#dc2626', boxShadow: '0 0 10px rgba(220,38,38,0.55)' }
+                    : isNixie
+                    ? { background: 'linear-gradient(180deg, #fb923c, #ea580c)', border: '1px solid #fde68a' }
+                    : isReceipt
+                    ? { background: '#18181b' }
+                    : isGhibli
+                    ? { background: '#4a7c59', border: '1.5px solid #2d3b2d' }
                     : {
                         background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)',
                         boxShadow: '0 4px 12px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.28)'

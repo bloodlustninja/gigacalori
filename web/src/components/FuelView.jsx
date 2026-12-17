@@ -13,28 +13,63 @@ import {
   MicroFerroBead,
   FerrofluidButton,
   DraggableGlassModule,
+  PolaroidCameraHero,
+  DarkroomBeakers,
+  NixieValveHero,
+  NixieManifoldBars,
+  ReceiptSlipHero,
+  ReceiptMacroTable,
+  ReceiptSerratedTear,
+  GhibliJournalHero,
+  GhibliBotanicalMacros,
   AnimatedNumber,
   PEANUTS_ASSETS,
   useThemeMode
 } from './FerrofluidPrimitives';
 import { previewFoodInput, androidBridge } from '../engine/nutritionEngine';
 
-// Swipeable Meal Row (Unified Comic Ledger in SNOOPY, Liquid Glass Pill Cards in GLASS)
-const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }, ref) => {
+// Swipeable Theme-Aware Meal Row
+const LiquidMealRow = React.forwardRef(({ item, index, onDelete, variant = 'card' }, ref) => {
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-140, 0], [compactComic ? 0 : -3, 0]);
+  const rotate = useTransform(x, [-140, 0], [variant === 'card' ? -3 : 0, 0]);
   const deleteOpacity = useTransform(x, [-110, -25, 0], [1, 0.35, 0]);
-  const radiusCls = compactComic ? '' : 'rounded-[18px]';
+
+  const isInline = variant !== 'card' && variant !== 'polaroid';
+  const radiusCls = variant === 'card' ? 'rounded-[18px]' : variant === 'polaroid' ? 'rounded-[4px]' : '';
+
+  const rowBg =
+    variant === 'receipt'
+      ? '#faf9f5'
+      : variant === 'polaroid'
+      ? '#f6f3ec'
+      : variant === 'nixie'
+      ? '#16110e'
+      : variant === 'ghibli'
+      ? '#faf6ec'
+      : 'var(--glass-bg)';
 
   return (
     <motion.div
       ref={ref}
       layout
-      initial={{ opacity: 0, y: 10, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={
+        variant === 'polaroid'
+          ? { opacity: 0.5, y: -10, filter: 'brightness(0.45) sepia(0.55)' }
+          : { opacity: 0, y: 10, scale: 0.98 }
+      }
+      animate={
+        variant === 'polaroid'
+          ? { opacity: 1, y: 0, filter: 'brightness(1) sepia(0)' }
+          : { opacity: 1, y: 0, scale: 1 }
+      }
       exit={{ opacity: 0, x: -160, scale: 0.95, transition: { duration: 0.2 } }}
-      transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+      transition={{ duration: variant === 'polaroid' ? 0.85 : 0.24, type: variant === 'polaroid' ? 'tween' : 'spring', stiffness: 320, damping: 26 }}
       className={`relative overflow-hidden ${radiusCls}`}
+      style={
+        variant === 'polaroid'
+          ? { border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 8px 16px rgba(0,0,0,0.45)' }
+          : undefined
+      }
     >
       <motion.div
         style={{ opacity: deleteOpacity, background: 'var(--alert)', color: '#fff' }}
@@ -53,7 +88,8 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }
           x,
           rotate,
           touchAction: 'pan-y',
-          background: compactComic ? 'var(--glass-bg)' : undefined
+          background: variant === 'card' ? undefined : rowBg,
+          color: variant === 'polaroid' ? '#18181b' : undefined
         }}
         onDragEnd={(_, info) => {
           if (info.offset.x < -75 || info.velocity.x < -420) {
@@ -64,36 +100,59 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }
           }
         }}
         className={
-          compactComic
-            ? 'relative z-10 flex items-center justify-between gap-2.5 px-3.5 py-2 cursor-grab active:cursor-grabbing'
-            : 'liquid-glass relative z-10 flex items-center justify-between gap-3 rounded-[18px] px-4 py-2.5 cursor-grab active:cursor-grabbing'
+          variant === 'card'
+            ? 'liquid-glass relative z-10 flex items-center justify-between gap-3 rounded-[18px] px-4 py-2.5 cursor-grab active:cursor-grabbing'
+            : `relative z-10 flex items-center justify-between gap-2.5 px-3.5 ${
+                variant === 'polaroid' ? 'py-2.5 border-b-[4px] border-[#e7e2d8]' : 'py-2'
+              } cursor-grab active:cursor-grabbing`
         }
       >
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="truncate text-sm font-semibold tracking-tight">{item.name}</span>
-            {item.source && (
-              <span
-                className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-mono-tech font-bold"
-                style={{ background: 'var(--pill-bg)', color: 'var(--accent)' }}
-              >
-                {item.source}
-              </span>
-            )}
-          </div>
-          <div className="mt-0.5 flex items-center gap-2 text-[11px] font-mono-tech" style={{ color: 'var(--ink-secondary)' }}>
-            <span>{Math.round(item.p || 0)}P</span>
-            <span>·</span>
-            <span>{Math.round(item.c || 0)}C</span>
-            <span>·</span>
-            <span>{Math.round(item.f || 0)}F</span>
+        <div className="min-w-0 flex-1 flex items-center gap-2">
+          {variant === 'receipt' && (
+            <span className="shrink-0 font-mono-tech text-[10px] font-bold text-zinc-500">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          )}
+          {variant === 'nixie' && (
+            <span className="shrink-0 rounded-sm border border-amber-700/60 bg-amber-950/70 px-1.5 py-0.5 font-mono-tech text-[9px] font-bold text-amber-300">
+              V{String(index + 1).padStart(2, '0')}
+            </span>
+          )}
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="truncate text-sm font-semibold tracking-tight">{item.name}</span>
+              {item.source && variant !== 'receipt' && (
+                <span
+                  className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-mono-tech font-bold"
+                  style={{
+                    background: variant === 'polaroid' ? '#e7e2d8' : 'var(--pill-bg)',
+                    color: variant === 'polaroid' ? '#dc2626' : 'var(--accent)'
+                  }}
+                >
+                  {item.source}
+                </span>
+              )}
+            </div>
+            <div
+              className="mt-0.5 flex items-center gap-2 text-[11px] font-mono-tech"
+              style={{ color: variant === 'polaroid' ? '#52525b' : 'var(--ink-secondary)' }}
+            >
+              <span>{Math.round(item.p || 0)}P</span>
+              <span>·</span>
+              <span>{Math.round(item.c || 0)}C</span>
+              <span>·</span>
+              <span>{Math.round(item.f || 0)}F</span>
+            </div>
           </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <div className="text-right font-mono-tech">
             <AnimatedNumber value={item.kcal} className="text-base font-bold" />
-            <div className="text-[10px] font-medium" style={{ color: 'var(--ink-tertiary)' }}>kcal</div>
+            <div className="text-[10px] font-medium" style={{ color: variant === 'polaroid' ? '#71717a' : 'var(--ink-tertiary)' }}>
+              kcal
+            </div>
           </div>
           <button
             type="button"
@@ -104,7 +163,7 @@ const LiquidMealRow = React.forwardRef(({ item, onDelete, compactComic = false }
             }}
             aria-label={`Remove ${item.name}`}
             className="flex h-7 w-7 items-center justify-center rounded-full opacity-65 hover:opacity-100"
-            style={{ background: 'var(--pill-bg)' }}
+            style={{ background: variant === 'polaroid' ? '#e4e4e7' : 'var(--pill-bg)' }}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -132,6 +191,10 @@ export const FuelView = React.forwardRef(({
 }, ref) => {
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isPolaroid = theme === 'POLAROID';
+  const isNixie = theme === 'NIXIE';
+  const isReceipt = theme === 'RECEIPT';
+  const isGhibli = theme === 'GHIBLI';
 
   const [input, setInput] = useState('');
   const [multiplier, setMultiplier] = useState(1);
@@ -210,17 +273,22 @@ export const FuelView = React.forwardRef(({
     { label: 'Fats', grams: Math.round(macros.f), goal: macroGoals.f, color: 'var(--warm)' }
   ];
 
-  const renderComposer = () => (
-    <section className="liquid-glass rounded-[24px] p-3.5 flex flex-col gap-2.5">
+  const renderComposer = ({
+    btnLabel = 'Log',
+    placeholder = '200g chicken + 150g rice...',
+    wrapCls = 'liquid-glass rounded-[24px] p-3.5',
+    wrapStyle
+  } = {}) => (
+    <section className={`${wrapCls} flex flex-col gap-2.5`} style={wrapStyle}>
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <div className="relative flex-1 flex items-center">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="200g chicken + 150g rice..."
-            className="w-full rounded-full px-3.5 py-2 text-sm font-medium outline-none"
-            style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
+            placeholder={placeholder}
+            className={`w-full px-3.5 py-2 text-sm font-medium outline-none ${isReceipt ? 'rounded-[3px] border border-zinc-400' : 'rounded-full'}`}
+            style={{ background: isReceipt ? '#f2f0e8' : 'var(--pill-bg)', color: 'var(--ink)' }}
           />
           {isOnlineFetching && (
             <Loader2 className="absolute right-3 top-2.5 h-4 w-4 animate-spin" style={{ color: 'var(--secondary)' }} />
@@ -234,7 +302,7 @@ export const FuelView = React.forwardRef(({
             onVoiceLog();
           }}
           aria-label="Voice Log"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full active:translate-y-[1.5px]"
+          className={`flex h-9 w-9 shrink-0 items-center justify-center active:translate-y-[1.5px] ${isReceipt ? 'rounded-[3px] border border-zinc-400' : 'rounded-full'}`}
           style={{
             background: isListening ? 'var(--alert)' : 'var(--pill-bg)',
             color: isListening ? '#fff' : 'var(--ink)'
@@ -245,7 +313,7 @@ export const FuelView = React.forwardRef(({
 
         <FerrofluidButton type="submit">
           <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
-          Log
+          {btnLabel}
         </FerrofluidButton>
       </form>
 
@@ -294,7 +362,7 @@ export const FuelView = React.forwardRef(({
       </AnimatePresence>
 
       <div className="mask-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-5">
-        <div className="flex items-center gap-0.5 rounded-full p-0.5 shrink-0" style={{ background: 'var(--pill-bg)' }}>
+        <div className={`flex items-center gap-0.5 p-0.5 shrink-0 ${isReceipt ? 'rounded-[3px]' : 'rounded-full'}`} style={{ background: 'var(--pill-bg)' }}>
           {[0.5, 1, 1.5, 2].map((m) => (
             <button
               key={m}
@@ -303,7 +371,7 @@ export const FuelView = React.forwardRef(({
                 androidBridge.haptic('tick');
                 setMultiplier(m);
               }}
-              className="rounded-full px-2 py-0.5 text-[10px] font-mono-tech font-bold"
+              className={`px-2 py-0.5 text-[10px] font-mono-tech font-bold ${isReceipt ? 'rounded-[2px]' : 'rounded-full'}`}
               style={{
                 background: multiplier === m ? 'var(--ferro-core)' : 'transparent',
                 color: multiplier === m ? '#f8fafc' : 'var(--ink-secondary)'
@@ -320,7 +388,7 @@ export const FuelView = React.forwardRef(({
             androidBridge.haptic('tick');
             setShowBurnBar((v) => !v);
           }}
-          className="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold active:translate-y-[1px]"
+          className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold active:translate-y-[1px] ${isReceipt ? 'rounded-[3px]' : 'rounded-full'}`}
           style={{ background: 'var(--pill-bg)', color: 'var(--warm)' }}
         >
           <Flame className="h-3 w-3" />
@@ -332,7 +400,7 @@ export const FuelView = React.forwardRef(({
             key={item}
             type="button"
             onClick={() => submitFood(item)}
-            className="shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium active:translate-y-[1px]"
+            className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium active:translate-y-[1px] ${isReceipt ? 'rounded-[3px]' : 'rounded-full'}`}
             style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
           >
             <ArrowUpRight className="h-3 w-3 opacity-60" />
@@ -398,10 +466,178 @@ export const FuelView = React.forwardRef(({
       animate="center"
       exit="exit"
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col gap-3 pb-36"
+      className={`flex flex-col pb-36 ${isReceipt ? 'gap-0' : 'gap-3'}`}
     >
-      {!isSnoopy ? (
-        /* NOTHING GLASS OS -> 3D Ferrofluid Orb + Asymmetric 1-Tall + 2-Stacked Bento Grid */
+      {/* 1. POLAROID SX-70 / DARKROOM LAB */}
+      {isPolaroid && (
+        <>
+          <PolaroidCameraHero
+            remaining={remaining}
+            consumed={consumed}
+            burned={burned}
+            target={target}
+            goal={goal}
+            ratio={ratio}
+            isOver={isOver}
+            impulseKey={impulseKey}
+            AnimatedNumber={AnimatedNumber}
+          />
+          <DarkroomBeakers macroCards={macroCards} AnimatedNumber={AnimatedNumber} />
+          {renderComposer({ btnLabel: 'Snap' })}
+          <section className="flex flex-col gap-2">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-xs font-mono-tech font-bold uppercase tracking-wider text-amber-200">
+                CONTACT SHEET ({intakeUnits.length})
+              </span>
+              <span className="text-[11px] text-red-200/70">Swipe left to discard film</span>
+            </div>
+            <AnimatePresence mode="popLayout">
+              {intakeUnits.length === 0 ? (
+                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="liquid-glass p-6 text-center text-xs text-amber-100/75">
+                  No frames exposed yet. Snap an entry above.
+                </motion.div>
+              ) : (
+                intakeUnits.map((item, idx) => (
+                  <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="polaroid" />
+                ))
+              )}
+            </AnimatePresence>
+          </section>
+        </>
+      )}
+
+      {/* 2. NIXIE TUBE & BRASS VALVE COUNTER */}
+      {isNixie && (
+        <>
+          <NixieValveHero
+            remaining={remaining}
+            consumed={consumed}
+            burned={burned}
+            target={target}
+            goal={goal}
+            ratio={ratio}
+            isOver={isOver}
+          />
+          <NixieManifoldBars macroCards={macroCards} AnimatedNumber={AnimatedNumber} />
+          {renderComposer({ btnLabel: 'Fire' })}
+          <section className="liquid-glass overflow-hidden">
+            <div className="flex items-center justify-between bg-[#261b14] px-3.5 py-2 border-b border-amber-700/50 text-[10px] font-mono-tech font-bold uppercase tracking-wider text-amber-300">
+              <span>VALVE LOG ({intakeUnits.length})</span>
+              <span>SWIPE TO PURGE</span>
+            </div>
+            <AnimatePresence mode="popLayout">
+              {intakeUnits.length === 0 ? (
+                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 text-center text-xs font-mono-tech text-amber-200/75">
+                  CHAMBERS EMPTY · LOG INTAKE TO FIRE VALVES
+                </motion.div>
+              ) : (
+                <div className="divide-y divide-amber-800/40">
+                  {intakeUnits.map((item, idx) => (
+                    <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="nixie" />
+                  ))}
+                </div>
+              )}
+            </AnimatePresence>
+          </section>
+        </>
+      )}
+
+      {/* 3. JAPANESE KONBINI / THERMAL POS RECEIPT ROLL */}
+      {isReceipt && (
+        <>
+          <ReceiptSlipHero
+            remaining={remaining}
+            consumed={consumed}
+            burned={burned}
+            target={target}
+            goal={goal}
+            ratio={ratio}
+            isOver={isOver}
+            AnimatedNumber={AnimatedNumber}
+          />
+          <ReceiptMacroTable macroCards={macroCards} AnimatedNumber={AnimatedNumber} />
+          {renderComposer({
+            btnLabel: 'Print',
+            wrapCls: 'bg-[#faf9f5] px-4 py-3',
+            wrapStyle: {
+              borderLeft: '1px solid rgba(24,24,27,0.12)',
+              borderRight: '1px solid rgba(24,24,27,0.12)',
+              borderBottom: '1px dashed #a1a1aa'
+            }
+          })}
+          <section
+            className="bg-[#faf9f5] font-mono-tech text-[#18181b]"
+            style={{
+              borderLeft: '1px solid rgba(24,24,27,0.12)',
+              borderRight: '1px solid rgba(24,24,27,0.12)'
+            }}
+          >
+            <div className="flex items-center justify-between px-4 py-2 text-[10px] font-bold uppercase text-zinc-500">
+              <span>#  ITEMIZED ORDER ({intakeUnits.length})</span>
+              <span>SWIPE &lt;- VOID</span>
+            </div>
+            <AnimatePresence mode="popLayout">
+              {intakeUnits.length === 0 ? (
+                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 text-center text-xs text-zinc-500">
+                  * NO ITEMS ON SLIP *
+                </motion.div>
+              ) : (
+                <div className="divide-y divide-dashed divide-zinc-300">
+                  {intakeUnits.map((item, idx) => (
+                    <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="receipt" />
+                  ))}
+                </div>
+              )}
+            </AnimatePresence>
+          </section>
+          <ReceiptSerratedTear />
+        </>
+      )}
+
+      {/* 4. STUDIO WATERCOLOR FIELD JOURNAL (GHIBLI) */}
+      {isGhibli && (
+        <>
+          <GhibliJournalHero
+            remaining={remaining}
+            consumed={consumed}
+            burned={burned}
+            target={target}
+            goal={goal}
+            ratio={ratio}
+            isOver={isOver}
+            AnimatedNumber={AnimatedNumber}
+          />
+          <GhibliBotanicalMacros macroCards={macroCards} AnimatedNumber={AnimatedNumber} />
+          {renderComposer({ btnLabel: 'Press', placeholder: 'Sketch today’s meal note...' })}
+          <section
+            className="overflow-hidden rounded-[12px] bg-[#faf6ec]"
+            style={{ border: '1.5px solid #3c362c', boxShadow: '2px 3px 0 rgba(60,54,44,0.18)' }}
+          >
+            <div className="flex items-center justify-between border-b border-[#3c362c]/25 bg-[#e6decb] px-3.5 py-2 text-xs font-bold text-[#2b261e]">
+              <span className="italic" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Botanical Specimen Log ({intakeUnits.length})
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-[#5a5143]">Swipe to erase</span>
+            </div>
+            <AnimatePresence mode="popLayout">
+              {intakeUnits.length === 0 ? (
+                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 text-center text-xs text-[#5a5143]">
+                  Blank journal page. Write a meal entry above.
+                </motion.div>
+              ) : (
+                <div className="divide-y divide-dashed divide-[#3c362c]/25">
+                  {intakeUnits.map((item, idx) => (
+                    <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="ghibli" />
+                  ))}
+                </div>
+              )}
+            </AnimatePresence>
+          </section>
+        </>
+      )}
+
+      {/* 5. NOTHING GLASS OS -> FERROFLUID HERO + ASYMMETRIC 1+2 BENTO */}
+      {!isPolaroid && !isNixie && !isReceipt && !isGhibli && !isSnoopy && (
         <>
           <DraggableGlassModule dragVelRef={heroDragVelRef} className="p-4">
             <div className="flex items-center justify-between gap-2">
@@ -510,15 +746,17 @@ export const FuelView = React.forwardRef(({
                   No entries yet today. Log a meal or tap a quick pill above.
                 </motion.div>
               ) : (
-                intakeUnits.map((item) => (
-                  <LiquidMealRow key={item.id} item={item} onDelete={onDeleteUnit} />
+                intakeUnits.map((item, idx) => (
+                  <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="card" />
                 ))
               )}
             </AnimatePresence>
           </section>
         </>
-      ) : (
-        /* PEANUTS SNOOPY -> 1965 SUNDAY COMIC STRIP PANELS */
+      )}
+
+      {/* 6. PEANUTS SNOOPY -> 1965 SUNDAY COMIC STRIP PANELS */}
+      {isSnoopy && (
         <>
           <DraggableGlassModule dragVelRef={heroDragVelRef} className="overflow-hidden p-0">
             <div
@@ -602,8 +840,8 @@ export const FuelView = React.forwardRef(({
                 </motion.div>
               ) : (
                 <div className="divide-y divide-dashed divide-[#1d1b18]/30">
-                  {intakeUnits.map((item) => (
-                    <LiquidMealRow key={item.id} item={item} onDelete={onDeleteUnit} compactComic />
+                  {intakeUnits.map((item, idx) => (
+                    <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="comic" />
                   ))}
                 </div>
               )}

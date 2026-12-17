@@ -18,10 +18,14 @@ import { ThemeContext, LiquidMeshBackdrop, FluidSheet, FerrofluidTestTubeNav } f
 
 const THEMES = [
   { id: 'GLASS', name: 'Nothing Glass', desc: 'Obsidian Polycarbonate · Liquid Ferrofluid & Bento', accent: '#ff2a4b' },
-  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Vintage 1965 Sunday Funnies 4-Color Print', accent: '#e11d48', badge: 'COMIC' }
+  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Vintage 1965 Sunday Funnies 4-Color Print', accent: '#e11d48', badge: 'COMIC' },
+  { id: 'POLAROID', name: 'Polaroid Lab', desc: 'SX-70 Shutter · Safelight Crimson & Sloshing Beakers', accent: '#ef4444', badge: 'NEW' },
+  { id: 'NIXIE', name: 'Nixie Brass', desc: 'Vacuum Cathode Tubes · Bourdon Dial & Brass Manifold', accent: '#ff6b1a', badge: 'NEW' },
+  { id: 'RECEIPT', name: 'Konbini Slip', desc: 'Thermal POS Receipt · Hanko Stamps & Tear Roll', accent: '#18181b', badge: 'NEW' },
+  { id: 'GHIBLI', name: 'Studio Journal', desc: 'Watercolor Bleed · Botanical Swatches & Field Notes', accent: '#4a7c59', badge: 'NEW' }
 ];
 
-const sanitizeTheme = (raw) => (raw === 'SNOOPY' ? 'SNOOPY' : 'GLASS');
+const sanitizeTheme = (raw) => (THEMES.some((t) => t.id === raw) ? raw : 'GLASS');
 
 const PAGES = ['NUTRITION', 'ACTIVITY', 'TELEMETRY'];
 
@@ -132,11 +136,19 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('cyber_theme', theme);
     androidBridge.saveTheme(theme);
-    const tcMap = { SNOOPY: '#f4eedc', GLASS: '#05070a' };
+    const tcMap = {
+      SNOOPY: '#f4eedc',
+      GLASS: '#05070a',
+      POLAROID: '#0c0608',
+      NIXIE: '#0c0907',
+      RECEIPT: '#cbc5bb',
+      GHIBLI: '#f3ecdc'
+    };
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', tcMap[theme] || '#05070a');
     const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    if (appleStatus) appleStatus.setAttribute('content', theme === 'SNOOPY' ? 'default' : 'black-translucent');
+    const isLight = theme === 'SNOOPY' || theme === 'RECEIPT' || theme === 'GHIBLI';
+    if (appleStatus) appleStatus.setAttribute('content', isLight ? 'default' : 'black-translucent');
   }, [theme]);
 
   useEffect(() => {
@@ -394,6 +406,10 @@ export default function App() {
   const currentThemeObj = THEMES.find((t) => t.id === theme) || THEMES[0];
   const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   const isSnoopy = theme === 'SNOOPY';
+  const isPolaroid = theme === 'POLAROID';
+  const isNixie = theme === 'NIXIE';
+  const isReceipt = theme === 'RECEIPT';
+  const isGhibli = theme === 'GHIBLI';
 
   const dockTabs = isSnoopy
     ? [
@@ -401,11 +417,38 @@ export default function App() {
         { id: 'ACTIVITY', label: 'Scouts', icon: Dumbbell },
         { id: 'TELEMETRY', label: 'Strip', icon: Activity }
       ]
+    : isPolaroid
+    ? [
+        { id: 'NUTRITION', label: 'Expose', icon: Flame },
+        { id: 'ACTIVITY', label: 'Scout', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Print', icon: Activity }
+      ]
+    : isNixie
+    ? [
+        { id: 'NUTRITION', label: 'Valve', icon: Flame },
+        { id: 'ACTIVITY', label: 'Forge', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Gauge', icon: Activity }
+      ]
+    : isReceipt
+    ? [
+        { id: 'NUTRITION', label: 'Order', icon: Flame },
+        { id: 'ACTIVITY', label: 'Tasks', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Audit', icon: Activity }
+      ]
+    : isGhibli
+    ? [
+        { id: 'NUTRITION', label: 'Pantry', icon: Flame },
+        { id: 'ACTIVITY', label: 'Trail', icon: Dumbbell },
+        { id: 'TELEMETRY', label: 'Sketch', icon: Activity }
+      ]
     : [
         { id: 'NUTRITION', label: 'Fuel', icon: Flame },
         { id: 'ACTIVITY', label: 'Forge', icon: Dumbbell },
         { id: 'TELEMETRY', label: 'Pulse', icon: Activity }
       ];
+
+  const darkIndicator = !isSnoopy && !isReceipt && !isGhibli;
+  const indicatorColor = isPolaroid ? '#ef4444' : isNixie ? '#ff6b1a' : '#ff2a4b';
 
   return (
     <ThemeContext.Provider value={theme}>
@@ -413,11 +456,19 @@ export default function App() {
         <div className="relative min-h-screen w-full overflow-x-hidden">
           <LiquidMeshBackdrop />
 
-          {/* Theme-Authentic Header (Nothing Glass OS vs 1965 Peanuts Sunday Funnies) */}
+          {/* Theme-Authentic Header Architecture */}
           <div className="relative z-10 mx-auto max-w-md px-4 pt-3.5">
             <header
               className={`mb-3 flex items-center justify-between ${
-                isSnoopy ? 'pb-2.5 border-b-2 border-[#1d1b18]' : 'pb-1'
+                isSnoopy
+                  ? 'pb-2.5 border-b-2 border-[#1d1b18]'
+                  : isReceipt
+                  ? 'rounded-[4px] bg-[#faf9f5] px-3 py-2 border-2 border-[#18181b] shadow-[2.5px_2.5px_0_#18181b]'
+                  : isGhibli
+                  ? 'pb-2.5 border-b border-dashed border-[#3c362c]/35'
+                  : isNixie
+                  ? 'rounded-[12px] bg-[#1a130e] px-3 py-2 border border-[#92400e]'
+                  : 'pb-1'
               }`}
             >
               <div>
@@ -425,22 +476,36 @@ export default function App() {
                   className="flex items-center gap-1.5 text-[10px] font-mono-tech font-bold tracking-wider uppercase"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
-                  {!isSnoopy && (
+                  {darkIndicator && (
                     <motion.span
                       animate={{ opacity: [1, 0.35, 1] }}
                       transition={{ duration: 1.5, repeat: Infinity }}
-                      className="h-2 w-2 rounded-full bg-[#ff2a4b]"
-                      style={{ boxShadow: '0 0 8px #ff2a4b' }}
+                      className="h-2 w-2 rounded-full"
+                      style={{ background: indicatorColor, boxShadow: `0 0 8px ${indicatorColor}` }}
                     />
                   )}
                   <span>
                     {isSnoopy
                       ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}`
+                      : isPolaroid
+                      ? `SX-70 DARKROOM · SAFELIGHT OK`
+                      : isNixie
+                      ? `IN-14 VALVE RACK · 170V DC`
+                      : isReceipt
+                      ? `POS REG #01 · ${todayLabel.toUpperCase()}`
+                      : isGhibli
+                      ? `WATERCOLOR FIELD JOURNAL · ${todayLabel}`
                       : `REC · NOTHING_OS · ${todayLabel}`}
                   </span>
                 </div>
                 <h1 className="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">
-                  {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
+                  {isSnoopy
+                    ? 'PEANUTSCALORI'
+                    : isReceipt
+                    ? 'GIGA·MART'
+                    : isGhibli
+                    ? 'GigaCalori'
+                    : 'GigaCalori'}
                 </h1>
               </div>
 

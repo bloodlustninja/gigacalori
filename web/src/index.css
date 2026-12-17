@@ -54,6 +54,107 @@
     --alert: #b91c1c;
   }
 
+  [data-theme="POLAROID"] {
+    /* POLAROID -> SX-70 & RUBY DARKROOM SAFELIGHT LAB */
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --bg: #0c0608;
+    --mesh-a: rgba(220, 38, 38, 0.30);
+    --mesh-b: rgba(245, 158, 11, 0.18);
+    --mesh-c: rgba(14, 165, 233, 0.16);
+    --glass-bg: rgba(28, 16, 20, 0.78);
+    --glass-bg-elevated: rgba(24, 14, 17, 0.92);
+    --glass-rim: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(220,38,38,0.28) 100%);
+    --glass-shadow: 0 18px 36px rgba(0,0,0,0.72);
+    --ink: #faf8f2;
+    --ink-secondary: rgba(253, 230, 138, 0.84);
+    --ink-tertiary: rgba(252, 165, 165, 0.65);
+    --pill-bg: rgba(255, 255, 255, 0.09);
+    --ferro-core: #dc2626;
+    --ferro-mid: #991b1b;
+    --ferro-rim: #fca5a5;
+    --accent: #ef4444;
+    --secondary: #f59e0b;
+    --warm: #f97316;
+    --alert: #ef4444;
+  }
+
+  [data-theme="NIXIE"] {
+    /* NIXIE -> VACUUM NIXIE VALVE & BRUSHED BRASS COUNTER */
+    --font-sans: 'JetBrains Mono', 'Inter', monospace;
+    --font-mono: 'JetBrains Mono', monospace;
+    --bg: #0c0907;
+    --mesh-a: rgba(255, 107, 26, 0.28);
+    --mesh-b: rgba(217, 119, 6, 0.22);
+    --mesh-c: rgba(146, 64, 14, 0.18);
+    --glass-bg: rgba(26, 18, 14, 0.88);
+    --glass-bg-elevated: rgba(20, 14, 10, 0.95);
+    --glass-rim: linear-gradient(135deg, #fbbf24 0%, #78350f 100%);
+    --glass-shadow: 0 18px 36px rgba(0,0,0,0.82);
+    --ink: #fff4e0;
+    --ink-secondary: rgba(253, 224, 172, 0.84);
+    --ink-tertiary: rgba(217, 165, 92, 0.65);
+    --pill-bg: rgba(217, 119, 6, 0.18);
+    --ferro-core: #c2410c;
+    --ferro-mid: #ea580c;
+    --ferro-rim: #fde68a;
+    --accent: #ff6b1a;
+    --secondary: #facc15;
+    --warm: #fb923c;
+    --alert: #ef4444;
+  }
+
+  [data-theme="RECEIPT"] {
+    /* RECEIPT -> KONBINI THERMAL POS RECEIPT PRINTER ROLL */
+    --font-sans: 'Courier Prime', 'JetBrains Mono', monospace;
+    --font-mono: 'Courier Prime', 'JetBrains Mono', monospace;
+    --bg: #cbc5bb;
+    --mesh-a: rgba(24, 24, 27, 0.08);
+    --mesh-b: rgba(220, 38, 38, 0.08);
+    --mesh-c: rgba(21, 128, 61, 0.08);
+    --glass-bg: #faf9f5;
+    --glass-bg-elevated: #ffffff;
+    --glass-rim: linear-gradient(135deg, #18181b 0%, #52525b 100%);
+    --glass-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    --ink: #18181b;
+    --ink-secondary: #3f3f46;
+    --ink-tertiary: #71717a;
+    --pill-bg: #e7e5de;
+    --ferro-core: #18181b;
+    --ferro-mid: #3f3f46;
+    --ferro-rim: #faf9f5;
+    --accent: #dc2626;
+    --secondary: #15803d;
+    --warm: #c2410c;
+    --alert: #dc2626;
+  }
+
+  [data-theme="GHIBLI"] {
+    /* GHIBLI -> STUDIO WATERCOLOR FIELD JOURNAL */
+    --font-sans: 'Patrick Hand', 'Inter', system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-mono: 'Courier Prime', 'JetBrains Mono', monospace;
+    --bg: #f3ecdc;
+    --mesh-a: rgba(107, 158, 120, 0.25);
+    --mesh-b: rgba(91, 143, 185, 0.25);
+    --mesh-c: rgba(201, 106, 66, 0.16);
+    --glass-bg: #faf6ec;
+    --glass-bg-elevated: #f5efe0;
+    --glass-rim: linear-gradient(135deg, #3c362c 0%, #6b6252 100%);
+    --glass-shadow: 2.5px 3.5px 0 rgba(60, 54, 44, 0.18);
+    --ink: #2b261e;
+    --ink-secondary: #5a5143;
+    --ink-tertiary: #7a7060;
+    --pill-bg: #eae2cf;
+    --ferro-core: #4a7c59;
+    --ferro-mid: #6b9e78;
+    --ferro-rim: #f3ecdc;
+    --accent: #c96a42;
+    --secondary: #4d7ea8;
+    --warm: #d97706;
+    --alert: #b91c1c;
+  }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -143,7 +244,56 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
-/* SNOOPY / PEANUTS SUNDAY COMIC STRIP EDITORIAL PANEL SYSTEM */
+/* POLAROID DARKROOM LAB */
+[data-theme="POLAROID"] .liquid-glass,
+[data-theme="POLAROID"] .liquid-glass-elevated {
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="POLAROID"] .liquid-glass::before,
+[data-theme="POLAROID"] .liquid-glass-elevated::before { display: none; }
+
+/* NIXIE BRASS MANIFOLD */
+[data-theme="NIXIE"] .liquid-glass,
+[data-theme="NIXIE"] .liquid-glass-elevated {
+  border-radius: 14px !important;
+  border: 1.5px solid #92400e;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.75), inset 0 1px 0 rgba(251,191,36,0.28);
+  backdrop-filter: none;
+}
+[data-theme="NIXIE"] .liquid-glass::before,
+[data-theme="NIXIE"] .liquid-glass-elevated::before { display: none; }
+
+/* KONBINI THERMAL RECEIPT PAPER */
+[data-theme="RECEIPT"] .liquid-glass,
+[data-theme="RECEIPT"] .liquid-glass-elevated {
+  background: #faf9f5;
+  border-radius: 4px !important;
+  border: 1.5px solid #18181b;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  backdrop-filter: none;
+}
+[data-theme="RECEIPT"] .liquid-glass::before,
+[data-theme="RECEIPT"] .liquid-glass-elevated::before { display: none; }
+
+/* STUDIO GHIBLI FIELD JOURNAL */
+[data-theme="GHIBLI"] h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+[data-theme="GHIBLI"] .liquid-glass,
+[data-theme="GHIBLI"] .liquid-glass-elevated {
+  border-radius: 12px !important;
+  border: 1.5px solid #3c362c;
+  box-shadow: 2px 3px 0 rgba(60, 54, 44, 0.18);
+  backdrop-filter: none;
+}
+[data-theme="GHIBLI"] .liquid-glass::before,
+[data-theme="GHIBLI"] .liquid-glass-elevated::before { display: none; }
+
+/* SNOOPY / PEANUTS SUNDAY COMIC STRIP */
 [data-theme="SNOOPY"] body {
   background-color: #f4eedc;
   background-image:
@@ -152,13 +302,11 @@
   background-size: 12px 12px, 24px 24px;
   background-position: 0 0, 6px 6px;
 }
-
 [data-theme="SNOOPY"] h1 {
   font-family: var(--font-display);
   letter-spacing: 0.045em;
   text-shadow: 2px 2px 0px #f2c94c;
 }
-
 [data-theme="SNOOPY"] .liquid-glass,
 [data-theme="SNOOPY"] .liquid-glass-elevated {
   background: var(--glass-bg);
@@ -168,13 +316,14 @@
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-
 [data-theme="SNOOPY"] .liquid-glass::before,
-[data-theme="SNOOPY"] .liquid-glass-elevated::before {
-  display: none;
-}
+[data-theme="SNOOPY"] .liquid-glass-elevated::before { display: none; }
 
 [data-theme="SNOOPY"] button.liquid-glass,
+[data-theme="GHIBLI"] button.liquid-glass,
+[data-theme="RECEIPT"] button.liquid-glass,
+[data-theme="NIXIE"] button.liquid-glass,
+[data-theme="POLAROID"] button.liquid-glass,
 [data-theme="SNOOPY"] .rounded-full.liquid-glass {
   border-radius: 9999px !important;
 }

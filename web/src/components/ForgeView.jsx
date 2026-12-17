@@ -70,6 +70,10 @@ export const ForgeView = React.forwardRef(({
 
   const theme = useThemeMode();
   const isSnoopy = theme === 'SNOOPY';
+  const isPolaroid = theme === 'POLAROID';
+  const isNixie = theme === 'NIXIE';
+  const isReceipt = theme === 'RECEIPT';
+  const isGhibli = theme === 'GHIBLI';
   const activeSplit = weeklySplits[selectedDayIdx] || 'PUSH';
   const exercises = customRoutines[activeSplit] || ROUTINES[activeSplit] || ROUTINES.CUSTOM;
   const completedCount = exercises.filter((ex) => checkedExercises[ex.id]).length;
@@ -190,7 +194,7 @@ export const ForgeView = React.forwardRef(({
                   else onSelectDay(idx);
                 }}
                 className="relative flex flex-col items-center rounded-xl py-2 px-0.5 text-center transition-colors"
-                style={{ color: isSelected ? (isSnoopy ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)' }}
+                style={{ color: isSelected ? (isSnoopy || isNixie ? '#18181b' : '#f8fafc') : 'var(--ink-secondary)' }}
               >
                 {isSelected && (
                   <motion.div
@@ -204,6 +208,14 @@ export const ForgeView = React.forwardRef(({
                             border: '2px solid #18181b',
                             boxShadow: '1.5px 1.5px 0 #18181b'
                           }
+                        : isPolaroid
+                        ? { background: '#dc2626', boxShadow: '0 0 10px rgba(220,38,38,0.5)' }
+                        : isNixie
+                        ? { background: 'linear-gradient(180deg, #fb923c, #ea580c)', border: '1px solid #fde68a' }
+                        : isReceipt
+                        ? { background: '#18181b' }
+                        : isGhibli
+                        ? { background: '#4a7c59', border: '1.5px solid #2d3b2d' }
                         : {
                             background: 'radial-gradient(120% 140% at 30% 20%, var(--ferro-mid), var(--ferro-core) 70%)'
                           }
@@ -229,6 +241,14 @@ export const ForgeView = React.forwardRef(({
           <span className="text-xs font-mono-tech font-bold uppercase" style={{ color: 'var(--ink-secondary)' }}>
             {isSnoopy
               ? `Scout Merit Drills (${completedCount}/${exercises.length})`
+              : isPolaroid
+              ? `Darkroom Checklist (${completedCount}/${exercises.length})`
+              : isNixie
+              ? `Valve Sequence (${completedCount}/${exercises.length})`
+              : isReceipt
+              ? `POS Task Roll (${completedCount}/${exercises.length})`
+              : isGhibli
+              ? `Field Trail Drills (${completedCount}/${exercises.length})`
               : `Protocol (${completedCount}/${exercises.length})`}
           </span>
           <div className="flex items-center gap-2">
