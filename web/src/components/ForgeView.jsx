@@ -25,6 +25,10 @@ import {
   FerrofluidButton,
   FluidSheet,
   PEANUTS_ASSETS,
+  PolaroidForgeHeader,
+  NixieForgeHeader,
+  ReceiptForgeShiftSlip,
+  GhibliForgeHeader,
   useThemeMode
 } from './FerrofluidPrimitives';
 
@@ -119,8 +123,41 @@ export const ForgeView = React.forwardRef(({
       animate="center"
       exit="exit"
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col gap-3.5 pb-32"
+      className="flex flex-col gap-3.5 pb-36"
     >
+      {isPolaroid && (
+        <PolaroidForgeHeader
+          burned={burned}
+          completedCount={completedCount}
+          totalCount={exercises.length}
+          activeSplit={activeSplit}
+        />
+      )}
+      {isNixie && (
+        <NixieForgeHeader
+          burned={burned}
+          completedCount={completedCount}
+          totalCount={exercises.length}
+          activeSplit={activeSplit}
+        />
+      )}
+      {isReceipt && (
+        <ReceiptForgeShiftSlip
+          burned={burned}
+          completedCount={completedCount}
+          totalCount={exercises.length}
+          activeSplit={activeSplit}
+        />
+      )}
+      {isGhibli && (
+        <GhibliForgeHeader
+          burned={burned}
+          completedCount={completedCount}
+          totalCount={exercises.length}
+          activeSplit={activeSplit}
+        />
+      )}
+
       {/* Draggable Split Stage */}
       <DraggableGlassModule className="p-5 flex flex-col gap-3.5">
         <div className="flex items-center justify-between gap-2">
@@ -404,7 +441,7 @@ export const ForgeView = React.forwardRef(({
             value={actKcal}
             onChange={(e) => setActKcal(e.target.value)}
             placeholder="kcal"
-            className="w-16 rounded-full px-3 py-2 text-xs font-mono-tech font-bold outline-none text-center"
+            className="w-[78px] shrink-0 rounded-full px-2.5 py-2 text-xs font-mono-tech font-bold outline-none text-center"
             style={{ background: 'var(--pill-bg)', color: 'var(--ink)' }}
           />
           <FerrofluidButton type="submit">Log</FerrofluidButton>

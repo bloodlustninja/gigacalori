@@ -280,14 +280,14 @@ export const FuelView = React.forwardRef(({
     wrapStyle
   } = {}) => (
     <section className={`${wrapCls} flex flex-col gap-2.5`} style={wrapStyle}>
-      <form onSubmit={handleSubmit} className="flex items-center gap-2">
-        <div className="relative flex-1 flex items-center">
+      <form onSubmit={handleSubmit} className="flex items-center gap-2 min-w-0">
+        <div className="relative flex-1 min-w-0 flex items-center">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={placeholder}
-            className={`w-full px-3.5 py-2 text-sm font-medium outline-none ${isReceipt ? 'rounded-[3px] border border-zinc-400' : 'rounded-full'}`}
+            className={`w-full min-w-0 px-3 py-2 text-[13px] font-medium outline-none ${isReceipt ? 'rounded-[3px] border border-zinc-400' : 'rounded-full'}`}
             style={{ background: isReceipt ? '#f2f0e8' : 'var(--pill-bg)', color: 'var(--ink)' }}
           />
           {isOnlineFetching && (
@@ -556,40 +556,43 @@ export const FuelView = React.forwardRef(({
             AnimatedNumber={AnimatedNumber}
           />
           <ReceiptMacroTable macroCards={macroCards} AnimatedNumber={AnimatedNumber} />
-          {renderComposer({
-            btnLabel: 'Print',
-            wrapCls: 'bg-[#faf9f5] px-4 py-3',
-            wrapStyle: {
-              borderLeft: '1px solid rgba(24,24,27,0.12)',
-              borderRight: '1px solid rgba(24,24,27,0.12)',
-              borderBottom: '1px dashed #a1a1aa'
-            }
-          })}
-          <section
-            className="bg-[#faf9f5] font-mono-tech text-[#18181b]"
-            style={{
-              borderLeft: '1px solid rgba(24,24,27,0.12)',
-              borderRight: '1px solid rgba(24,24,27,0.12)'
-            }}
-          >
-            <div className="flex items-center justify-between px-4 py-2 text-[10px] font-bold uppercase text-zinc-500">
-              <span>#  ITEMIZED ORDER ({intakeUnits.length})</span>
-              <span>SWIPE &lt;- VOID</span>
-            </div>
-            <AnimatePresence mode="popLayout">
-              {intakeUnits.length === 0 ? (
-                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 text-center text-xs text-zinc-500">
-                  * NO ITEMS ON SLIP *
-                </motion.div>
-              ) : (
-                <div className="divide-y divide-dashed divide-zinc-300">
-                  {intakeUnits.map((item, idx) => (
-                    <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="receipt" />
-                  ))}
-                </div>
-              )}
-            </AnimatePresence>
-          </section>
+          <div className="mx-auto w-full max-w-[392px]">
+            {renderComposer({
+              btnLabel: 'Add',
+              placeholder: '200g chicken, 2 eggs...',
+              wrapCls: 'mx-auto w-[88%] max-w-[345px] bg-[#faf8f2] px-3 py-3',
+              wrapStyle: {
+                borderLeft: '1px solid rgba(24,24,27,0.12)',
+                borderRight: '1px solid rgba(24,24,27,0.12)',
+                borderBottom: '1px dashed #a1a1aa'
+              }
+            })}
+            <section
+              className="mx-auto w-[88%] max-w-[345px] bg-[#faf8f2] font-mono-tech text-[#18181b]"
+              style={{
+                borderLeft: '1px solid rgba(24,24,27,0.12)',
+                borderRight: '1px solid rgba(24,24,27,0.12)'
+              }}
+            >
+              <div className="flex items-center justify-between px-4 py-2 text-[10px] font-bold uppercase text-zinc-500">
+                <span>#  ITEMIZED ORDER ({intakeUnits.length})</span>
+                <span>SWIPE &lt;- VOID</span>
+              </div>
+              <AnimatePresence mode="popLayout">
+                {intakeUnits.length === 0 ? (
+                  <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 text-center text-xs text-zinc-500">
+                    * NO ITEMS ON SLIP *
+                  </motion.div>
+                ) : (
+                  <div className="divide-y divide-dashed divide-zinc-300">
+                    {intakeUnits.map((item, idx) => (
+                      <LiquidMealRow key={item.id} item={item} index={idx} onDelete={onDeleteUnit} variant="receipt" />
+                    ))}
+                  </div>
+                )}
+              </AnimatePresence>
+            </section>
+          </div>
           <ReceiptSerratedTear />
         </>
       )}

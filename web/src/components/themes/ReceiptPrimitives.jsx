@@ -1,31 +1,65 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { androidBridge } from '../../engine/nutritionEngine';
+import { Flame, Compass, LineChart } from 'lucide-react';
+import printerHeadImg from '../../assets/themes/receipt/konbini_printer_head.webp';
+import konbiniCounterImg from '../../assets/themes/receipt/konbini_counter.webp';
+import hankoStampImg from '../../assets/themes/receipt/hanko_stamp.webp';
 
 /**
- * Konbini Countertop Mat & POS Printer Shell Backdrop (RECEIPT)
+ * 1. ReceiptBackdrop — Warm Japanese Hinoki Cypress Store Counter Surface
  */
-export const ReceiptBackdrop = () => (
-  <div
-    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    style={{
-      background: 'linear-gradient(180deg, #cbc5bb 0%, #dad5cc 45%, #c4beb4 100%)'
-    }}
-  >
-    <div
-      className="absolute inset-0 opacity-25"
-      style={{
-        backgroundImage: 'radial-gradient(rgba(24,24,27,0.12) 1px, transparent 1px)',
-        backgroundSize: '14px 14px'
-      }}
-    />
-  </div>
-);
+export function ReceiptBackdrop() {
+  return (
+    <div className="fixed inset-0 pointer-events-none overflow-hidden select-none z-0">
+      {/* Real Pale Hinoki Wood Countertop */}
+      <img
+        src={konbiniCounterImg}
+        alt=""
+        loading="eager"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.86]"
+      />
+      {/* Overhead 2AM konbini store ambient gradient */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 95% 75% at 50% 25%, rgba(255, 252, 244, 0.22) 0%, rgba(168, 152, 128, 0.28) 70%, rgba(92, 80, 64, 0.42) 100%)',
+        }}
+      />
+    </div>
+  );
+}
 
 /**
- * Extruded Dark POS Printer Paper Slot Lip & Thermal Receipt Summary Slip (RECEIPT Hero)
+ * Sharp Vector NW-7 / JAN-13 Thermal POS Barcode
  */
-export const ReceiptSlipHero = ({
+function ThermalBarcode() {
+  const widths = [3, 1, 2, 1, 1, 3, 2, 1, 1, 2, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 1, 2, 1, 2, 3, 1, 1, 2, 1, 3];
+  let x = 2;
+  const bars = widths.map((w, i) => {
+    const isBlack = i % 2 === 0;
+    const rect = isBlack ? <rect key={i} x={x} y={0} width={w * 2.1} height={28} fill="#18181b" /> : null;
+    x += w * 2.1;
+    return rect;
+  });
+
+  return (
+    <div className="flex flex-col items-center pt-2 pb-1">
+      <svg viewBox={`0 0 ${Math.ceil(x + 2)} 28`} className="w-[216px] h-[26px]">
+        {bars}
+      </svg>
+      <div className="text-[9px] font-mono-tech tracking-[0.28em] text-zinc-700 mt-1">
+        49 01234 56789 2
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 2. ReceiptSlipHero — Physical Thermal POS Dispenser Bezel + Emerging Live Receipt Roll + Vermilion Hanko Stamp
+ */
+export function ReceiptSlipHero({
   remaining,
   consumed,
   burned,
@@ -33,234 +67,295 @@ export const ReceiptSlipHero = ({
   goal,
   ratio,
   isOver,
-  AnimatedNumber
-}) => {
-  const pct = Math.min(100, Math.round((ratio || 0) * 100));
-  const barSegs = 20;
-  const filledSegs = Math.max(1, Math.round((Math.min(1, ratio || 0)) * barSegs));
-  const barWidths = [3, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3];
+  AnimatedNumber,
+}) {
+  const NumComp = AnimatedNumber || (({ value }) => <span>{Math.round(value)}</span>);
+  const pts = Math.max(12, Math.round(consumed * 0.03));
 
   return (
-    <div className="relative flex flex-col">
-      {/* POS Thermal Printer Feeder Slot Bar */}
-      <div
-        className="mx-1 h-4 rounded-t-[6px] flex items-center justify-between px-3"
-        style={{
-          background: 'linear-gradient(180deg, #27272a 0%, #09090b 100%)',
-          boxShadow: '0 4px 10px rgba(0,0,0,0.4)'
-        }}
-      >
-        <span className="h-1 w-24 rounded-full bg-zinc-700" />
-        <span className="font-mono-tech text-[8px] font-bold tracking-widest text-emerald-400">
-          TEC-POS // FEED
-        </span>
+    <div className="relative mx-auto w-full max-w-[392px] select-none">
+      {/* Real Photographed Dark Slate POS Dispenser Bezel & Serrated Metallic Cutter Blade */}
+      <div className="relative z-20 mx-auto w-[96%] max-w-[376px] -mb-[14px]">
+        <img
+          src={printerHeadImg}
+          alt="Konbini Thermal POS Printer Dispenser"
+          loading="eager"
+          decoding="sync"
+          className="w-full h-auto block drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)] pointer-events-none"
+        />
       </div>
 
-      {/* Thermal Paper Slip Header & Totals */}
+      {/* Continuous 58mm Thermal Paper Roll Emerging Directly Under Serrated Teeth */}
       <div
-        className="bg-[#faf9f5] px-4 pt-3.5 pb-3 text-[#18181b] font-mono-tech relative"
+        className="relative z-10 mx-auto w-[88%] max-w-[345px] px-4 pt-6 pb-4 text-[#18181b]"
         style={{
-          boxShadow: '0 10px 24px rgba(0,0,0,0.16)',
-          borderLeft: '1px solid rgba(24,24,27,0.12)',
-          borderRight: '1px solid rgba(24,24,27,0.12)'
+          background: 'linear-gradient(180deg, #e5e0d4 0%, #f9f7f1 18px, #faf8f2 100%)',
+          boxShadow:
+            '0 18px 28px -12px rgba(45, 36, 24, 0.45), inset 0 14px 16px -10px rgba(0, 0, 0, 0.48)',
+          fontFamily: "'Courier Prime', 'JetBrains Mono', monospace",
         }}
       >
-        <div className="flex items-start justify-between gap-2 border-b border-dashed border-zinc-400 pb-2.5">
-          <div>
-            <div className="text-[11px] font-bold tracking-tight uppercase">
-              *** GIGACALORI MART ***
-            </div>
-            <div className="text-[10px] text-zinc-500">
-              STORE #077 · REG 01 · TOKYO-IN
-            </div>
-          </div>
+        {/* Genuine Vermilion Red Japanese Hanko Stamp Seal */}
+        <motion.img
+          src={hankoStampImg}
+          alt="Verified Hanko Seal"
+          loading="eager"
+          decoding="sync"
+          initial={{ scale: 1.15, opacity: 0.7 }}
+          animate={{ scale: 1, opacity: 0.88 }}
+          transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+          className="absolute right-3 top-6 w-[56px] h-[56px] object-contain pointer-events-none -rotate-[8deg] mix-blend-multiply"
+        />
 
-          {/* Bold Red Vermilion Japanese Hanko Ink Stamp */}
-          <motion.div
-            initial={{ scale: 1.25, opacity: 0.7 }}
-            animate={{ scale: 1, opacity: 0.92 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 18 }}
-            className="-rotate-6 shrink-0 rounded-[4px] border-2 border-[#dc2626] px-2 py-0.5 text-center leading-tight text-[#dc2626]"
+        {/* Convenience Store Header */}
+        <div className="text-center border-b border-dashed border-zinc-400 pb-2.5">
+          <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-900">
+            GIGA-MART 24H · 渋谷駅南口店
+          </div>
+          <div className="text-[9px] text-zinc-600 mt-0.5 tracking-wider">
+            POS #04 · STAFF 802 · {goal} PLAN
+          </div>
+        </div>
+
+        {/* Hero Thermal Register Printout */}
+        <div className="py-3 text-center border-b border-dashed border-zinc-400">
+          <div className="text-[10px] font-bold tracking-[0.22em] text-zinc-600 uppercase">
+            {isOver ? '※ OVERAGE DUE / 超過' : 'REMAINING BALANCE / 残高'}
+          </div>
+          <div
+            className="text-[44px] leading-none font-bold tracking-tight mt-1"
+            style={{ color: isOver ? '#dc2626' : '#111827' }}
           >
-            <div className="text-[7px] font-bold tracking-widest opacity-80">領収印</div>
-            <div className="text-[10px] font-extrabold uppercase tracking-widest">{goal}</div>
-          </motion.div>
-        </div>
+            <NumComp value={Math.abs(remaining)} />
+            <span className="text-[14px] font-bold ml-1 text-zinc-600">kcal</span>
+          </div>
 
-        {/* Itemized Dotted Leader Balance Rows */}
-        <div className="mt-2.5 flex flex-col gap-1 text-[11px]">
-          <div className="flex justify-between">
-            <span className="text-zinc-600">DAILY BUDGET CAP ......</span>
-            <span className="font-bold">{target} kcal</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-zinc-600">INTAKE LOGGED .........</span>
-            <span className="font-bold">+{consumed} kcal</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-zinc-600">ACTIVITY BURN .........</span>
-            <span className="font-bold text-[#c2410c]">-{burned} kcal</span>
+          <div className="mt-2.5 flex items-center justify-between text-[10px] text-zinc-700 px-1">
+            <span>TARGET {target}</span>
+            <span>*LOGGED {consumed}</span>
+            <span>-BURN {burned}</span>
           </div>
         </div>
 
-        <div className="my-2.5 border-y-2 border-dashed border-zinc-800 py-2 flex items-baseline justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider">
-            {isOver ? 'OVERAGE DUE' : 'BALANCE REMAIN'}
-          </span>
-          <div className="flex items-baseline gap-1">
-            <AnimatedNumber
-              value={Math.abs(remaining)}
-              className="text-[34px] font-extrabold leading-none tracking-tight text-[#18181b]"
+        {/* Thermal Utilization Strip + JAN Barcode */}
+        <div className="pt-2.5">
+          <div className="flex items-center justify-between text-[9px] font-bold text-zinc-700 mb-1">
+            <span>METER [{Math.round(ratio * 100)}%]</span>
+            <span className="text-red-700">※ 軽減税率対象 GIGA +{pts}P</span>
+          </div>
+          <div className="w-full h-2 border border-zinc-800 p-[1px] bg-white">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${Math.min(100, Math.round(ratio * 100))}%` }}
+              transition={{ type: 'spring', stiffness: 130, damping: 20 }}
+              className="h-full"
+              style={{ background: isOver ? '#dc2626' : '#18181b' }}
             />
-            <span className="text-xs font-bold" style={{ color: isOver ? '#dc2626' : '#15803d' }}>
-              {isOver ? 'OVER' : 'kcal'}
-            </span>
           </div>
-        </div>
-
-        {/* Thermal Halftone Progress String & Barcode */}
-        <div className="flex items-center justify-between gap-3 pt-0.5">
-          <div className="flex flex-1 items-center gap-[2px]">
-            {Array.from({ length: barSegs }).map((_, i) => (
-              <span
-                key={i}
-                className="h-2.5 flex-1"
-                style={{
-                  background: i < filledSegs ? (isOver ? '#dc2626' : '#18181b') : '#e4e4e7'
-                }}
-              />
-            ))}
-          </div>
-          <span className="text-[10px] font-bold text-zinc-700">{pct}%</span>
-        </div>
-
-        <div className="mt-2.5 flex items-center justify-center gap-[2px] h-5 opacity-85">
-          {barWidths.map((w, idx) => (
-            <span key={idx} className="h-full bg-[#18181b]" style={{ width: `${w}px` }} />
-          ))}
-        </div>
-        <div className="mt-0.5 text-center text-[8px] font-bold tracking-[0.28em] text-zinc-500">
-          4 90{String(target).padStart(4, '0')} {String(Math.max(0, Math.round(remaining))).padStart(5, '0')}
+          <ThermalBarcode />
         </div>
       </div>
     </div>
   );
-};
+}
 
 /**
- * Printed Thermal Slip Nutrient Table Rows (RECEIPT Macros - zero card boxes!)
+ * 3. ReceiptMacroTable — Dotted POS Macro Sub-Receipt Continuation
  */
-export const ReceiptMacroTable = ({ macroCards, AnimatedNumber }) => (
-  <div
-    className="bg-[#faf9f5] px-4 py-2.5 text-[#18181b] font-mono-tech"
-    style={{
-      borderTop: '1px dashed #a1a1aa',
-      borderBottom: '1px dashed #a1a1aa',
-      borderLeft: '1px solid rgba(24,24,27,0.12)',
-      borderRight: '1px solid rgba(24,24,27,0.12)'
-    }}
-  >
-    <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase text-zinc-500">
-      <span>MACRO SUB-RECEIPT</span>
-      <span>ACTUAL / CAP</span>
-    </div>
-    <div className="flex flex-col gap-1.5">
-      {macroCards.map((m) => {
-        const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
-        const blocks = 10;
-        const lit = Math.round((pct / 100) * blocks);
-        return (
-          <div key={m.label} className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="w-16 font-bold uppercase">{m.label.slice(0, 4)}</span>
-            <div className="flex flex-1 gap-[2px]">
-              {Array.from({ length: blocks }).map((_, idx) => (
-                <span
-                  key={idx}
-                  className="h-2 flex-1"
-                  style={{ background: idx < lit ? '#18181b' : '#e4e4e7' }}
-                />
-              ))}
-            </div>
-            <span className="w-24 text-right font-bold">
-              <AnimatedNumber value={m.grams} suffix="g" />/{m.goal}g
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-);
+export function ReceiptMacroTable({ macroCards, AnimatedNumber }) {
+  const NumComp = AnimatedNumber || (({ value }) => <span>{Math.round(value)}</span>);
 
-/**
- * Pullable Serrated Sawtooth Thermal Paper Tear-Off Edge (RECEIPT Bottom Tear Physics)
- */
-export const ReceiptSerratedTear = () => (
-  <motion.div
-    drag="y"
-    dragConstraints={{ top: 0, bottom: 38 }}
-    dragElastic={0.4}
-    onDragEnd={() => androidBridge.haptic('tick')}
-    className="relative mb-2 cursor-grab active:cursor-grabbing select-none"
-    style={{ filter: 'drop-shadow(0 5px 5px rgba(0,0,0,0.22))' }}
-  >
+  return (
     <div
-      className="bg-[#faf9f5] px-4 pt-3 pb-2 text-center font-mono-tech"
+      className="relative z-10 mx-auto w-[88%] max-w-[345px] px-4 py-3 text-[#18181b] border-t border-dashed border-zinc-400"
       style={{
-        borderLeft: '1px solid rgba(24,24,27,0.12)',
-        borderRight: '1px solid rgba(24,24,27,0.12)'
+        background: '#faf8f2',
+        boxShadow: '0 14px 24px -14px rgba(45, 36, 24, 0.35)',
+        fontFamily: "'Courier Prime', 'JetBrains Mono', monospace",
       }}
     >
-      <div className="border-t border-dashed border-zinc-400 pt-2 text-[10px] font-bold tracking-widest text-zinc-500">
-        *** THANK YOU · PULL DOWN TO TEAR ***
+      <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-zinc-600 mb-2 flex justify-between">
+        <span>* MACRO SUMMARY / 栄養内訳</span>
+        <span>QTY / GOAL</span>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        {macroCards.map((m) => {
+          const grams = Number(m.grams ?? m.val ?? 0);
+          const goal = Math.max(1, Number(m.goal ?? m.target ?? 100));
+          const pct = Math.min(100, Math.max(4, Math.round((grams / goal) * 100)));
+          return (
+            <div key={m.label}>
+              <div className="flex items-baseline justify-between text-[11px] font-bold">
+                <span className="uppercase">* {m.label}</span>
+                <span className="flex-1 mx-1.5 border-b border-dotted border-zinc-400" />
+                <span>
+                  <NumComp value={grams} />g / {goal}g
+                </span>
+              </div>
+              <div className="mt-1 h-1.5 w-full bg-zinc-200 overflow-hidden">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${pct}%` }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                  className="h-full bg-zinc-900"
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
-    <svg className="w-full h-3.5 block" preserveAspectRatio="none" viewBox="0 0 240 14">
-      <polygon
-        points="0,0 10,14 20,0 30,14 40,0 50,14 60,0 70,14 80,0 90,14 100,0 110,14 120,0 130,14 140,0 150,14 160,0 170,14 180,0 190,14 200,0 210,14 220,0 230,14 240,0"
-        fill="#faf9f5"
-      />
-    </svg>
-  </motion.div>
-);
+  );
+}
 
 /**
- * Punched Cash-Register Tape Navigation Dock (RECEIPT)
+ * 4. ReceiptSerratedTear — Zigzag Perforated Thermal Paper Bottom Edge
  */
-export const ReceiptPunchDockNav = ({ tabs, activePage, onSelect }) => (
-  <nav
-    className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
-    style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
-  >
-    <div
-      className="grid grid-cols-3 divide-x divide-dashed divide-zinc-400 rounded-[4px] bg-[#faf9f5] font-mono-tech"
-      style={{
-        border: '2px solid #18181b',
-        boxShadow: '3px 3px 0 #18181b'
-      }}
-    >
-      {tabs.map((tab, i) => {
-        const Icon = tab.icon;
-        const active = activePage === tab.id;
-        return (
-          <motion.button
-            key={tab.id}
-            type="button"
-            whileTap={{ y: 1.5 }}
-            onClick={() => {
-              androidBridge.haptic('tick');
-              onSelect(tab.id);
-            }}
-            className="flex h-11 items-center justify-center gap-1.5 text-[11px] font-bold uppercase cursor-pointer"
-            style={{
-              background: active ? '#18181b' : '#faf9f5',
-              color: active ? '#faf9f5' : '#52525b'
-            }}
-          >
-            <Icon className="h-3.5 w-3.5" style={{ color: active ? '#ef4444' : undefined }} />
-            <span>{`${i + 1}.${tab.label}`}</span>
-          </motion.button>
-        );
-      })}
+export function ReceiptSerratedTear() {
+  return (
+    <div className="relative z-10 mx-auto w-[88%] max-w-[345px] -mt-[1px] pb-2 select-none">
+      <svg viewBox="0 0 320 14" preserveAspectRatio="none" className="w-full h-[14px] block drop-shadow-[0_6px_6px_rgba(60,45,30,0.28)]">
+        <path
+          d="M0 0 L320 0 L320 12 L310 3 L300 12 L290 3 L280 12 L270 3 L260 12 L250 3 L240 12 L230 3 L220 12 L210 3 L200 12 L190 3 L180 12 L170 3 L160 12 L150 3 L140 12 L130 3 L120 12 L110 3 L100 12 L90 3 L80 12 L70 3 L60 12 L50 3 L40 12 L30 3 L20 12 L10 3 L0 12 Z"
+          fill="#faf8f2"
+        />
+      </svg>
     </div>
-  </nav>
-);
+  );
+}
+
+/**
+ * 5. ReceiptForgeShiftSlip — Convenience Store Shift Tally Header for ForgeView
+ */
+export function ReceiptForgeShiftSlip({ burned = 0, completedCount = 0, totalCount = 0, activeSplit = 'PUSH' }) {
+  return (
+    <div className="relative mx-auto w-full mb-1 select-none">
+      <div
+        className="relative overflow-hidden mx-auto w-full border border-zinc-300 px-4 py-3 text-[#18181b]"
+        style={{
+          background: '#faf8f2',
+          boxShadow: '0 8px 20px rgba(60, 45, 30, 0.18)',
+          fontFamily: "'Courier Prime', monospace",
+        }}
+      >
+        <img
+          src={hankoStampImg}
+          alt=""
+          loading="eager"
+          decoding="sync"
+          className="absolute right-3 top-2.5 w-11 h-11 object-contain opacity-85 -rotate-12 mix-blend-multiply pointer-events-none"
+        />
+        <div className="text-[9px] font-bold tracking-[0.2em] uppercase text-red-700">
+          * SHIFT TALLY / {activeSplit} 点検 *
+        </div>
+        <div className="text-[16px] font-bold tracking-tight mt-0.5">
+          Burn &amp; Exercise Register
+        </div>
+        <div className="mt-1.5 pt-1.5 border-t border-dashed border-zinc-400 flex items-center justify-between text-[11px] font-bold">
+          <span>BURN TOTAL: {burned > 0 ? `-${burned}` : '0'} kcal</span>
+          <span>DONE: {completedCount}/{totalCount}</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 320 10" preserveAspectRatio="none" className="w-full h-[10px] block -mt-[1px] drop-shadow-[0_4px_4px_rgba(60,45,30,0.22)]">
+        <path d="M0 0 L320 0 L320 9 L312 2 L304 9 L296 2 L288 9 L280 2 L272 9 L264 2 L256 9 L248 2 L240 9 L232 2 L224 9 L216 2 L208 9 L200 2 L192 9 L184 2 L176 9 L168 2 L160 9 L152 2 L144 9 L136 2 L128 9 L120 2 L112 9 L104 2 L96 9 L88 2 L80 9 L72 2 L64 9 L56 2 L48 9 L40 2 L32 9 L24 2 L16 9 L8 2 L0 9 Z" fill="#faf8f2" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * 6. ReceiptPulseStatement — Thermal Audit Statement Banner for PulseView
+ */
+export function ReceiptPulseStatement({ avgIntake, streak }) {
+  return (
+    <div className="relative mx-auto w-full mb-1 select-none">
+      <div
+        className="relative overflow-hidden mx-auto w-full border border-zinc-300 px-4 py-3 text-[#18181b]"
+        style={{
+          background: '#faf8f2',
+          boxShadow: '0 8px 20px rgba(60, 45, 30, 0.18)',
+          fontFamily: "'Courier Prime', monospace",
+        }}
+      >
+        <img
+          src={hankoStampImg}
+          alt=""
+          loading="eager"
+          decoding="sync"
+          className="absolute right-3 top-2.5 w-11 h-11 object-contain opacity-85 rotate-6 mix-blend-multiply pointer-events-none"
+        />
+        <div className="text-[9px] font-bold tracking-[0.2em] uppercase text-red-700">
+          * MONTHLY AUDIT / 月次レポート *
+        </div>
+        <div className="text-[16px] font-bold tracking-tight mt-0.5">
+          30-Day Konbini Statement
+        </div>
+        <div className="mt-1.5 pt-1.5 border-t border-dashed border-zinc-400 flex items-center justify-between text-[11px] font-bold">
+          <span>AVG: {avgIntake} kcal/day</span>
+          <span>STREAK: {streak} SLIPS</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 320 10" preserveAspectRatio="none" className="w-full h-[10px] block -mt-[1px] drop-shadow-[0_4px_4px_rgba(60,45,30,0.22)]">
+        <path d="M0 0 L320 0 L320 9 L312 2 L304 9 L296 2 L288 9 L280 2 L272 9 L264 2 L256 9 L248 2 L240 9 L232 2 L224 9 L216 2 L208 9 L200 2 L192 9 L184 2 L176 9 L168 2 L160 9 L152 2 L144 9 L136 2 L128 9 L120 2 L112 9 L104 2 L96 9 L88 2 L80 9 L72 2 L64 9 L56 2 L48 9 L40 2 L32 9 L24 2 L16 9 L8 2 L0 9 Z" fill="#faf8f2" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * 7. ReceiptPunchDockNav — Dark Slate Konbini Cash Register Keypad Dock
+ */
+export function ReceiptPunchDockNav({ tabs, activePage, onSelect }) {
+  const numMap = { NUTRITION: '[01] ORDER', ACTIVITY: '[02] TASKS', TELEMETRY: '[03] AUDIT' };
+
+  return (
+    <nav
+      className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[366px] select-none"
+      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+    >
+      <div
+        className="relative w-full rounded-[12px] border p-1.5"
+        style={{
+          background: 'linear-gradient(180deg, rgba(39,39,42,0.96) 0%, rgba(20,20,23,0.98) 100%)',
+          borderColor: '#3f3f46',
+          boxShadow: '0 16px 32px rgba(24,24,27,0.48), inset 0 1px 0 rgba(255,255,255,0.14)',
+          fontFamily: "'Courier Prime', monospace",
+          backdropFilter: 'blur(12px)',
+        }}
+      >
+        <div className="grid grid-cols-3 gap-1.5">
+          {tabs.map((tab) => {
+            const isActive = activePage === tab.id;
+            const Icon = tab.icon || Flame;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onSelect(tab.id)}
+                className="relative flex items-center justify-center gap-1.5 py-2.5 rounded-[8px] text-[10px] font-bold tracking-[0.1em] uppercase transition-colors cursor-pointer"
+                style={{
+                  color: isActive ? '#ffffff' : '#d4d4d8',
+                }}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="receipt-pos-key"
+                    transition={{ type: 'spring', stiffness: 440, damping: 30 }}
+                    className="absolute inset-0 rounded-[8px]"
+                    style={{
+                      background: 'linear-gradient(180deg, #dc2626 0%, #b91c1c 100%)',
+                      boxShadow: '0 2px 10px rgba(220,38,38,0.45), inset 0 1px 0 rgba(255,255,255,0.28)',
+                    }}
+                  />
+                )}
+                <Icon className="relative z-10 w-3.5 h-3.5" />
+                <span className="relative z-10">{numMap[tab.id] || tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+}

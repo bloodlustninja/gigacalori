@@ -1,288 +1,454 @@
-import React, { useId } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { androidBridge } from '../../engine/nutritionEngine';
+import { Flame, Compass, LineChart } from 'lucide-react';
+import nixieShellImg from '../../assets/themes/nixie/nixie_in18_shell.webp';
+import bourdonDialImg from '../../assets/themes/nixie/bourdon_dial.webp';
+import walnutBrassImg from '../../assets/themes/nixie/walnut_brass_panel.webp';
 
 /**
- * Steampunk Vacuum Nixie Valve & Brushed Brass Manifold Backdrop
+ * 1. NixieBackdrop — Oiled Walnut Grain + Warm Cathode Amber Glow
  */
-export const NixieBackdrop = () => (
-  <div
-    className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    style={{
-      background: 'radial-gradient(ellipse at 50% 24%, #261408 0%, #120c09 52%, #080605 100%)'
-    }}
-  >
-    {/* Warm Ionized Neon Plasma Glow Behind Tubes */}
-    <motion.div
-      animate={{ opacity: [0.35, 0.55, 0.35] }}
-      transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-12 left-1/2 -translate-x-1/2 h-64 w-96 rounded-full blur-[95px]"
-      style={{ background: 'rgba(255, 107, 26, 0.28)' }}
-    />
-    {/* Subtle Brushed Gunmetal Diagonal Hatch */}
-    <div
-      className="absolute inset-0 opacity-20"
-      style={{
-        backgroundImage:
-          'repeating-linear-gradient(45deg, rgba(251,191,36,0.06) 0px, rgba(251,191,36,0.06) 1px, transparent 1px, transparent 16px)'
-      }}
-    />
-  </div>
-);
+export function NixieBackdrop() {
+  return (
+    <div className="fixed inset-0 pointer-events-none overflow-hidden select-none z-0">
+      {/* Real American Walnut Woodgrain & Brass Frame Base */}
+      <img
+        src={walnutBrassImg}
+        alt=""
+        loading="eager"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.42]"
+      />
+
+      {/* Deep Espresso Vignette so instrument panels pop razor clean */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 55% at 50% 22%, rgba(255, 107, 26, 0.14) 0%, rgba(16, 10, 6, 0.86) 62%, rgba(9, 5, 3, 0.97) 100%)',
+        }}
+      />
+
+      {/* Subtle warm vacuum tube filament breath */}
+      <motion.div
+        animate={{ opacity: [0.35, 0.62, 0.35] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-10 left-1/2 -translate-x-1/2 w-[380px] h-[220px] rounded-full blur-[54px]"
+        style={{
+          background: 'radial-gradient(circle, rgba(255, 107, 26, 0.25) 0%, transparent 72%)',
+        }}
+      />
+    </div>
+  );
+}
 
 /**
- * Individual Arched Glass Vacuum Nixie Tube with Honeycomb Mesh & Stacked Cathodes
+ * Individual Real Glass IN-18 Tube Cell with Glowing Orange Cathode Numeral Inside Hex Mesh
  */
-const NixieDigitTube = ({ digit, ghostDigit, meshId }) => (
-  <div
-    className="relative flex h-[76px] w-[42px] items-center justify-center rounded-t-[20px] rounded-b-[5px] overflow-hidden"
-    style={{
-      background: 'linear-gradient(180deg, rgba(42,24,14,0.88) 0%, rgba(18,10,6,0.96) 100%)',
-      border: '1.5px solid rgba(251, 191, 36, 0.42)',
-      boxShadow: 'inset 0 4px 12px rgba(255, 107, 26, 0.22), 0 6px 14px rgba(0,0,0,0.65)'
-    }}
-  >
-    {/* Inner Hexagonal Anode Mesh */}
-    <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-25">
-      <defs>
-        <pattern id={meshId} width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M 3 0 L 6 1.5 L 6 4.5 L 3 6 L 0 4.5 L 0 1.5 Z" fill="none" stroke="#92400e" strokeWidth="0.7" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill={`url(#${meshId})`} />
-    </svg>
+export function NixieDigitTube({ digit }) {
+  return (
+    <div className="relative w-[68px] sm:w-[74px] h-[168px] sm:h-[182px] flex items-center justify-center select-none">
+      {/* Internal Vacuum Cavity Plasma Radial Glow */}
+      <div
+        className="absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[48px] h-[94px] rounded-full pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(255, 115, 29, 0.56) 0%, rgba(234, 88, 12, 0.24) 55%, rgba(139, 92, 246, 0.14) 85%, transparent 100%)',
+          filter: 'blur(7px)',
+        }}
+      />
 
-    {/* Glass Highlight Specular */}
-    <div
-      className="pointer-events-none absolute left-1.5 top-2 bottom-3 w-[3px] rounded-full opacity-30"
-      style={{ background: 'linear-gradient(180deg, #fff, transparent)' }}
-    />
+      {/* Faint unlit background cathode stack ("8" wire silhouette depth) */}
+      <span
+        className="absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 font-mono-tech text-[46px] font-light pointer-events-none"
+        style={{ color: 'rgba(255, 145, 77, 0.08)' }}
+      >
+        8
+      </span>
 
-    {/* Unlit Stacked Ghost Wire Cathode Behind */}
-    <span className="pointer-events-none absolute font-mono-tech text-[36px] font-light text-[#451a03]/45 select-none">
-      {ghostDigit}
-    </span>
+      {/* Live Glowing Ionized Neon Digit Filament */}
+      <motion.span
+        key={digit}
+        initial={{ opacity: 0.45, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+        className="relative z-10 -mt-[26px] font-mono-tech text-[46px] sm:text-[50px] leading-none font-bold"
+        style={{
+          color: '#ffd09b',
+          textShadow:
+            '0 0 4px #fff7ed, 0 0 12px #ff8533, 0 0 26px #ff5500, 0 0 44px rgba(234, 88, 12, 0.9)',
+        }}
+      >
+        {digit}
+      </motion.span>
 
-    {/* Blazing Orange Neon Cathode Digit */}
-    <motion.span
-      key={digit}
-      initial={{ opacity: 0.45, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.16 }}
-      className="relative z-10 font-mono-tech text-[38px] font-bold leading-none select-none"
-      style={{
-        color: '#ffe8b3',
-        textShadow: '0 0 6px #ff7b00, 0 0 16px #ff5500, 0 0 28px #ea580c'
-      }}
-    >
-      {digit}
-    </motion.span>
-
-    {/* Brass Ceramic Socket Base Collar */}
-    <div
-      className="absolute inset-x-0 bottom-0 h-2"
-      style={{
-        background: 'linear-gradient(90deg, #78350f, #d97706, #78350f)',
-        borderTop: '1px solid #fbbf24'
-      }}
-    />
-  </div>
-);
+      {/* Photographed Soviet IN-18 Glass Dome + Hexagonal Copper Mesh + Knurled Brass Socket Overlay */}
+      <img
+        src={nixieShellImg}
+        alt=""
+        loading="eager"
+        decoding="sync"
+        className="absolute inset-0 z-20 w-full h-full object-contain pointer-events-none"
+        style={{ filter: 'contrast(1.06) drop-shadow(0 8px 14px rgba(0,0,0,0.85))' }}
+      />
+    </div>
+  );
+}
 
 /**
- * Hero Bank: 4-Digit Glowing Nixie Rack + Brass Bourdon Pressure Dial Gauge
+ * 2. NixieValveHero — 4-Tube IN-18 Bank + Live Riveted Bourdon Manometer Dial
  */
-export const NixieValveHero = ({ remaining, consumed, burned, target, goal, ratio, isOver }) => {
-  const uid = useId().replace(/:/g, '');
-  const valStr = String(Math.min(9999, Math.abs(Math.round(remaining)))).padStart(4, '0');
-  const pct = Math.round((ratio || 0) * 100);
-  const needleDeg = Math.max(-120, Math.min(120, -120 + Math.min(1.2, ratio || 0) * 200));
-  const ghosts = ['8', '3', '9', '0'];
+export function NixieValveHero({
+  remaining,
+  consumed,
+  burned,
+  target,
+  goal,
+  ratio,
+  isOver,
+}) {
+  const padded = String(Math.min(9999, Math.abs(Math.round(remaining)))).padStart(4, '0');
+  const clamped = Math.min(1, Math.max(0, ratio));
+  // Gauge sweep -135deg (left ~7 o'clock) to +135deg (right ~5 o'clock) matching dial ticks
+  const needleAngle = -135 + clamped * 270;
 
   return (
     <div
-      className="relative overflow-hidden rounded-[16px] p-3.5"
+      className="relative mx-auto w-full max-w-[404px] rounded-[22px] overflow-hidden border p-3.5 select-none"
       style={{
-        background: 'linear-gradient(165deg, #211914 0%, #140f0c 72%, #0c0907 100%)',
-        border: '2px solid #92400e',
-        boxShadow: '0 16px 36px rgba(0,0,0,0.78), inset 0 1px 0 rgba(251,191,36,0.35)'
+        backgroundImage: `url(${walnutBrassImg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        borderColor: 'rgba(217, 155, 67, 0.55)',
+        boxShadow:
+          '0 22px 46px rgba(0,0,0,0.88), inset 0 1px 0 rgba(254, 243, 199, 0.28), inset 0 0 40px rgba(0,0,0,0.75)',
       }}
     >
-      {/* Riveted Top Brass Nameplate */}
-      <div className="mb-3 flex items-center justify-between border-b border-amber-700/40 pb-2 text-[10px] font-mono-tech font-bold uppercase tracking-widest">
-        <span className="text-amber-400">IN-14 // VALVE_CTR</span>
-        <span className={isOver ? 'text-red-400' : 'text-amber-200'}>
-          {goal} · {pct}% PSI
-        </span>
-      </div>
+      {/* Brushed dark espresso overlay for high-contrast faceplate legibility */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'linear-gradient(180deg, rgba(16,9,5,0.72) 0%, rgba(12,7,4,0.84) 100%)' }}
+      />
 
-      {/* Left 4-Tube Nixie Digit Rack + Right Brass Bourdon Dial */}
-      <div className="flex items-center justify-between gap-2.5">
-        <div className="min-w-0 flex-1">
-          <div className="mb-1.5 text-[9px] font-mono-tech font-bold uppercase tracking-widest text-amber-300/75">
-            {isOver ? 'PRESSURE OVERFLOW [KCAL]' : 'REMAINING CALORIE TUBES'}
+      <div className="relative z-10">
+        {/* Engraved Brass Top Nameplate */}
+        <div className="flex items-center justify-between px-1 pb-2.5 border-b border-amber-500/25">
+          <div className="flex items-center gap-2">
+            {/* Glowing miniature IN-3 neon indicator lamp */}
+            <motion.span
+              animate={{ opacity: [0.65, 1, 0.65] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-2.5 h-2.5 rounded-full"
+              style={{
+                background: '#ff7a29',
+                boxShadow: '0 0 10px #ff6b1a, 0 0 2px #fff inset',
+              }}
+            />
+            <span className="text-[10px] font-mono-tech font-bold uppercase tracking-[0.2em] text-amber-200/90">
+              IN-18 CALORIMETER · 170V DC
+            </span>
           </div>
-
-          <div className="flex items-center gap-1.5">
-            {valStr.split('').map((ch, idx) => (
-              <NixieDigitTube key={idx} digit={ch} ghostDigit={ghosts[idx]} meshId={`nix-${uid}-${idx}`} />
-            ))}
-          </div>
-
-          <div className="mt-2.5 flex items-center gap-2 text-[10px] font-mono-tech font-bold text-amber-200/80">
-            <span>IN:{consumed}</span>
-            <span className="text-amber-600">|</span>
-            <span className="text-orange-400">VENT:-{burned}</span>
-            <span className="text-amber-600">|</span>
-            <span className="text-amber-400">MAX:{target}</span>
-          </div>
+          <span className="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-[9px] font-mono-tech text-amber-300">
+            {goal} MODE
+          </span>
         </div>
 
-        {/* Analog Brass Bourdon Pressure Gauge */}
+        {/* Four Real Soviet IN-18 Glass Tubes Bank */}
+        <div className="flex items-center justify-center gap-1 pt-2.5 pb-1">
+          {padded.split('').map((d, idx) => (
+            <NixieDigitTube key={idx} digit={d} />
+          ))}
+        </div>
+
+        {/* Lower Analog Instrument Strip: Bourdon Dial Left + Brass Nameplate Readouts Right */}
         <div
-          className="relative flex h-[96px] w-[96px] shrink-0 items-center justify-center rounded-full"
+          className="mt-1.5 rounded-xl border p-2.5 flex items-center gap-3"
           style={{
-            background: 'radial-gradient(circle at 38% 34%, #fef3c7, #d6c39b 68%, #9a7b4f 100%)',
-            border: '4px solid #b45309',
-            boxShadow: '0 8px 18px rgba(0,0,0,0.72), inset 0 2px 6px rgba(0,0,0,0.38)'
+            background: 'linear-gradient(180deg, rgba(24,14,8,0.92) 0%, rgba(12,7,4,0.96) 100%)',
+            borderColor: 'rgba(217, 155, 67, 0.35)',
+            boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.85)',
           }}
         >
-          <svg viewBox="0 0 100 100" className="h-full w-full">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="#451a03" strokeWidth="1.2" strokeDasharray="3 5" />
-            <path d="M 22 74 A 34 34 0 1 1 78 74" fill="none" stroke="#78350f" strokeWidth="2" />
-            <path d="M 22 30 A 34 34 0 0 1 74 26" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="2.5" strokeLinecap="round" />
-            <text x="50" y="79" textAnchor="middle" fill="#451a03" fontSize="9" fontFamily="monospace" fontWeight="bold">
-              {pct}%
-            </text>
-            <motion.g
-              style={{ transformOrigin: '50px 50px' }}
-              animate={{ rotate: needleDeg }}
-              transition={{ type: 'spring', stiffness: 120, damping: 14 }}
+          {/* Real Photographed Bourdon Pressure Gauge + Live Sweeping Needle */}
+          <div className="relative w-[86px] h-[86px] shrink-0">
+            <img
+              src={bourdonDialImg}
+              alt="Bourdon Manometer Dial"
+              loading="eager"
+              decoding="sync"
+              className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.9)]"
+            />
+            {/* Physics-driven Blued-Steel & Vermilion Tipped Needle */}
+            <motion.svg
+              viewBox="0 0 100 100"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              animate={{ rotate: needleAngle }}
+              transition={{ type: 'spring', stiffness: 110, damping: 16 }}
+              style={{ originX: '50%', originY: '50%' }}
             >
-              <polygon points="48.5,52 50,15 51.5,52" fill="#dc2626" />
-              <circle cx="50" cy="50" r="4.5" fill="#451a03" stroke="#fbbf24" strokeWidth="1.5" />
-            </motion.g>
-          </svg>
+              <line x1="50" y1="62" x2="50" y2="17" stroke="#18181b" strokeWidth="3.2" strokeLinecap="round" />
+              <line x1="50" y1="30" x2="50" y2="16" stroke="#dc2626" strokeWidth="2.8" strokeLinecap="round" />
+              <circle cx="50" cy="50" r="5.5" fill="#92400e" stroke="#f59e0b" strokeWidth="1.2" />
+            </motion.svg>
+          </div>
+
+          {/* Right Brass Engraving Plaque */}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center justify-between">
+              <span className="text-[9px] font-mono-tech uppercase tracking-[0.18em] text-amber-400/80">
+                {isOver ? 'PRESSURE OVERLOAD' : 'CAPACITY LEFT'}
+              </span>
+              <span className="text-[11px] font-bold font-mono-tech text-orange-400">
+                {Math.round(ratio * 100)}% PSI
+              </span>
+            </div>
+
+            <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
+              <div className="rounded-lg bg-black/55 border border-amber-700/35 py-1.5 px-1">
+                <div className="text-[8px] font-mono-tech text-amber-200/60">TARGET</div>
+                <div className="text-[12px] font-bold font-mono-tech text-amber-100">{target}</div>
+              </div>
+              <div className="rounded-lg bg-black/55 border border-amber-700/35 py-1.5 px-1">
+                <div className="text-[8px] font-mono-tech text-amber-200/60">INTAKE</div>
+                <div className="text-[12px] font-bold font-mono-tech text-orange-400">{consumed}</div>
+              </div>
+              <div className="rounded-lg bg-black/55 border border-amber-700/35 py-1.5 px-1">
+                <div className="text-[8px] font-mono-tech text-amber-200/60">VENTED</div>
+                <div className="text-[12px] font-bold font-mono-tech text-amber-300">{burned}</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
-};
+}
 
 /**
- * Sight-Glass Brass Copper Oil Manifold Bars (NIXIE Macros)
+ * 3. NixieManifoldBars — IN-9 / IN-13 Horizontal Neon Plasma Gas Bargraphs
  */
-export const NixieManifoldBars = ({ macroCards, AnimatedNumber }) => (
-  <div
-    className="rounded-[14px] p-3.5"
-    style={{
-      background: 'linear-gradient(165deg, #1b1410 0%, #100c0a 100%)',
-      border: '1.5px solid #92400e',
-      boxShadow: '0 10px 24px rgba(0,0,0,0.65), inset 0 1px 0 rgba(251,191,36,0.28)'
-    }}
-  >
-    <div className="mb-2 flex items-center justify-between text-[9px] font-mono-tech font-bold uppercase tracking-widest text-amber-400">
-      <span>SIGHT-GLASS MANIFOLD // PSI</span>
-      <span>OIL TEMP: OPTIMAL</span>
-    </div>
-    <div className="flex flex-col gap-2.5">
-      {macroCards.map((m, idx) => {
-        const pct = m.goal > 0 ? Math.min(100, Math.round((m.grams / m.goal) * 100)) : 0;
-        const tubeColors = [
-          'linear-gradient(90deg, #ea580c, #ff8c2a)',
-          'linear-gradient(90deg, #ca8a04, #facc15)',
-          'linear-gradient(90deg, #b91c1c, #f87171)'
-        ];
-        return (
-          <div key={m.label} className="flex flex-col gap-1">
-            <div className="flex items-center justify-between text-[11px] font-mono-tech">
-              <span className="font-bold uppercase text-amber-200">{`VALVE-${idx + 1} · ${m.label}`}</span>
-              <span className="font-bold text-amber-100">
-                <AnimatedNumber value={m.grams} suffix="g" /> / {m.goal}g ({pct}%)
-              </span>
-            </div>
-            {/* Borosilicate Glass Pipe Container with End Clamps & Live Fluid Bubbles */}
-            <div className="relative flex items-center">
-              <span className="h-4 w-2 shrink-0 rounded-l-[2px] bg-gradient-to-b from-amber-300 to-amber-800 border border-amber-950" />
-              <div
-                className="relative h-3.5 flex-1 overflow-hidden bg-[#090705]"
-                style={{ borderTop: '1.5px solid #b45309', borderBottom: '1.5px solid #b45309', boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.85)' }}
-              >
-                <motion.div
-                  animate={{ width: `${Math.max(6, pct)}%` }}
-                  transition={{ type: 'spring', stiffness: 150, damping: 20 }}
-                  className="relative h-full overflow-hidden"
-                  style={{
-                    background: tubeColors[idx],
-                    boxShadow: '0 0 10px rgba(255, 115, 0, 0.5)'
-                  }}
-                >
-                  <div className="absolute inset-x-1 top-0.5 h-[2px] rounded-full bg-white/40" />
-                  <motion.span
-                    animate={{ x: ['4%', '90%'], opacity: [0, 0.9, 0] }}
-                    transition={{ duration: 2.2 + idx * 0.5, repeat: Infinity, ease: 'linear' }}
-                    className="absolute top-1 h-1.5 w-1.5 rounded-full bg-amber-100"
-                  />
-                </motion.div>
-              </div>
-              <span className="h-4 w-2 shrink-0 rounded-r-[2px] bg-gradient-to-b from-amber-300 to-amber-800 border border-amber-950" />
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-);
+export function NixieManifoldBars({ macroCards, AnimatedNumber }) {
+  const NumComp = AnimatedNumber || (({ value }) => <span>{Math.round(value)}</span>);
 
-/**
- * Brass Knife-Switch Navigation Bar (NIXIE Dock)
- */
-export const NixieBrassSwitchNav = ({ tabs, activePage, onSelect }) => (
-  <nav
-    className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[360px] select-none"
-    style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
-  >
+  return (
     <div
-      className="grid grid-cols-3 gap-1.5 rounded-[12px] p-1.5"
+      className="relative rounded-2xl border p-3.5 overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #291f19 0%, #140f0c 100%)',
-        border: '2px solid #b45309',
-        boxShadow: '0 14px 32px rgba(0,0,0,0.85), inset 0 1px 0 rgba(251,191,36,0.4)'
+        background: 'linear-gradient(180deg, rgba(31,19,11,0.95) 0%, rgba(16,9,5,0.98) 100%)',
+        borderColor: 'rgba(217, 155, 67, 0.42)',
+        boxShadow: 'inset 0 1px 0 rgba(254,243,199,0.14), 0 14px 28px rgba(0,0,0,0.65)',
       }}
     >
-      {tabs.map((tab) => {
-        const Icon = tab.icon;
-        const active = activePage === tab.id;
-        return (
-          <motion.button
-            key={tab.id}
-            type="button"
-            whileTap={{ y: 2 }}
-            onClick={() => {
-              androidBridge.haptic('tick');
-              onSelect(tab.id);
-            }}
-            className="flex h-10 items-center justify-center gap-1.5 rounded-[8px] font-mono-tech text-[11px] font-bold uppercase cursor-pointer"
-            style={
-              active
-                ? {
-                    background: 'linear-gradient(180deg, #fb923c, #ea580c)',
-                    color: '#1c0d04',
-                    border: '1.5px solid #fde68a',
-                    boxShadow: '0 0 14px rgba(255, 107, 26, 0.55)'
-                  }
-                : {
-                    background: '#19120e',
-                    color: '#d6a36b',
-                    border: '1px solid #5c3a1e'
-                  }
-            }
-          >
-            <Icon className="h-3.5 w-3.5" />
-            <span>{tab.label}</span>
-          </motion.button>
-        );
-      })}
+      <div className="flex items-center justify-between mb-2.5">
+        <span className="text-[9px] font-mono-tech uppercase tracking-[0.2em] text-amber-300/85">
+          IN-9 LINEAR PLASMA MANIFOLD
+        </span>
+        <span className="text-[9px] font-mono-tech text-orange-400/85">HV RAIL ACTIVE</span>
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        {macroCards.map((m, idx) => {
+          const grams = Number(m.grams ?? m.val ?? 0);
+          const goal = Math.max(1, Number(m.goal ?? m.target ?? 100));
+          const pct = Math.min(100, Math.max(6, Math.round((grams / goal) * 100)));
+          return (
+            <div key={m.label} className="flex items-center gap-2.5">
+              {/* Engraved label plate */}
+              <div className="w-[74px] shrink-0">
+                <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-amber-200">
+                  {m.label}
+                </div>
+                <div className="text-[11px] font-mono-tech font-bold text-orange-400">
+                  <NumComp value={grams} />
+                  <span className="text-[9px] text-amber-200/50">/{goal}g</span>
+                </div>
+              </div>
+
+              {/* Brass-Capped Quartz Vacuum Plasma Bargraph Tube */}
+              <div className="flex-1 flex items-center">
+                <div className="w-2.5 h-5 rounded-l bg-gradient-to-b from-amber-300 via-amber-600 to-amber-900 border-r border-black/80" />
+                <div
+                  className="relative flex-1 h-4 bg-[#110804] border-y border-amber-500/35 overflow-hidden"
+                  style={{ boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.95)' }}
+                >
+                  <motion.div
+                    initial={{ width: '4%' }}
+                    animate={{ width: `${pct}%` }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 18 }}
+                    className="h-full relative"
+                    style={{
+                      background:
+                        idx === 1
+                          ? 'linear-gradient(90deg, #ea580c 0%, #fbbf24 85%, #fff7ed 100%)'
+                          : 'linear-gradient(90deg, #c2410c 0%, #ff6b1a 82%, #ffedd5 100%)',
+                      boxShadow: '0 0 12px rgba(255, 107, 26, 0.9)',
+                    }}
+                  />
+                  {/* Glass top glint highlight */}
+                  <div className="absolute top-[2px] inset-x-1 h-[1.5px] bg-white/25 rounded-full" />
+                </div>
+                <div className="w-2.5 h-5 rounded-r bg-gradient-to-b from-amber-300 via-amber-600 to-amber-900 border-l border-black/80" />
+              </div>
+
+              <span className="w-9 text-right text-[10px] font-mono-tech font-bold text-amber-200/75">
+                {pct}%
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </div>
-  </nav>
-);
+  );
+}
+
+/**
+ * 4. NixieForgeHeader — Riveted Walnut & Brass Output Manifold for ForgeView
+ */
+export function NixieForgeHeader({ burned = 0, completedCount = 0, totalCount = 0, activeSplit = 'PUSH' }) {
+  const pct = totalCount > 0 ? completedCount / totalCount : 0;
+  const miniAngle = -135 + pct * 270;
+  return (
+    <div
+      className="relative overflow-hidden rounded-2xl border p-3.5 mb-1"
+      style={{
+        backgroundImage: `url(${walnutBrassImg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        borderColor: 'rgba(217, 155, 67, 0.58)',
+        boxShadow: '0 14px 30px rgba(0, 0, 0, 0.72)',
+      }}
+    >
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'linear-gradient(90deg, rgba(16,9,5,0.9) 0%, rgba(16,9,5,0.72) 100%)' }}
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5">
+          {/* Miniature Embedded Brass Bourdon Completion Gauge */}
+          <div className="relative w-12 h-12 shrink-0">
+            <img src={bourdonDialImg} alt="" loading="eager" decoding="sync" className="w-full h-full object-contain" />
+            <motion.svg
+              viewBox="0 0 100 100"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              animate={{ rotate: miniAngle }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              style={{ originX: '50%', originY: '50%' }}
+            >
+              <line x1="50" y1="60" x2="50" y2="18" stroke="#dc2626" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="50" cy="50" r="6" fill="#92400e" />
+            </motion.svg>
+          </div>
+          <div>
+            <div className="text-[9px] font-mono-tech uppercase tracking-[0.2em] text-orange-400">
+              BRASS PATCHBAY · {activeSplit}
+            </div>
+            <div className="text-[16px] font-extrabold text-amber-100 mt-0.5 tracking-tight">
+              Thermal Load &amp; Actuators
+            </div>
+          </div>
+        </div>
+        <div className="text-right font-mono-tech shrink-0">
+          <div className="text-[17px] font-black text-orange-400">{burned} kcal</div>
+          <div className="text-[9px] text-amber-200/70 mt-0.5">{completedCount}/{totalCount} RELAYS</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 5. NixiePulseHeader — Cathode Oscilloscope Brass Plate for PulseView
+ */
+export function NixiePulseHeader({ avgIntake, streak }) {
+  return (
+    <div
+      className="relative overflow-hidden rounded-2xl border p-4 mb-1"
+      style={{
+        backgroundImage: `url(${walnutBrassImg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'bottom',
+        borderColor: 'rgba(217, 155, 67, 0.52)',
+        boxShadow: '0 14px 28px rgba(0, 0, 0, 0.72)',
+      }}
+    >
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(16,9,5,0.9) 0%, rgba(16,9,5,0.72) 100%), repeating-linear-gradient(90deg, rgba(255,107,26,0.06) 0px, rgba(255,107,26,0.06) 1px, transparent 1px, transparent 18px)',
+        }}
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-[9px] font-mono-tech uppercase tracking-[0.18em] text-orange-400 whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse shrink-0" />
+            CRT SCOPE · TELEMETRY
+          </div>
+          <div className="text-[17px] font-extrabold text-amber-100 mt-0.5 tracking-tight">
+            30-Day Cathode Waveform
+          </div>
+        </div>
+        <div className="text-right font-mono-tech shrink-0">
+          <div className="text-[17px] font-black text-orange-400 whitespace-nowrap">{avgIntake} kcal</div>
+          <div className="text-[9px] text-amber-200/70 mt-0.5 whitespace-nowrap">{streak}D STREAK</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 6. NixieBrassSwitchNav — Riveted Walnut & Brass Selector Dock
+ */
+export function NixieBrassSwitchNav({ tabs, activePage, onSelect }) {
+  const numMap = { NUTRITION: 'CH-1 VALVE', ACTIVITY: 'CH-2 FORGE', TELEMETRY: 'CH-3 GAUGE' };
+
+  return (
+    <nav
+      className="fixed left-1/2 z-30 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[366px] select-none"
+      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+    >
+      <div
+        className="relative w-full rounded-[16px] border p-1.5"
+        style={{
+          background: 'linear-gradient(180deg, rgba(39,23,13,0.96) 0%, rgba(20,11,6,0.98) 100%)',
+          borderColor: 'rgba(217, 155, 67, 0.6)',
+          boxShadow: '0 18px 36px rgba(0,0,0,0.9), inset 0 1px 0 rgba(254, 243, 199, 0.22)',
+          backdropFilter: 'blur(12px)',
+        }}
+      >
+        <div className="grid grid-cols-3 gap-1.5">
+          {tabs.map((tab) => {
+            const isActive = activePage === tab.id;
+            const Icon = tab.icon || Flame;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onSelect(tab.id)}
+                className="relative flex items-center justify-center gap-1.5 py-2.5 rounded-[11px] text-[10px] font-mono-tech font-bold tracking-[0.1em] uppercase transition-colors cursor-pointer"
+                style={{
+                  color: isActive ? '#1c0f06' : '#d6b48a',
+                }}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="nixie-brass-pill"
+                    transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                    className="absolute inset-0 rounded-[11px]"
+                    style={{
+                      background: 'linear-gradient(135deg, #fbbf24 0%, #ff6b1a 60%, #ea580c 100%)',
+                      boxShadow: '0 0 18px rgba(255,107,26,0.6), inset 0 1px 0 rgba(255,255,255,0.45)',
+                    }}
+                  />
+                )}
+                <Icon className="relative z-10 w-3.5 h-3.5" />
+                <span className="relative z-10">{numMap[tab.id] || tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+}

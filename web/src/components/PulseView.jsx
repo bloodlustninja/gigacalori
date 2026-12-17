@@ -9,6 +9,10 @@ import {
   FerrofluidToggle,
   FluidSheet,
   PEANUTS_ASSETS,
+  PolaroidPulseHeader,
+  NixiePulseHeader,
+  ReceiptPulseStatement,
+  GhibliPulseHeader,
   useThemeMode
 } from './FerrofluidPrimitives';
 
@@ -137,6 +141,11 @@ export const PulseView = React.forwardRef(({
   };
 
   const activePoint = hoverIdx !== null && points[hoverIdx] ? points[hoverIdx] : points[points.length - 1];
+  const loggedDays = sparkData.filter((d) => d.consumed > 0);
+  const avgIntake = loggedDays.length
+    ? Math.round(loggedDays.reduce((sum, d) => sum + d.consumed, 0) / loggedDays.length)
+    : consumed;
+  const streakCount = Math.max(consumed > 0 ? 1 : 0, Object.keys(historyLogs || {}).length);
 
   return (
     <motion.div
@@ -147,8 +156,13 @@ export const PulseView = React.forwardRef(({
       animate="center"
       exit="exit"
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col gap-3.5 pb-32"
+      className="flex flex-col gap-3.5 pb-36"
     >
+      {isPolaroid && <PolaroidPulseHeader avgIntake={avgIntake} streak={streakCount} />}
+      {isNixie && <NixiePulseHeader avgIntake={avgIntake} streak={streakCount} />}
+      {isReceipt && <ReceiptPulseStatement avgIntake={avgIntake} streak={streakCount} />}
+      {isGhibli && <GhibliPulseHeader avgIntake={avgIntake} streak={streakCount} />}
+
       {/* Draggable Liquid Glass Trend Card */}
       <DraggableGlassModule className="p-5 flex flex-col gap-3.5">
         <div className="flex items-center justify-between">

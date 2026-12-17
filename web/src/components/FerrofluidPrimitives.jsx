@@ -19,12 +19,16 @@ import {
   DarkroomBackdrop,
   PolaroidCameraHero,
   DarkroomBeakers,
+  PolaroidForgeHeader,
+  PolaroidPulseHeader,
   PolaroidFilmStripNav
 } from './themes/DarkroomPrimitives';
 import {
   NixieBackdrop,
   NixieValveHero,
   NixieManifoldBars,
+  NixieForgeHeader,
+  NixiePulseHeader,
   NixieBrassSwitchNav
 } from './themes/NixiePrimitives';
 import {
@@ -32,25 +36,37 @@ import {
   ReceiptSlipHero,
   ReceiptMacroTable,
   ReceiptSerratedTear,
+  ReceiptForgeShiftSlip,
+  ReceiptPulseStatement,
   ReceiptPunchDockNav
 } from './themes/ReceiptPrimitives';
 import {
   GhibliWatercolorBackdrop,
   GhibliJournalHero,
   GhibliBotanicalMacros,
+  GhibliForgeHeader,
+  GhibliPulseHeader,
   GhibliRibbonNav
 } from './themes/GhibliPrimitives';
 
 export {
   PolaroidCameraHero,
   DarkroomBeakers,
+  PolaroidForgeHeader,
+  PolaroidPulseHeader,
   NixieValveHero,
   NixieManifoldBars,
+  NixieForgeHeader,
+  NixiePulseHeader,
   ReceiptSlipHero,
   ReceiptMacroTable,
   ReceiptSerratedTear,
+  ReceiptForgeShiftSlip,
+  ReceiptPulseStatement,
   GhibliJournalHero,
-  GhibliBotanicalMacros
+  GhibliBotanicalMacros,
+  GhibliForgeHeader,
+  GhibliPulseHeader
 };
 
 export const PEANUTS_ASSETS = {

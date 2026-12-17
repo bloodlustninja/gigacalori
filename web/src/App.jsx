@@ -490,7 +490,7 @@ export default function App() {
                       : isPolaroid
                       ? `SX-70 DARKROOM · SAFELIGHT OK`
                       : isNixie
-                      ? `IN-14 VALVE RACK · 170V DC`
+                      ? `IN-18 VALVE RACK · 170V DC`
                       : isReceipt
                       ? `POS REG #01 · ${todayLabel.toUpperCase()}`
                       : isGhibli
