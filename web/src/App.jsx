@@ -17,12 +17,11 @@ import { OnboardingWizard } from './components/OnboardingWizard';
 import { ThemeContext, LiquidMeshBackdrop, FluidSheet, FerrofluidTestTubeNav } from './components/FerrofluidPrimitives';
 
 const THEMES = [
-  { id: 'PURPLE', name: 'Atomic Purple', desc: 'Game Boy Color · Translucent PCB & A/B Tactile Deck', accent: '#ec4899', badge: 'BASE' },
-  { id: 'BEIGE', name: '80s Beige Mac', desc: 'Platinum ABS · 1-Bit CRT & Alps Keycaps', accent: '#0044aa', badge: 'BASE' },
-  { id: 'GREEN', name: 'Phosphor CRT', desc: 'Original Terminal · Oscilloscope & LED Blocks', accent: '#00ff66', badge: 'BASE' },
-  { id: 'GLASS', name: 'Nothing Glass', desc: 'Obsidian Polycarbonate · Liquid Ferrofluid', accent: '#ff2a4b' },
-  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Saved · Vintage 1965 Sunday Comics', accent: '#e11d48', badge: 'SAVED' }
+  { id: 'GLASS', name: 'Nothing Glass', desc: 'Obsidian Polycarbonate · Liquid Ferrofluid & Bento', accent: '#ff2a4b' },
+  { id: 'SNOOPY', name: 'Peanuts Snoopy', desc: 'Vintage 1965 Sunday Funnies 4-Color Print', accent: '#e11d48', badge: 'COMIC' }
 ];
+
+const sanitizeTheme = (raw) => (raw === 'SNOOPY' ? 'SNOOPY' : 'GLASS');
 
 const PAGES = ['NUTRITION', 'ACTIVITY', 'TELEMETRY'];
 
@@ -51,7 +50,7 @@ const loadJson = (key, fallback) => {
 };
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('cyber_theme') || 'PURPLE');
+  const [theme, setTheme] = useState(() => sanitizeTheme(localStorage.getItem('cyber_theme')));
   const [page, setPage] = useState(() => localStorage.getItem('cyber_current_page') || 'NUTRITION');
   const prevPageIdxRef = useRef(PAGES.indexOf(page));
   const [direction, setDirection] = useState(1);
@@ -133,11 +132,11 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('cyber_theme', theme);
     androidBridge.saveTheme(theme);
-    const tcMap = { SNOOPY: '#f4eedc', PURPLE: '#090612', GREEN: '#070910', GLASS: '#050811', BEIGE: '#e8e2d8' };
+    const tcMap = { SNOOPY: '#f4eedc', GLASS: '#05070a' };
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', tcMap[theme] || '#f4eedc');
+    if (metaTheme) metaTheme.setAttribute('content', tcMap[theme] || '#05070a');
     const appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    if (appleStatus) appleStatus.setAttribute('content', theme === 'SNOOPY' || theme === 'BEIGE' ? 'default' : 'black-translucent');
+    if (appleStatus) appleStatus.setAttribute('content', theme === 'SNOOPY' ? 'default' : 'black-translucent');
   }, [theme]);
 
   useEffect(() => {
@@ -201,7 +200,7 @@ export default function App() {
       const t = parseInt(localStorage.getItem('cyber_target') || '0', 10);
       if (t > 0) setTarget(t);
       const th = localStorage.getItem('cyber_theme');
-      if (th) setTheme(th);
+      if (th) setTheme(sanitizeTheme(th));
       const g = localStorage.getItem('cyber_goal');
       if (g) setGoal(g);
     };
@@ -367,7 +366,7 @@ export default function App() {
       const data = JSON.parse(raw);
       if (data.stats) handleCalibrateStats(data.stats);
       if (data.goal) handleChangeGoal(data.goal);
-      if (data.theme) setTheme(data.theme);
+      if (data.theme) setTheme(sanitizeTheme(data.theme));
       if (data.weeklySplits) {
         setWeeklySplits(data.weeklySplits);
         localStorage.setItem('cyber_weekly_split', JSON.stringify(data.weeklySplits));
@@ -395,9 +394,6 @@ export default function App() {
   const currentThemeObj = THEMES.find((t) => t.id === theme) || THEMES[0];
   const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   const isSnoopy = theme === 'SNOOPY';
-  const isPurple = theme === 'PURPLE';
-  const isBeige = theme === 'BEIGE';
-  const isGreen = theme === 'GREEN';
 
   const dockTabs = isSnoopy
     ? [
@@ -411,121 +407,60 @@ export default function App() {
         { id: 'TELEMETRY', label: 'Pulse', icon: Activity }
       ];
 
-  const isGlass = theme === 'GLASS';
-
   return (
     <ThemeContext.Provider value={theme}>
       <MotionConfig reducedMotion="user">
         <div className="relative min-h-screen w-full overflow-x-hidden">
           <LiquidMeshBackdrop />
 
-          {/* Theme-Authentic Top Chrome Architecture */}
-          {isBeige ? (
-            /* 1984 Classic Macintosh Global Top Menu Bar */
+          {/* Theme-Authentic Header (Nothing Glass OS vs 1965 Peanuts Sunday Funnies) */}
+          <div className="relative z-10 mx-auto max-w-md px-4 pt-3.5">
             <header
-              className="sticky top-0 z-30 mx-auto max-w-md bg-[#ffffff] text-[#1a1a1a] px-3 py-1.5 flex items-center justify-between"
-              style={{ borderBottom: '2px solid #1a1a1a', boxShadow: '0 2px 0 rgba(26,26,26,0.12)' }}
+              className={`mb-3 flex items-center justify-between ${
+                isSnoopy ? 'pb-2.5 border-b-2 border-[#1d1b18]' : 'pb-1'
+              }`}
             >
-              <div className="flex items-center gap-2 text-[11px] font-mono-tech font-bold min-w-0">
-                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] bg-[#0044aa]">
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                    <rect x="1" y="1" width="8" height="8" fill="#ffffff" />
-                    <rect x="2.5" y="2.5" width="5" height="3.5" fill="#0044aa" />
-                    <rect x="4" y="7" width="2" height="1" fill="#1a1a1a" />
-                  </svg>
-                </span>
-                <h1 className="text-[12px] font-extrabold tracking-tight leading-none shrink-0">GigaCalori</h1>
-                <div className="flex items-center gap-0.5 border-l border-[#1a1a1a]/30 pl-1.5 min-w-0">
-                  {dockTabs.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => navigateTo(t.id)}
-                      className="px-1.5 py-0.5 text-[9.5px] rounded-[2px] uppercase cursor-pointer"
-                      style={page === t.id ? { background: '#0044aa', color: '#fff' } : { color: '#383632' }}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
+              <div>
+                <div
+                  className="flex items-center gap-1.5 text-[10px] font-mono-tech font-bold tracking-wider uppercase"
+                  style={{ color: 'var(--ink-secondary)' }}
+                >
+                  {!isSnoopy && (
+                    <motion.span
+                      animate={{ opacity: [1, 0.35, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      className="h-2 w-2 rounded-full bg-[#ff2a4b]"
+                      style={{ boxShadow: '0 0 8px #ff2a4b' }}
+                    />
+                  )}
+                  <span>
+                    {isSnoopy
+                      ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}`
+                      : `REC · NOTHING_OS · ${todayLabel}`}
+                  </span>
                 </div>
+                <h1 className="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">
+                  {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
+                </h1>
               </div>
 
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.9 }}
                 onClick={() => {
                   androidBridge.haptic('tick');
                   setShowThemeModal(true);
                 }}
                 aria-label="Switch Theme"
-                className="flex h-6 items-center gap-1.5 rounded-[2px] bg-[#e2ddd5] px-2 text-[10px] font-mono-tech font-bold text-[#1a1a1a] cursor-pointer"
-                style={{ border: '1.5px solid #1a1a1a', boxShadow: 'inset 1px 1px 0 #fff' }}
+                className="liquid-glass flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
               >
-                <span className="h-2 w-2 rounded-[1px]" style={{ background: currentThemeObj.accent }} />
-                <span>{currentThemeObj.name.split(' ')[0]} ▼</span>
-              </button>
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
+                <span>{currentThemeObj.name.split(' ')[0]}</span>
+              </motion.button>
             </header>
-          ) : (
-            <div className="relative z-10 mx-auto max-w-md px-4 pt-3.5">
-              <header
-                className={`mb-3 flex items-center justify-between ${
-                  isSnoopy
-                    ? 'pb-2.5 border-b-2 border-[#1d1b18]'
-                    : isGreen
-                    ? 'rounded-[6px] bg-[#041109]/90 px-3 py-2 border border-[#1f5c3a]'
-                    : isPurple
-                    ? 'rounded-[12px] bg-[#2e1065]/55 px-3 py-2 border border-[#f4d3ee]/40'
-                    : 'pb-1'
-                }`}
-              >
-                <div>
-                  <div
-                    className="flex items-center gap-1.5 text-[10px] font-mono-tech font-bold tracking-wider uppercase"
-                    style={{ color: 'var(--ink-secondary)' }}
-                  >
-                    {(isPurple || isGreen || isGlass) && (
-                      <motion.span
-                        animate={{ opacity: [1, 0.35, 1] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                        className="h-2 w-2 rounded-full"
-                        style={{
-                          background: isPurple ? '#ec4899' : isGreen ? '#00ff66' : '#ff2a4b',
-                          boxShadow: `0 0 8px ${isPurple ? '#ec4899' : isGreen ? '#00ff66' : '#ff2a4b'}`
-                        }}
-                      />
-                    )}
-                    <span>
-                      {isSnoopy
-                        ? `SUNDAY FUNNIES · ${todayLabel.toUpperCase()}`
-                        : isPurple
-                        ? `DMG-COLOR · PCB_REV.2`
-                        : isGreen
-                        ? `TTY0 // P31 // ${todayLabel}`
-                        : `REC · NOTHING_OS · ${todayLabel}`}
-                    </span>
-                  </div>
-                  <h1 className="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">
-                    {isSnoopy ? 'PEANUTSCALORI' : 'GigaCalori'}
-                  </h1>
-                </div>
+          </div>
 
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => {
-                    androidBridge.haptic('tick');
-                    setShowThemeModal(true);
-                  }}
-                  aria-label="Switch Theme"
-                  className="liquid-glass flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-semibold"
-                >
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: currentThemeObj.accent }} />
-                  <span>{currentThemeObj.name.split(' ')[0]}</span>
-                </motion.button>
-              </header>
-            </div>
-          )}
-
-          <div className={`relative z-10 mx-auto max-w-md px-4 ${isBeige ? 'pt-3' : ''}`}>
+          <div className="relative z-10 mx-auto max-w-md px-4">
 
           {/* Main View */}
           <AnimatePresence mode="popLayout" custom={direction}>
